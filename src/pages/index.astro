@@ -852,13 +852,30 @@ const npmDownloadsFmt = npmDownloads.toLocaleString("en-US");
       // the closer the shell center passes. Energy spreads over the growing
       // circumference, so the push weakens as 1/sqrt(radius) — the blast is
       // sharp near the tap and a gentle gust across the bed
-      const blasts: { x: number; y: number; birth: number }[] = [];
+      const blasts: { x: number; y: number; birth: number; power: number }[] = [];
+      const detonate = (cx: number, cy: number, power: number) => {
+        const rect = canvas.getBoundingClientRect();
+        blasts.push({ x: cx - rect.left, y: cy - rect.top, birth: performance.now(), power });
+        if (blasts.length > 14) blasts.shift();
+      };
+      window.addEventListener("pointerdown", (ev) => detonate(ev.clientX, ev.clientY, 1), { passive: true });
+      // a fast stroke is a hand through air: it sheds pressure disturbances
+      // along its path — continuous micro-detonations scaled by speed,
+      // so the wake propagates outward as waves instead of the cursor
+      // dragging a static field around with it
+      let lastEmission = 0;
       window.addEventListener(
-        "pointerdown",
+        "pointermove",
         (ev) => {
-          const rect = canvas.getBoundingClientRect();
-          blasts.push({ x: ev.clientX - rect.left, y: ev.clientY - rect.top, birth: performance.now() });
-          if (blasts.length > 6) blasts.shift();
+          const now = performance.now();
+          const dt = (now - lastPT) / 1000;
+          if (lastPX >= 0 && dt > 0.004 && dt < 0.4) {
+            const speed = Math.hypot(ev.clientX - lastPX, ev.clientY - lastPY) / dt;
+            if (speed > 620 && now - lastEmission > 75) {
+              lastEmission = now;
+              detonate(ev.clientX, ev.clientY, Math.min(0.15 + (speed - 620) / 2600, 0.8));
+            }
+          }
         },
         { passive: true },
       );
@@ -866,22 +883,8 @@ const npmDownloadsFmt = npmDownloads.toLocaleString("en-US");
       const stirRadius = 170;
       const relax = 0.075; // drag coupling per frame — light particles, ~0.25s time constant
       const stir = (p: { jx: number; jy: number; jvx: number; jvy: number; hot: number; x: number; y: number }) => {
-        const dx = p.x - ptrX;
-        const dy = p.y - ptrY;
-        const d2 = dx * dx + dy * dy;
-        let airX = 0;
-        let airY = 0;
-        if (d2 < stirRadius * stirRadius) {
-          const fall = 1 - Math.sqrt(d2) / stirRadius;
-          const f2 = fall * fall;
-          // air near the cursor moves at a fraction of its speed — px/s to px/frame
-          airX = pvx * 0.016 * 0.45 * f2;
-          airY = pvy * 0.016 * 0.45 * f2;
-          const speed = Math.hypot(pvx, pvy);
-          if (speed > 60) p.hot = Math.min(1, p.hot + f2 * Math.min(speed / 1600, 1) * 0.35);
-        }
-        p.jvx += (airX - p.jvx) * relax;
-        p.jvy += (airY - p.jvy) * relax;
+        p.jvx += (0 - p.jvx) * relax;
+        p.jvy += (0 - p.jvy) * relax;
         // shockwave shells: continuous radial shove while the front passes
         for (const b of blasts) {
           const age = (performance.now() - b.birth) / 1000;
@@ -893,10 +896,10 @@ const npmDownloadsFmt = npmDownloads.toLocaleString("en-US");
           if (off < 85 && front > 0) {
             const shell = 1 - off / 85;
             const spread = 1 / Math.max(Math.sqrt(front / 90), 0.35);
-            const shove = shell * spread * 1.7;
+            const shove = shell * spread * 1.7 * b.power;
             p.jvx += (bdx / bd) * shove;
             p.jvy += (bdy / bd) * shove;
-            p.hot = Math.min(1, p.hot + shell * spread * 0.35);
+            p.hot = Math.min(1, p.hot + shell * spread * 0.35 * b.power);
           }
         }
         // displacement is pure integration of velocity — nothing teleports back
