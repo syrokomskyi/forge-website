@@ -826,6 +826,13 @@ const npmDownloadsFmt = npmDownloads.toLocaleString("en-US");
             const ivy = (ev.clientY - lastPY) / dt;
             pvx = pvx * 0.55 + ivx * 0.45;
             pvy = pvy * 0.55 + ivy * 0.45;
+            // a fast stroke sheds micro-detonations along its path — the
+            // wake propagates outward as waves, like a hand through air
+            const speed = Math.hypot(ivx, ivy);
+            if (speed > 480 && now - lastEmission > 55) {
+              lastEmission = now;
+              detonate(ev.clientX, ev.clientY, Math.min(0.3 + (speed - 480) / 2000, 1));
+            }
           }
           lastPX = ev.clientX;
           lastPY = ev.clientY;
@@ -859,26 +866,7 @@ const npmDownloadsFmt = npmDownloads.toLocaleString("en-US");
         if (blasts.length > 14) blasts.shift();
       };
       window.addEventListener("pointerdown", (ev) => detonate(ev.clientX, ev.clientY, 1), { passive: true });
-      // a fast stroke is a hand through air: it sheds pressure disturbances
-      // along its path — continuous micro-detonations scaled by speed,
-      // so the wake propagates outward as waves instead of the cursor
-      // dragging a static field around with it
       let lastEmission = 0;
-      window.addEventListener(
-        "pointermove",
-        (ev) => {
-          const now = performance.now();
-          const dt = (now - lastPT) / 1000;
-          if (lastPX >= 0 && dt > 0.004 && dt < 0.4) {
-            const speed = Math.hypot(ev.clientX - lastPX, ev.clientY - lastPY) / dt;
-            if (speed > 620 && now - lastEmission > 75) {
-              lastEmission = now;
-              detonate(ev.clientX, ev.clientY, Math.min(0.15 + (speed - 620) / 2600, 0.8));
-            }
-          }
-        },
-        { passive: true },
-      );
 
       const stirRadius = 170;
       const relax = 0.075; // drag coupling per frame — light particles, ~0.25s time constant
