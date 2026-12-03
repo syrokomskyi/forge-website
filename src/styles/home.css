@@ -575,11 +575,14 @@ section {
   }
 
   .install-chip code {
+    flex: 1;
+    min-width: 0;
     text-align: left;
     word-break: break-all;
   }
 
   .install-copy {
+    flex-shrink: 0;
     margin-left: auto;
   }
 }
@@ -811,6 +814,8 @@ section {
 
 .prompt-chip-text {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .prompt-chip .install-copy {
@@ -846,4 +851,72 @@ section {
   font-size: 0.7rem;
   color: var(--color-faint);
   letter-spacing: 0.02em;
+}
+
+/* ============ KINETIC PROBLEM — gsap scroll choreography ============ */
+
+/* The swap window — a masked slot where interchangeable names cycle.
+   Width pinned to the longest word so the sentence never reflows. */
+.swap-window {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  height: 1.15em;
+  position: relative;
+  color: var(--color-fg);
+}
+
+.swap-agents {
+  min-width: 5.2ch;
+}
+
+.swap-models {
+  min-width: 4.4ch;
+}
+
+.swap-word {
+  display: inline-block;
+  will-change: transform;
+  /* the slot content is the hot interchangeable part — ember-tinted */
+  color: var(--color-ember);
+}
+
+/* Punchline words — gsap scrubs them in; default state is visible
+   (no-JS / reduced-motion render the final state). */
+.pw {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.pw-hot {
+  background: linear-gradient(100deg, var(--color-spark), var(--color-ember) 60%, var(--color-flame));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* While the pinned sequence plays, the two interchangeable lines start
+   strong and fade — gsap owns their opacity when active. The static
+   design below remains the no-JS truth. */
+.problem-pin-active .problem-line-1,
+.problem-pin-active .problem-line-2 {
+  color: var(--color-muted);
+}
+
+@media (max-width: 40rem) {
+  /* the CTA column is shrink-to-fit centered — without a full-width
+     constraint the install chip sizes to its min-content and overflows */
+  .cta-actions {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .cta-actions .install-chip {
+    width: 100%;
+  }
+
+  .cta-links {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
 }

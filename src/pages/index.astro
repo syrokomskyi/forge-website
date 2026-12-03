@@ -152,20 +152,31 @@ import "../styles/home.css";
         <div class="problem-copy">
           <p class="eyebrow reveal">The missing layer</p>
           <p class="problem-statement">
-            <span class="problem-line reveal">Agents are interchangeable parts.</span>
-            <span class="problem-line reveal" style="--reveal-delay: 150ms">
-              Models come and go.
+            <span class="problem-line problem-line-1">
+              <span class="swap-window swap-agents" aria-label="Agents">
+                <span class="swap-word">Agents</span>
+              </span>{" "}
+              are interchangeable parts.
             </span>
-            <span class="problem-line problem-fire reveal" style="--reveal-delay: 300ms">
-              The project's memory is not a part. It is the product.
+            <span class="problem-line problem-line-2">
+              <span class="swap-window swap-models" aria-label="Models">
+                <span class="swap-word">Models</span>
+              </span>{" "}
+              come and go.
+            </span>
+            <span class="problem-line problem-fire problem-punch">
+              <span class="pw">The</span> <span class="pw">project's</span> <span class="pw">memory</span>{" "}
+              <span class="pw">is</span> <span class="pw">not</span> <span class="pw">a</span>{" "}
+              <span class="pw">part.</span> <span class="pw pw-hot">It</span> <span class="pw pw-hot">is</span>{" "}
+              <span class="pw pw-hot">the</span> <span class="pw pw-hot">product.</span>
             </span>
           </p>
-          <p class="problem-sub reveal" style="--reveal-delay: 450ms">
+          <p class="problem-sub">
             Every artifact lives in the repo. Every agent session starts from the same rules. Zero context is lost
             between sessions, models, or IDEs.
           </p>
         </div>
-        <figure class="problem-visual reveal" style="--reveal-delay: 300ms">
+        <figure class="problem-visual">
           <img
             src="/images/control-layer.svg"
             alt="The repository as the fixed center of engineering gravity — agents, models and IDEs orbit it, interchangeable, while decisions and rules stay"
@@ -289,6 +300,9 @@ import "../styles/home.css";
   </main>
 
   <script>
+    import gsap from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+
     // Forge home — interaction layer.
     // 1. Ember particle field in the hero
     // 2. IntersectionObserver scroll reveals
@@ -508,6 +522,174 @@ import "../styles/home.css";
         },
         { threshold: 0.35 },
       ).observe(document.getElementById("terminal")!);
+    }
+
+    // --- Kinetic problem section — gsap scroll choreography ------------------
+    // The pinned sequence: agent names cycle inside the first sentence like
+    // parts in a slot machine, then model names in the second — literal
+    // interchangeability. At the punchline all motion stops: the contrast
+    // between churn and stillness is the narrative.
+    const problemSection = document.querySelector(".problem");
+    if (problemSection && !reducedMotion) {
+      gsap.registerPlugin(ScrollTrigger);
+      problemSection.classList.add("problem-pin-active");
+
+      const line1 = problemSection.querySelector(".problem-line-1")!;
+      const line2 = problemSection.querySelector(".problem-line-2")!;
+      const punchWords = problemSection.querySelectorAll(".pw");
+      const sub = problemSection.querySelector(".problem-sub")!;
+      const visual = problemSection.querySelector(".problem-visual");
+      const agentsWindow = problemSection.querySelector(".swap-agents")!;
+      const modelsWindow = problemSection.querySelector(".swap-models")!;
+
+      const AGENT_WORDS = ["Devin", "Cursor", "Windsurf", "Claude Code", "Codex", "Agents"];
+      const MODEL_WORDS = ["GPT-5", "Claude", "Gemini", "Llama", "Mistral", "Models"];
+
+      // Slot-machine cycler — time-based while its phase owns the pin.
+      const makeCycler = (windowEl: Element, words: string[]) => {
+        const wordEl = windowEl.querySelector(".swap-word") as HTMLElement;
+        let i = 0;
+        let timer: ReturnType<typeof setInterval> | null = null;
+        const swapOnce = () => {
+          gsap.to(wordEl, {
+            yPercent: -110,
+            opacity: 0,
+            duration: 0.2,
+            ease: "power2.in",
+            onComplete: () => {
+              i = (i + 1) % words.length;
+              wordEl.textContent = words[i]!;
+              gsap.fromTo(
+                wordEl,
+                { yPercent: 110, opacity: 0 },
+                { yPercent: 0, opacity: 1, duration: 0.28, ease: "power3.out" },
+              );
+            },
+          });
+        };
+        return {
+          start() {
+            if (timer) return;
+            // begin the cycle on the second list entry — index 0 is either the
+            // generic word or wherever a previous phase left off
+            timer = setInterval(swapOnce, 850);
+          },
+          settle(finalWord: string) {
+            if (timer) {
+              clearInterval(timer);
+              timer = null;
+            }
+            i = words.indexOf(finalWord);
+            wordEl.textContent = finalWord;
+            gsap.set(wordEl, { yPercent: 0, opacity: 1 });
+          },
+        };
+      };
+
+      const agentsCycler = makeCycler(agentsWindow, AGENT_WORDS);
+      const modelsCycler = makeCycler(modelsWindow, MODEL_WORDS);
+      let phase: "agents" | "models" | "final" | "none" = "none";
+
+      const setPhase = (next: typeof phase) => {
+        if (next === phase) return;
+        phase = next;
+        agentsCycler.settle("Agents");
+        modelsCycler.settle("Models");
+        if (next === "agents") agentsCycler.start();
+        if (next === "models") modelsCycler.start();
+      };
+
+      const mm = gsap.matchMedia();
+
+      // Desktop — full pinned choreography.
+      mm.add("(min-width: 56rem)", () => {
+        gsap.set(line2, { opacity: 0.22 });
+        gsap.set(punchWords, { opacity: 0, y: 26, filter: "blur(8px)" });
+        gsap.set(visual, { opacity: 0.35, scale: 0.97 });
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: problemSection,
+            start: "top top",
+            end: "+=260%",
+            pin: true,
+            scrub: 0.6,
+            onUpdate: (self) => {
+              const p = self.progress;
+              if (p < 0.34) setPhase("agents");
+              else if (p < 0.64) setPhase("models");
+              else setPhase("final");
+            },
+            onLeaveBack: () => setPhase("none"),
+          },
+        });
+
+        tl.from([line1, line2], { y: 34, opacity: 0, stagger: 0.35, duration: 0.8 }, 0)
+          // hold: agents phase churns on its own timer
+          .to({}, { duration: 2.2 })
+          // handover — line 1 sinks, line 2 ignites
+          .to(line1, { opacity: 0.16, duration: 0.8 }, 3.2)
+          .to(line2, { opacity: 1, duration: 0.8 }, 3.2)
+          // hold: models phase
+          .to({}, { duration: 2.2 })
+          // everything interchangeable sinks away
+          .to(line1, { opacity: 0.08, duration: 0.9 }, 6.4)
+          .to(line2, { opacity: 0.1, duration: 0.9 }, 6.4)
+          .to(sub, { opacity: 0.25, duration: 0.9 }, 6.4)
+          // the punchline — word by word, blur to sharp, hot words burn
+          .to(
+            punchWords,
+            {
+              opacity: 1,
+              y: 0,
+              filter: "blur(0px)",
+              stagger: 0.22,
+              duration: 0.7,
+              ease: "power3.out",
+            },
+            7.1,
+          )
+          .to(visual, { opacity: 1, scale: 1, duration: 1.6, ease: "power2.out" }, 7.4)
+          .to({}, { duration: 0.9 });
+
+        return () => {
+          setPhase("none");
+        };
+      });
+
+      // Narrow screens — no pin; cyclers run while the section is in view,
+      // punchline scrubs in as the section passes through the viewport.
+      mm.add("(max-width: 55.99rem)", () => {
+        ScrollTrigger.create({
+          trigger: problemSection,
+          start: "top 75%",
+          end: "bottom 25%",
+          onEnter: () => setPhase("agents"),
+          onEnterBack: () => setPhase("agents"),
+          onLeave: () => setPhase("none"),
+          onLeaveBack: () => setPhase("none"),
+        });
+
+        gsap.set(punchWords, { opacity: 0.15 });
+        gsap.to(punchWords, {
+          opacity: 1,
+          stagger: 0.06,
+          ease: "none",
+          scrollTrigger: {
+            trigger: problemSection,
+            start: "top 60%",
+            end: "center 40%",
+            scrub: true,
+          },
+        });
+
+        return () => {
+          setPhase("none");
+        };
+      });
+
+      // Fonts change the geometry — recalculate pin distances once they land.
+      document.fonts?.ready.then(() => ScrollTrigger.refresh());
     }
 
     // --- Feature-card pointer glow ------------------------------------------
