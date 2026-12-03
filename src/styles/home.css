@@ -382,13 +382,14 @@ section {
 .problem-line {
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 4.2vw, 3.2rem);
+  font-size: clamp(1.4rem, 3.8vw, 3rem);
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.15;
   color: var(--color-muted);
   margin-bottom: 0.5em;
-  max-width: 24ch;
+  max-width: none;
+  white-space: nowrap;
 }
 
 .problem-fire {
@@ -567,7 +568,7 @@ section {
 /* ============ PROBLEM — two-column with visual ============ */
 .problem-cols {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: clamp(2rem, 6vw, 5rem);
   align-items: center;
 }
@@ -890,7 +891,7 @@ section {
   display: inline-block;
   overflow: hidden;
   vertical-align: bottom;
-  height: 1.15em;
+  height: 1.3em;
   position: relative;
   color: var(--color-fg);
 }
@@ -908,8 +909,8 @@ section {
 
 .swap-word {
   display: block;
-  height: 1.15em;
-  line-height: 1.15em;
+  height: 1.3em;
+  line-height: 1.3em;
   /* the slot content is the hot interchangeable part — ember-tinted */
   color: var(--color-ember);
 }
@@ -981,7 +982,7 @@ section {
 .core-label {
   fill: var(--color-spark);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 9px;
   letter-spacing: 0.08em;
   text-anchor: middle;
 }
@@ -1034,6 +1035,11 @@ section {
 }
 
 /* orbiting names — horizontal labels, positioned per frame by the clockwork */
+
+.orb-label-sm {
+  font-size: 8.5px;
+}
+
 .orb-label {
   fill: var(--color-fg-dim);
   font-family: var(--font-mono);
