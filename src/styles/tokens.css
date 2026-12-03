@@ -1,26 +1,51 @@
-/* Design-token seed — plain modern CSS, no framework.
-   Extend these custom properties; do not add a CSS framework. */
+/* Forge design tokens — dark industrial forge aesthetic.
+   Plain modern CSS custom properties, no framework. */
 :root {
-  --color-bg: #ffffff;
-  --color-fg: #1a1a1a;
-  --color-accent: #0057b8;
-  --color-muted: #666666;
-  --color-code-bg: #f4f4f5;
-  --color-code-border: #e4e4e7;
+  /* Surfaces — deep charcoal with a warm undertone */
+  --color-bg: #0b0a08;
+  --color-bg-raise: #141210;
+  --color-bg-inset: #070605;
+  --color-line: #26221d;
+  --color-line-strong: #3a332a;
+
+  /* Text — warm off-whites */
+  --color-fg: #f5f0e8;
+  --color-fg-dim: #b8b0a3;
+  --color-muted: #8a8175;
+  --color-faint: #5c554b;
+
+  /* Molten amber scale — the forge fire */
+  --color-ember: #ff7a1a;
+  --color-amber: #f5a623;
+  --color-flame: #e2531d;
+  --color-coal: #93330e;
+  --color-spark: #ffc964;
+
+  /* Accent semantics */
+  --color-accent: var(--color-ember);
+  --color-accent-soft: rgba(255, 122, 26, 0.12);
+  --color-accent-line: rgba(255, 122, 26, 0.35);
+
+  /* Code / terminal */
+  --color-code-bg: #12100d;
+  --color-code-border: #2b2620;
+  --color-term-green: #7dd87d;
+
+  /* Typography */
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* Rhythm */
   --space-unit: 0.5rem;
-  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-heading: var(--font-body);
   --line-height: 1.6;
   --max-measure: 68ch;
-}
+  --max-page: 72rem;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #121212;
-    --color-fg: #e8e8e8;
-    --color-accent: #6ea8fe;
-    --color-muted: #a0a0a0;
-    --color-code-bg: #1e1e22;
-    --color-code-border: #2e2e33;
-  }
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-forge: cubic-bezier(0.7, 0, 0.2, 1);
+  --dur-fast: 180ms;
+  --dur-med: 480ms;
+  --dur-slow: 900ms;
 }
