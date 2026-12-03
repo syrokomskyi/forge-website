@@ -5,18 +5,82 @@ import { getCollection } from "astro:content";
 const docs = await getCollection("docs");
 ---
 
-<Base title="Home">
+<Base
+  title="Forge — the control layer for agent-built software"
+  description="AI agents write the code. Forge keeps the project engineered: decisions, rules, skills and verification live with the repository — independent of the agent, model or IDE doing the work."
+>
   <main>
-    <h1>forge-website</h1>
-    <p>An Astro site governed by Forge.</p>
-    <nav aria-label="Documentation">
-      <ul>
-        {docs.map((entry) => (
-          <li>
-            <a href={`/docs/${entry.id}/`}>{entry.data.title}</a> — {entry.data.description}
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <section class="hero">
+      <p class="eyebrow">Open source · Apache-2.0 · npm @warpgogol/forge</p>
+      <h1>AI agents write the code. Forge keeps the project engineered.</h1>
+      <p class="lede">
+        A repository-native control layer for AI-assisted development. Decisions, rules,
+        skills and verification live with the repository — independent of the agent,
+        model or IDE doing the work.
+      </p>
+      <div class="install-line">
+        <code>npm install @warpgogol/forge</code>
+      </div>
+    </section>
+
+    <section class="features">
+      <h2>The missing layer</h2>
+      <p>
+        Agents and models are interchangeable parts. The project needs a control layer
+        that isn't.
+      </p>
+      <div class="grid">
+        <article>
+          <h3>Governance that travels with the repo</h3>
+          <p>
+            RFCs, ADRs, invariants and agent skills live inside the repository they
+            govern. Switching agents, models or IDEs no longer resets the project's
+            memory to zero.
+          </p>
+        </article>
+        <article>
+          <h3>Verification gates, not promises</h3>
+          <p>
+            Every change merged to main passes deterministic verification gates —
+            session worktrees, integration gates, correctness auditing — not
+            "the agent says it's done".
+          </p>
+        </article>
+        <article>
+          <h3>Profiles shipped by plugins</h3>
+          <p>
+            Stack knowledge belongs to its stack plugin. <code>forge create</code>
+            scaffolds greenfield projects from plugin-shipped profiles — fetched from
+            npm, integrity-verified, version-pinned — a born-green start instead of
+            a born-broken one.
+          </p>
+        </article>
+        <article>
+          <h3>Proven on itself first</h3>
+          <p>
+            The monorepo that builds Forge is governed by Forge: 1,500+ RFCs, 130+ ADRs
+            and 41 agent skills — and this very website is a greenfield consumer created
+            through Forge's own plugin machinery.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="docs-link">
+      <h2>Documentation</h2>
+      <nav aria-label="Documentation">
+        <ul>
+          {docs.map((entry) => (
+            <li>
+              <a href={`/docs/${entry.id}/`}>{entry.data.title}</a> — {entry.data.description}
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <p class="muted">
+        Full documentation lives in the
+        <a href="https://github.com/syrokomskyi/forge">project repository</a>.
+      </p>
+    </section>
   </main>
 </Base>

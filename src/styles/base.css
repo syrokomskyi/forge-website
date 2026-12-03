@@ -22,3 +22,81 @@ h3 {
   font-family: var(--font-heading);
   line-height: 1.2;
 }
+
+.hero {
+  padding-block: calc(var(--space-unit) * 8) calc(var(--space-unit) * 6);
+}
+
+.eyebrow {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0 0 calc(var(--space-unit) * 2);
+}
+
+.hero h1 {
+  font-size: clamp(1.9rem, 4.5vw, 3rem);
+  margin: 0 0 calc(var(--space-unit) * 3);
+  max-width: 22ch;
+}
+
+.lede {
+  font-size: 1.15rem;
+  color: var(--color-muted);
+  max-width: 56ch;
+  margin: 0 0 calc(var(--space-unit) * 4);
+}
+
+.install-line {
+  margin-block-end: calc(var(--space-unit) * 2);
+}
+
+.install-line code {
+  display: inline-block;
+  padding: calc(var(--space-unit) * 1.5) calc(var(--space-unit) * 3);
+  background: var(--color-code-bg);
+  border: 1px solid var(--color-code-border);
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.features {
+  padding-block: calc(var(--space-unit) * 4);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 30ch), 1fr));
+  gap: calc(var(--space-unit) * 4);
+  margin-block-start: calc(var(--space-unit) * 3);
+}
+
+.grid article {
+  padding: calc(var(--space-unit) * 3);
+  border: 1px solid var(--color-code-border);
+  border-radius: 8px;
+}
+
+.grid h3 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+.grid p {
+  margin-bottom: 0;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.docs-link {
+  padding-block: calc(var(--space-unit) * 4);
+}
+
+.docs-link ul {
+  padding-inline-start: 1.2em;
+}
+
+.muted {
+  color: var(--color-muted);
+}

@@ -5,6 +5,8 @@
   --color-fg: #1a1a1a;
   --color-accent: #0057b8;
   --color-muted: #666666;
+  --color-code-bg: #f4f4f5;
+  --color-code-border: #e4e4e7;
   --space-unit: 0.5rem;
   --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-heading: var(--font-body);
@@ -18,5 +20,7 @@
     --color-fg: #e8e8e8;
     --color-accent: #6ea8fe;
     --color-muted: #a0a0a0;
+    --color-code-bg: #1e1e22;
+    --color-code-border: #2e2e33;
   }
 }
