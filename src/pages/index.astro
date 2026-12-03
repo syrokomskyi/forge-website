@@ -656,6 +656,9 @@ const npmDownloadsFmt = npmDownloads.toLocaleString("en-US");
       gsap.registerPlugin(ScrollTrigger);
       const lenis = new Lenis({ anchors: true });
       lenis.on("scroll", ScrollTrigger.update);
+      // pin re-engagement with a smoothed scroller jumps without this —
+      // ScrollTrigger needs to own scroll interception across pin boundaries
+      ScrollTrigger.normalizeScroll(true);
       gsap.ticker.add((time) => lenis.raf(time * 1000));
       gsap.ticker.lagSmoothing(0);
     }
@@ -930,11 +933,18 @@ const npmDownloadsFmt = npmDownloads.toLocaleString("en-US");
       document.fonts?.ready.then(() => {
         measureWindows();
         fitLines();
+        // font metrics shift the section's layout after the pin system has
+        // already measured it — without a refresh the spacer math stays
+        // stale by the delta and the pin re-engagement visibly jumps
+        ScrollTrigger.refresh();
       });
       let fitT = 0;
       window.addEventListener("resize", () => {
         window.clearTimeout(fitT);
-        fitT = window.setTimeout(fitLines, 160);
+        fitT = window.setTimeout(() => {
+          fitLines();
+          ScrollTrigger.refresh();
+        }, 160);
       });
 
       // --- The clockwork -------------------------------------------------
