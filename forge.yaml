@@ -61,6 +61,8 @@ policy:
     - .github/workflows/**
     - .github/CODEOWNERS
     - .forge/pinned.yaml
+push:
+  expectedRemote: "git@github.com:syrokomskyi/forge-website.git"
 profile: astro-site
 plugins:
   - "@warpgogol/forge-astro"
