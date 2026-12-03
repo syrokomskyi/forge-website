@@ -116,7 +116,7 @@ import "../styles/home.css";
           </button>
           <p class="agent-compat">
             Works with any agent that can touch your files —{" "}
-            <span class="agent-names">Devin · Windsurf · Cursor · Claude Code · Codex CLI</span> — and whatever ships
+            <span class="agent-names">Devin · Cursor · Claude Code · Codex CLI · Copilot</span> — and whatever ships
             next.
           </p>
           <p class="agent-fineprint">Requires filesystem and command-execution access · Node.js 24+ · pnpm</p>
@@ -154,13 +154,29 @@ import "../styles/home.css";
           <p class="problem-statement">
             <span class="problem-line problem-line-1">
               <span class="swap-window swap-agents" aria-label="Agents">
-                <span class="swap-word">Agents</span>
+                <span class="swap-strip" aria-hidden="true">
+                  <span class="swap-word">Agents</span>
+                  <span class="swap-word">Devin</span>
+                  <span class="swap-word">Cursor</span>
+                  <span class="swap-word">Claude Code</span>
+                  <span class="swap-word">Codex</span>
+                  <span class="swap-word">Copilot</span>
+                  <span class="swap-word">Agents</span>
+                </span>
               </span>{" "}
               are interchangeable parts.
             </span>
             <span class="problem-line problem-line-2">
               <span class="swap-window swap-models" aria-label="Models">
-                <span class="swap-word">Models</span>
+                <span class="swap-strip" aria-hidden="true">
+                  <span class="swap-word">Models</span>
+                  <span class="swap-word">GPT-5</span>
+                  <span class="swap-word">Claude</span>
+                  <span class="swap-word">Gemini</span>
+                  <span class="swap-word">Llama</span>
+                  <span class="swap-word">Mistral</span>
+                  <span class="swap-word">Models</span>
+                </span>
               </span>{" "}
               come and go.
             </span>
@@ -177,13 +193,126 @@ import "../styles/home.css";
           </p>
         </div>
         <figure class="problem-visual">
-          <img
-            src="/images/control-layer.svg"
-            alt="The repository as the fixed center of engineering gravity — agents, models and IDEs orbit it, interchangeable, while decisions and rules stay"
-            width="560"
-            height="560"
-            loading="lazy"
-          />
+          <svg
+            class="orbit"
+            viewBox="0 0 400 400"
+            role="img"
+            aria-label="The repository core glowing at the center while agent and model satellites occupy interchangeable orbit slots"
+          >
+            <defs>
+              <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffc964" stop-opacity="0.95" />
+                <stop offset="45%" stop-color="#ff7a1a" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#e2531d" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="coreSolid" cx="42%" cy="38%" r="65%">
+                <stop offset="0%" stop-color="#3a2a18" />
+                <stop offset="70%" stop-color="#18120c" />
+                <stop offset="100%" stop-color="#0e0c09" />
+              </radialGradient>
+            </defs>
+
+            <circle class="orbit-ring ring-agents" cx="200" cy="200" r="118" />
+            <circle class="orbit-ring ring-models" cx="200" cy="200" r="168" />
+
+            <circle class="core-halo" cx="200" cy="200" r="58" fill="url(#coreGlow)" />
+            <circle
+              class="core-body"
+              cx="200"
+              cy="200"
+              r="34"
+              fill="url(#coreSolid)"
+              stroke="#ff7a1a"
+              stroke-opacity="0.5"
+              stroke-width="1"
+            />
+            <text class="core-label" x="200" y="204">
+              repo
+            </text>
+
+            <g class="sat sat-static" transform="translate(200 82)">
+              <circle r="4.5" class="sat-dot" />
+              <text class="sat-label" y="-10">
+                Devin
+              </text>
+            </g>
+            <g class="sat sat-static" transform="translate(98 259)">
+              <circle r="4.5" class="sat-dot" />
+              <text class="sat-label" y="-10">
+                Cursor
+              </text>
+            </g>
+            <g class="sat-slot" transform="translate(302 259)">
+              <circle r="15" class="sat-slot-pulse" />
+              <g class="sat-chip" data-i="0">
+                <circle r="4.5" class="sat-dot sat-dot-hot" />
+                <text class="sat-label sat-label-hot" y="-10">
+                  Claude Code
+                </text>
+              </g>
+              <g class="sat-chip" data-i="1">
+                <circle r="4.5" class="sat-dot sat-dot-hot" />
+                <text class="sat-label sat-label-hot" y="-10">
+                  Codex
+                </text>
+              </g>
+              <g class="sat-chip" data-i="2">
+                <circle r="4.5" class="sat-dot sat-dot-hot" />
+                <text class="sat-label sat-label-hot" y="-10">
+                  Copilot
+                </text>
+              </g>
+              <g class="sat-chip" data-i="3">
+                <circle r="4.5" class="sat-dot sat-dot-hot" />
+                <text class="sat-label sat-label-hot" y="-10">
+                  Devin
+                </text>
+              </g>
+            </g>
+
+            <g class="sat sat-static sat-model" transform="translate(200 32)">
+              <circle r="4" class="sat-dot" />
+              <text class="sat-label" y="-9">
+                GPT-5
+              </text>
+            </g>
+            <g class="sat sat-static sat-model" transform="translate(55 282)">
+              <circle r="4" class="sat-dot" />
+              <text class="sat-label" y="-9">
+                Gemini
+              </text>
+            </g>
+            <g class="sat-slot" transform="translate(345 282)">
+              <circle r="14" class="sat-slot-pulse" />
+              <g class="sat-chip" data-i="0">
+                <circle r="4" class="sat-dot sat-dot-hot" />
+                <text class="sat-label sat-label-hot" y="-9">
+                  Claude
+                </text>
+              </g>
+              <g class="sat-chip" data-i="1">
+                <circle r="4" class="sat-dot sat-dot-hot" />
+                <text class="sat-label sat-label-hot" y="-9">
+                  Llama
+                </text>
+              </g>
+              <g class="sat-chip" data-i="2">
+                <circle r="4" class="sat-dot sat-dot-hot" />
+                <text class="sat-label sat-label-hot" y="-9">
+                  Mistral
+                </text>
+              </g>
+              <g class="sat-chip" data-i="3">
+                <circle r="4" class="sat-dot sat-dot-hot" />
+                <text class="sat-label sat-label-hot" y="-9">
+                  GPT-5
+                </text>
+              </g>
+            </g>
+          </svg>
+          <span class="pin-progress" aria-hidden="true">
+            <span class="pin-progress-fill"></span>
+          </span>
         </figure>
       </div>
     </section>
@@ -301,6 +430,7 @@ import "../styles/home.css";
 
   <script>
     import gsap from "gsap";
+    import Lenis from "lenis";
     import { ScrollTrigger } from "gsap/ScrollTrigger";
 
     // Forge home — interaction layer.
@@ -312,6 +442,15 @@ import "../styles/home.css";
     // Everything degrades to static content without JS or with reduced motion.
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // --- Lenis organic scroll — inertia-smoothed, drives ScrollTrigger --------
+    if (!reducedMotion) {
+      gsap.registerPlugin(ScrollTrigger);
+      const lenis = new Lenis({ anchors: true });
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add((time) => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+    }
 
     // --- Scroll reveals ---------------------------------------------------
     const revealObserver = new IntersectionObserver(
@@ -524,150 +663,160 @@ import "../styles/home.css";
       ).observe(document.getElementById("terminal")!);
     }
 
-    // --- Kinetic problem section — gsap scroll choreography ------------------
-    // The pinned sequence: agent names cycle inside the first sentence like
-    // parts in a slot machine, then model names in the second — literal
-    // interchangeability. At the punchline all motion stops: the contrast
-    // between churn and stillness is the narrative.
+    // --- Kinetic problem section — fully scroll-driven choreography ---------
+    // Every pixel of scroll visibly moves something: the slot strips rotate
+    // word by word as you scroll, the orbit satellites crossfade in step, and
+    // the punchline resolves blur-to-sharp. No timers, no dead air — the
+    // visitor's scroll IS the animation clock.
     const problemSection = document.querySelector(".problem");
     if (problemSection && !reducedMotion) {
-      gsap.registerPlugin(ScrollTrigger);
       problemSection.classList.add("problem-pin-active");
 
       const line1 = problemSection.querySelector(".problem-line-1")!;
       const line2 = problemSection.querySelector(".problem-line-2")!;
       const punchWords = problemSection.querySelectorAll(".pw");
       const sub = problemSection.querySelector(".problem-sub")!;
-      const visual = problemSection.querySelector(".problem-visual");
-      const agentsWindow = problemSection.querySelector(".swap-agents")!;
-      const modelsWindow = problemSection.querySelector(".swap-models")!;
+      const visual = problemSection.querySelector(".problem-visual")!;
+      const stripAgents = problemSection.querySelector(".swap-agents .swap-strip")!;
+      const stripModels = problemSection.querySelector(".swap-models .swap-strip")!;
+      const rings = problemSection.querySelectorAll(".orbit-ring");
+      const staticSats = problemSection.querySelectorAll(".sat-static");
+      const slots = problemSection.querySelectorAll(".sat-slot");
+      const agentChips = slots[0]?.querySelectorAll(".sat-chip") ?? [];
+      const modelChips = slots[1]?.querySelectorAll(".sat-chip") ?? [];
+      const coreHalo = problemSection.querySelector(".core-halo")!;
+      const progressFill = problemSection.querySelector(".pin-progress-fill")!;
 
-      const AGENT_WORDS = ["Devin", "Cursor", "Windsurf", "Claude Code", "Codex", "Agents"];
-      const MODEL_WORDS = ["GPT-5", "Claude", "Gemini", "Llama", "Mistral", "Models"];
+      // Exact-fit each swap window to its longest rendered word — no
+      // clipping, no dead space, independent of font metrics.
+      for (const win of [stripAgents, stripModels]) {
+        const words = win.querySelectorAll(".swap-word");
+        const widest = Math.max(...Array.from(words).map((w) => w.getBoundingClientRect().width));
+        (win.closest(".swap-window") as HTMLElement).style.width = `${Math.ceil(widest) + 2}px`;
+      }
 
-      // Slot-machine cycler — time-based while its phase owns the pin.
-      const makeCycler = (windowEl: Element, words: string[]) => {
-        const wordEl = windowEl.querySelector(".swap-word") as HTMLElement;
-        let i = 0;
-        let timer: ReturnType<typeof setInterval> | null = null;
-        const swapOnce = () => {
-          gsap.to(wordEl, {
-            yPercent: -110,
-            opacity: 0,
-            duration: 0.2,
-            ease: "power2.in",
-            onComplete: () => {
-              i = (i + 1) % words.length;
-              wordEl.textContent = words[i]!;
-              gsap.fromTo(
-                wordEl,
-                { yPercent: 110, opacity: 0 },
-                { yPercent: 0, opacity: 1, duration: 0.28, ease: "power3.out" },
-              );
-            },
-          });
-        };
-        return {
-          start() {
-            if (timer) return;
-            // begin the cycle on the second list entry — index 0 is either the
-            // generic word or wherever a previous phase left off
-            timer = setInterval(swapOnce, 850);
-          },
-          settle(finalWord: string) {
-            if (timer) {
-              clearInterval(timer);
-              timer = null;
-            }
-            i = words.indexOf(finalWord);
-            wordEl.textContent = finalWord;
-            gsap.set(wordEl, { yPercent: 0, opacity: 1 });
-          },
-        };
+      const WORDS_PER_STRIP = 7;
+      const stepP = (i: number) => -(i / WORDS_PER_STRIP) * 100;
+
+      // Strip rotation: 6 stepped tweens distributed across `span` timeline
+      // units starting at `at` — every step is direct scroll manipulation.
+      const addStripRotation = (tl: gsap.core.Timeline, strip: Element, at: number, span: number) => {
+        const stepLen = span / 6;
+        for (let i = 1; i < WORDS_PER_STRIP; i++) {
+          tl.to(strip, { yPercent: stepP(i), duration: stepLen * 0.62, ease: "power2.inOut" }, at + (i - 1) * stepLen);
+        }
       };
 
-      const agentsCycler = makeCycler(agentsWindow, AGENT_WORDS);
-      const modelsCycler = makeCycler(modelsWindow, MODEL_WORDS);
-      let phase: "agents" | "models" | "final" | "none" = "none";
-
-      const setPhase = (next: typeof phase) => {
-        if (next === phase) return;
-        phase = next;
-        agentsCycler.settle("Agents");
-        modelsCycler.settle("Models");
-        if (next === "agents") agentsCycler.start();
-        if (next === "models") modelsCycler.start();
+      // Satellite chip crossfade at a timeline position.
+      const addChipSwap = (
+        tl: gsap.core.Timeline,
+        chips: NodeListOf<Element> | never[],
+        chipIdx: number,
+        at: number,
+      ) => {
+        if (!chips.length || chipIdx >= chips.length) return;
+        tl.to(chips[chipIdx - 1]!, { opacity: 0, scale: 0.4, duration: 0.22, ease: "power2.in" }, at);
+        tl.fromTo(
+          chips[chipIdx]!,
+          { opacity: 0, scale: 0.4 },
+          { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" },
+          at + 0.14,
+        );
       };
 
       const mm = gsap.matchMedia();
 
-      // Desktop — full pinned choreography.
+      // ============ Desktop — pinned scroll-driven sequence ============
       mm.add("(min-width: 56rem)", () => {
         gsap.set(line2, { opacity: 0.22 });
         gsap.set(punchWords, { opacity: 0, y: 26, filter: "blur(8px)" });
-        gsap.set(visual, { opacity: 0.35, scale: 0.97 });
+        gsap.set(visual, { opacity: 0.75 });
 
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: problemSection,
             start: "top top",
-            end: "+=260%",
+            end: "+=210%",
             pin: true,
-            scrub: 0.6,
-            onUpdate: (self) => {
-              const p = self.progress;
-              if (p < 0.34) setPhase("agents");
-              else if (p < 0.64) setPhase("models");
-              else setPhase("final");
-            },
-            onLeaveBack: () => setPhase("none"),
+            scrub: 0.45,
           },
         });
 
-        tl.from([line1, line2], { y: 34, opacity: 0, stagger: 0.35, duration: 0.8 }, 0)
-          // hold: agents phase churns on its own timer
-          .to({}, { duration: 2.2 })
-          // handover — line 1 sinks, line 2 ignites
-          .to(line1, { opacity: 0.16, duration: 0.8 }, 3.2)
-          .to(line2, { opacity: 1, duration: 0.8 }, 3.2)
-          // hold: models phase
-          .to({}, { duration: 2.2 })
-          // everything interchangeable sinks away
-          .to(line1, { opacity: 0.08, duration: 0.9 }, 6.4)
-          .to(line2, { opacity: 0.1, duration: 0.9 }, 6.4)
-          .to(sub, { opacity: 0.25, duration: 0.9 }, 6.4)
-          // the punchline — word by word, blur to sharp, hot words burn
-          .to(
-            punchWords,
-            {
-              opacity: 1,
-              y: 0,
-              filter: "blur(0px)",
-              stagger: 0.22,
-              duration: 0.7,
-              ease: "power3.out",
-            },
-            7.1,
-          )
-          .to(visual, { opacity: 1, scale: 1, duration: 1.6, ease: "power2.out" }, 7.4)
-          .to({}, { duration: 0.9 });
+        // the hairline progress indicator spans the whole sequence
+        tl.fromTo(progressFill, { scaleX: 0 }, { scaleX: 1, duration: 10, ease: "none" }, 0);
 
-        return () => {
-          setPhase("none");
-        };
+        // entrance — lines slide up as the pin engages
+        tl.from([line1, line2], { y: 34, opacity: 0, stagger: 0.25, duration: 0.6 }, 0);
+
+        // ACT I — the agents slot rotates with the scroll, satellites swap in step
+        addStripRotation(tl, stripAgents, 0.7, 2.6);
+        addChipSwap(tl, agentChips, 1, 1.5);
+        addChipSwap(tl, agentChips, 2, 2.3);
+        addChipSwap(tl, agentChips, 3, 3.0);
+
+        // handover — line 1 sinks, line 2 ignites
+        tl.to(line1, { opacity: 0.16, duration: 0.55 }, 3.6);
+        tl.to(line2, { opacity: 1, duration: 0.55 }, 3.6);
+
+        // ACT II — models churn the same way
+        addStripRotation(tl, stripModels, 4.2, 2.6);
+        addChipSwap(tl, modelChips, 1, 5.0);
+        addChipSwap(tl, modelChips, 2, 5.8);
+        addChipSwap(tl, modelChips, 3, 6.5);
+
+        // sink — everything interchangeable falls away
+        tl.to(line1, { opacity: 0.07, duration: 0.6 }, 7.0);
+        tl.to(line2, { opacity: 0.09, duration: 0.6 }, 7.0);
+        tl.to(sub, { opacity: 0.25, duration: 0.6 }, 7.0);
+        tl.to([...Array.from(staticSats), ...Array.from(slots)], { opacity: 0.18, duration: 0.7 }, 7.1);
+        tl.to(Array.from(rings), { opacity: 0.12, duration: 0.7 }, 7.1);
+
+        // ACT III — the punchline; the core outshines everything that orbited it
+        tl.to(
+          punchWords,
+          {
+            opacity: 1,
+            y: 0,
+            filter: "blur(0px)",
+            stagger: 0.16,
+            duration: 0.55,
+            ease: "power3.out",
+          },
+          7.5,
+        );
+        tl.to(visual, { opacity: 1, duration: 1.2, ease: "power2.out" }, 7.6);
+        tl.fromTo(
+          coreHalo,
+          { scale: 1, transformOrigin: "200px 200px" },
+          { scale: 1.45, duration: 1.6, ease: "power2.out" },
+          7.6,
+        );
+
+        return () => {};
       });
 
-      // Narrow screens — no pin; cyclers run while the section is in view,
-      // punchline scrubs in as the section passes through the viewport.
+      // ============ Narrow — unpinned but still scroll-driven ============
       mm.add("(max-width: 55.99rem)", () => {
-        ScrollTrigger.create({
-          trigger: problemSection,
-          start: "top 75%",
-          end: "bottom 25%",
-          onEnter: () => setPhase("agents"),
-          onEnterBack: () => setPhase("agents"),
-          onLeave: () => setPhase("none"),
-          onLeaveBack: () => setPhase("none"),
+        // strips rotate once through as the section traverses the viewport
+        gsap.to(stripAgents, {
+          yPercent: stepP(WORDS_PER_STRIP - 1),
+          ease: "none",
+          scrollTrigger: {
+            trigger: line1,
+            start: "top 85%",
+            end: "top 30%",
+            scrub: true,
+          },
+        });
+        gsap.to(stripModels, {
+          yPercent: stepP(WORDS_PER_STRIP - 1),
+          ease: "none",
+          scrollTrigger: {
+            trigger: line2,
+            start: "top 85%",
+            end: "top 30%",
+            scrub: true,
+          },
         });
 
         gsap.set(punchWords, { opacity: 0.15 });
@@ -683,9 +832,7 @@ import "../styles/home.css";
           },
         });
 
-        return () => {
-          setPhase("none");
-        };
+        return () => {};
       });
 
       // Fonts change the geometry — recalculate pin distances once they land.

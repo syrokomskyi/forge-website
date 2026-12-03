@@ -866,17 +866,21 @@ section {
   color: var(--color-fg);
 }
 
-.swap-agents {
-  min-width: 5.2ch;
-}
+/* exact width is measured from the rendered words at runtime —
+   the guess-free approach keeps every word tight and unclipped */
 
-.swap-models {
-  min-width: 4.4ch;
+.swap-strip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: max-content;
+  will-change: transform;
 }
 
 .swap-word {
-  display: inline-block;
-  will-change: transform;
+  display: block;
+  height: 1.15em;
+  line-height: 1.15em;
   /* the slot content is the hot interchangeable part — ember-tinted */
   color: var(--color-ember);
 }
@@ -919,4 +923,116 @@ section {
     justify-content: center;
     flex-wrap: wrap;
   }
+}
+
+/* ============ ORBIT — the animated control-layer visual ============ */
+.orbit {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.orbit-ring {
+  fill: none;
+  stroke: var(--color-accent-line);
+  stroke-width: 1;
+  stroke-dasharray: 3 7;
+  opacity: 0.9;
+}
+
+.ring-models {
+  opacity: 0.55;
+  stroke-dasharray: 2 8;
+}
+
+.core-halo {
+  transform-origin: 200px 200px;
+}
+
+.core-label {
+  fill: var(--color-spark);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-anchor: middle;
+}
+
+.sat-label {
+  fill: var(--color-fg-dim);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  text-anchor: middle;
+}
+
+.sat-dot {
+  fill: var(--color-muted);
+}
+
+.sat-dot-hot {
+  fill: var(--color-ember);
+}
+
+.sat-label-hot {
+  fill: var(--color-amber);
+}
+
+/* swap-slot chips — all but the first hidden; gsap crossfades them */
+.sat-chip {
+  opacity: 0;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.sat-chip[data-i="0"] {
+  opacity: 1;
+}
+
+.sat-slot-pulse {
+  fill: none;
+  stroke: var(--color-accent-line);
+  stroke-width: 1;
+  opacity: 0.35;
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: slot-pulse 2.6s var(--ease-forge) infinite;
+}
+
+@keyframes slot-pulse {
+  0%,
+  100% {
+    transform: scale(0.85);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.1;
+  }
+}
+
+/* pin progress hairline — communicates 'you are inside a scroll sequence' */
+.pin-progress {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -2.2rem;
+  height: 2px;
+  background: var(--color-line);
+  border-radius: 2px;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.problem-pin-active .pin-progress {
+  opacity: 1;
+}
+
+.pin-progress-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--color-flame), var(--color-ember), var(--color-spark));
+  transform: scaleX(0);
+  transform-origin: left;
 }
