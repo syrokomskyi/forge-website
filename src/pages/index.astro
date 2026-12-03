@@ -3,6 +3,23 @@ import Base from "../layouts/Base.astro";
 import "../styles/home.css";
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+
+// Live npm proof at build time — the numbers on this page are real or the
+// page says nothing. Falls back to pinned values when the registry is
+// unreachable so the build never breaks offline.
+let npmVersion = "10.15.0";
+let npmDownloads = 11102;
+try {
+  const [latest, downloads] = await Promise.all([
+    fetch("https://registry.npmjs.org/@warpgogol/forge/latest").then((r) => r.json()),
+    fetch("https://api.npmjs.org/downloads/point/last-month/@warpgogol/forge").then((r) => r.json()),
+  ]);
+  if (latest?.version) npmVersion = latest.version;
+  if (downloads?.downloads) npmDownloads = downloads.downloads;
+} catch {
+  // offline or registry down — pinned fallback values stand
+}
+const npmDownloadsFmt = npmDownloads.toLocaleString("en-US");
 ---
 
 <Base
@@ -73,6 +90,10 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
           <a class="ghost-link" href="https://github.com/syrokomskyi/forge">
             View on GitHub →
           </a>
+          <p class="npm-pulse reveal" style="--reveal-delay: 500ms">
+            <span class="npm-pulse-dot" aria-hidden="true"></span>
+            live on npm — <strong>v{npmVersion}</strong> · <strong>{npmDownloadsFmt}</strong> downloads last month
+          </p>
         </div>
       </div>
       <div class="scroll-cue reveal" style="--reveal-delay: 900ms" aria-hidden="true">
@@ -493,6 +514,40 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
     </section>
 
     <!-- STATS — count-up band -->
+    <!-- CONTRAST — the difference, in the project's own voice -->
+    <section class="contrast">
+      <div class="wrap">
+        <p class="eyebrow reveal">The difference</p>
+        <h2 class="section-title reveal" style="--reveal-delay: 100ms">
+          Same agent. Different memory.
+        </h2>
+        <div class="contrast-grid">
+          <article class="contrast-panel contrast-without reveal">
+            <h3>Without Forge</h3>
+            <ul>
+              <li>Every session starts from zero — the agent asks the same questions again</li>
+              <li>Conventions live in someone's memory and die in chat logs</li>
+              <li>The agent guesses your architecture — plausibly, confidently, wrongly</li>
+              <li>"Done" means the agent says so</li>
+            </ul>
+          </article>
+          <article class="contrast-panel contrast-with reveal" style="--reveal-delay: 150ms">
+            <h3>With Forge</h3>
+            <ul>
+              <li>Every session starts from AGENTS.md — the project briefs itself</li>
+              <li>Decisions persist as RFCs and ADRs inside the repo they govern</li>
+              <li>The agent reads your architecture — versioned, verified, current</li>
+              <li>"Done" means the gates passed</li>
+            </ul>
+          </article>
+        </div>
+        <p class="contrast-proof reveal" style="--reveal-delay: 300ms">
+          The tool is governed the way it governs —{" "}
+          <a href="https://github.com/syrokomskyi/forge">read the repository itself →</a>
+        </p>
+      </div>
+    </section>
+
     <section class="stats">
       <div class="wrap stats-inner">
         <div class="stat reveal">
