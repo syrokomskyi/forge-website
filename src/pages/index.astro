@@ -893,10 +893,10 @@ const npmDownloadsFmt = npmDownloads.toLocaleString("en-US");
           if (off < 85 && front > 0) {
             const shell = 1 - off / 85;
             const spread = 1 / Math.max(Math.sqrt(front / 90), 0.35);
-            const shove = shell * spread * 3.2;
+            const shove = shell * spread * 1.7;
             p.jvx += (bdx / bd) * shove;
             p.jvy += (bdy / bd) * shove;
-            p.hot = Math.min(1, p.hot + shell * spread * 0.55);
+            p.hot = Math.min(1, p.hot + shell * spread * 0.35);
           }
         }
         // displacement is pure integration of velocity — nothing teleports back
