@@ -889,7 +889,11 @@ const npmDownloadsFmt = npmDownloads.toLocaleString("en-US");
             const spread = 1 / Math.max(Math.sqrt(front / 90), 0.35);
             const shove = shell * spread * 1.7 * b.power;
             p.jvx += (bdx / bd) * shove;
-            p.jvy += (bdy / bd) * shove;
+            // vertical shove is damped hard: particles already ride the
+            // thermal column upward, so an undamped vertical kick compounds
+            // with buoyancy and reads as a catapult, while the same energy
+            // sideways reads as natural stirring air
+            p.jvy += (bdy / bd) * shove * 0.3;
             p.hot = Math.min(1, p.hot + shell * spread * 0.35 * b.power);
           }
         }
