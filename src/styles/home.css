@@ -161,13 +161,44 @@
 }
 
 .install-copy {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-faint);
-  border-left: 1px solid var(--color-line);
-  padding-left: 0.75rem;
-  transition: color var(--dur-fast);
+  color: var(--color-fg-dim);
+  transition:
+    color var(--dur-fast),
+    border-color var(--dur-fast),
+    background var(--dur-fast);
+}
+
+.copy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  align-self: center;
+  padding: 0.32rem 0.6rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 6px;
+  background: var(--color-bg-raise);
+  white-space: nowrap;
+}
+
+.copy-pill svg {
+  flex-shrink: 0;
+}
+
+.install-chip:hover .copy-pill,
+.prompt-chip:hover .copy-pill {
+  color: var(--color-spark);
+  border-color: var(--color-accent-line);
+  background: var(--color-accent-soft);
+}
+
+.install-chip.copied .copy-pill,
+.prompt-chip.copied .copy-pill {
+  color: var(--color-term-green);
+  border-color: var(--color-term-green);
+  background: rgba(125, 216, 125, 0.08);
 }
 
 .install-chip:hover .install-copy {
@@ -819,10 +850,8 @@ section {
 }
 
 .prompt-chip .install-copy {
-  border-left: 1px solid var(--color-line);
-  padding-left: 0.9rem;
   align-self: center;
-  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .prompt-chip.copied {
