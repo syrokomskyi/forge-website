@@ -831,7 +831,7 @@ const npmDownloadsFmt = npmDownloads.toLocaleString("en-US");
             const speed = Math.hypot(ivx, ivy);
             if (speed > 480 && now - lastEmission > 65) {
               lastEmission = now;
-              detonate(ev.clientX, ev.clientY, Math.min(0.28 + (speed - 480) / 2400, 0.65));
+              detonate(ev.clientX, ev.clientY, Math.min(0.28 + (speed - 480) / 2400, 0.65), 230);
             }
           }
           lastPX = ev.clientX;
@@ -859,10 +859,10 @@ const npmDownloadsFmt = npmDownloads.toLocaleString("en-US");
       // the closer the shell center passes. Energy spreads over the growing
       // circumference, so the push weakens as 1/sqrt(radius) — the blast is
       // sharp near the tap and a gentle gust across the bed
-      const blasts: { x: number; y: number; birth: number; power: number }[] = [];
-      const detonate = (cx: number, cy: number, power: number) => {
+      const blasts: { x: number; y: number; birth: number; power: number; maxR: number }[] = [];
+      const detonate = (cx: number, cy: number, power: number, maxR = Infinity) => {
         const rect = canvas.getBoundingClientRect();
-        blasts.push({ x: cx - rect.left, y: cy - rect.top, birth: performance.now(), power });
+        blasts.push({ x: cx - rect.left, y: cy - rect.top, birth: performance.now(), power, maxR });
         if (blasts.length > 14) blasts.shift();
       };
       window.addEventListener("pointerdown", (ev) => detonate(ev.clientX, ev.clientY, 1), { passive: true });
@@ -877,6 +877,9 @@ const npmDownloadsFmt = npmDownloads.toLocaleString("en-US");
         for (const b of blasts) {
           const age = (performance.now() - b.birth) / 1000;
           const front = age * 950;
+          // a stroke's disturbance dissipates locally — beyond its reach
+          // the wave has diffused into still air and shoves nothing
+          if (front > b.maxR) continue;
           const bdx = p.x - b.x;
           const bdy = p.y - b.y;
           const bd = Math.sqrt(bdx * bdx + bdy * bdy) || 1;
