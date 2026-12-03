@@ -838,34 +838,45 @@ const npmDownloadsFmt = npmDownloads.toLocaleString("en-US");
       // velocity injected near the cursor, decaying fast; jx/jy is its
       // integrated displacement, relaxing back to the natural path slowly;
       // hot is a brief brightness spike
+      // physically this is Stokes drag, not a force field: the moving
+      // pointer entrains air, and airborne embers are light enough to be
+      // CARRIED by the air rather than kicked. A particle's perturbation
+      // velocity relaxes toward the local air velocity — proportional to
+      // the difference, never impulsive — so it accelerates into the
+      // sweep gradually, swirls with it, and when the air stops the same
+      // drag (target velocity zero) bleeds the motion off continuously.
+      // Acceleration, never impulses. Drag, never walls.
       const stirRadius = 170;
+      const relax = 0.075; // drag coupling per frame — light particles, ~0.25s time constant
       const stir = (p: { jx: number; jy: number; jvx: number; jvy: number; hot: number; x: number; y: number }) => {
         const dx = p.x - ptrX;
         const dy = p.y - ptrY;
         const d2 = dx * dx + dy * dy;
+        let airX = 0;
+        let airY = 0;
         if (d2 < stirRadius * stirRadius) {
-          const d = Math.sqrt(d2) || 1;
-          const fall = 1 - d / stirRadius;
+          const fall = 1 - Math.sqrt(d2) / stirRadius;
+          const f2 = fall * fall;
+          // air near the cursor moves at a fraction of its speed — px/s to px/frame
+          airX = pvx * 0.016 * 0.45 * f2;
+          airY = pvy * 0.016 * 0.45 * f2;
           const speed = Math.hypot(pvx, pvy);
-          if (speed > 60) {
-            const gain = fall * fall * Math.min(speed, 2600) * 0.00002;
-            p.jvx += (pvx / speed) * speed * gain;
-            p.jvy += (pvy / speed) * speed * gain;
-            p.hot = Math.min(1, p.hot + fall * Math.min(speed / 1400, 1) * 0.5);
-          }
+          if (speed > 60) p.hot = Math.min(1, p.hot + f2 * Math.min(speed / 1600, 1) * 0.35);
         }
-        p.jx = (p.jx + p.jvx) * 0.94;
-        p.jy = (p.jy + p.jvy) * 0.94;
-        p.jvx *= 0.86;
-        p.jvy *= 0.86;
-        p.hot *= 0.94;
+        p.jvx += (airX - p.jvx) * relax;
+        p.jvy += (airY - p.jvy) * relax;
+        // displacement is pure integration of velocity — nothing teleports back
+        p.jx += p.jvx;
+        p.jy += p.jvy;
+        p.hot *= 0.95;
       };
 
       let fireT = 0;
       const fireTick = () => {
-        // pointer velocity decays fast — a still cursor stirs nothing
-        pvx *= 0.82;
-        pvy *= 0.82;
+        // moving air has inertia — it keeps swirling briefly after the
+        // cursor stops, then dies out on its own
+        pvx *= 0.9;
+        pvy *= 0.9;
 
         fireT += 1 / 60;
 
@@ -948,6 +959,8 @@ const npmDownloadsFmt = npmDownloads.toLocaleString("en-US");
           const e = embers[i]!;
           e.life++;
           stir(e);
+          e.jx = 0;
+          e.jy = 0;
           e.x += e.vx + Math.sin((e.life + i * 37) / 60) * 0.25 + e.jvx;
           e.y -= e.vy - e.jvy;
           const fade = e.life < 40 ? e.life / 40 : e.maxLife - e.life < 80 ? (e.maxLife - e.life) / 80 : 1;
