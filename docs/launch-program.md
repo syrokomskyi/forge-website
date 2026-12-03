@@ -56,3 +56,24 @@ Fixed with `ScrollTrigger.normalizeScroll(true)` + `ScrollTrigger.refresh()` aft
 font-fit pass — measured continuity at the boundary is now within frame-granularity
 (0px down, no positive excursion up). If pinning behavior is ever touched, re-verify
 with the wheel-walk probe, not by eye.
+
+## Addendum 2026-12-03 — the escape push does not promote main
+
+When FLOW-PUSH-08/15 forces the operator-sanctioned escape
+(`FORGE_FLOW_OP=push git push origin develop main`), the push moves only
+the refs you name — and if local `main` was never fast-forwarded to the
+integrated develop head, production silently builds the pre-fire state.
+Cost today: the first post-fire deploy published the molten seam while
+develop carried the entire living-fire line.
+
+Correct escape sequence:
+
+```bash
+git branch -f main develop            # main is never checked out here — safe
+FORGE_FLOW_OP=push git push origin develop main
+gh workflow run deploy.yml            # dispatch AFTER both refs are out
+```
+
+Never dispatch before confirming `git log --oneline -1 origin/main` shows
+the intended head — a queued workflow builds whatever main was at its
+start.
