@@ -782,8 +782,41 @@ const npmDownloadsFmt = npmDownloads.toLocaleString("en-US");
         };
       };
 
+      // the bellows: pointer velocity pumps wind energy into the fire.
+      // energy accumulates with speed (capped) and decays exponentially,
+      // like real bellows — a gust flares the bed, then it relaxes back
+      let wind = 0; // 0..1 — smoothed fire energy
+      let gust = 0; // -1..1 — signed horizontal gust, leans the flames
+      let lastPX = -1;
+      let lastPY = -1;
+      let lastPT = 0;
+      window.addEventListener(
+        "pointermove",
+        (ev) => {
+          const now = performance.now();
+          const dt = (now - lastPT) / 1000;
+          if (lastPX >= 0 && dt > 0.004 && dt < 0.4) {
+            const dx = ev.clientX - lastPX;
+            const dy = ev.clientY - lastPY;
+            const speed = Math.min(Math.hypot(dx, dy) / dt, 4200); // px/s
+            wind = Math.min(1, wind + (speed / 2200) * 0.45);
+            gust = Math.max(-1, Math.min(1, gust + (dx / dt / 2400) * 0.35));
+          }
+          lastPX = ev.clientX;
+          lastPY = ev.clientY;
+          lastPT = now;
+        },
+        { passive: true },
+      );
+
       let fireT = 0;
       const fireTick = () => {
+        // bellows relaxation — energy bleeds off even between frames of input
+        wind *= 0.955;
+        gust *= 0.9;
+        if (wind < 0.002) wind = 0;
+        const blaze = 0.55 + 0.45 * wind; // global intensity multiplier
+
         fireT += 1 / 60;
 
         // heat blobs — big soft additive glows hugging the edge
@@ -791,7 +824,7 @@ const npmDownloadsFmt = npmDownloads.toLocaleString("en-US");
         for (const b of blobs) {
           const wx = blobX(b, fireT);
           const breathe = 0.55 + 0.45 * n1d(fireT * 0.5 + b.seed * 2.3);
-          const alpha = 0.1 + 0.13 * breathe;
+          const alpha = (0.1 + 0.13 * breathe) * (0.55 + 1.5 * wind);
           const r = b.r * (0.85 + 0.3 * breathe);
           const g = ctx!.createRadialGradient(wx, height + 30, 0, wx, height + 30, r * 2.6);
           g.addColorStop(0, `hsla(22, 95%, 52%, ${alpha})`);
@@ -804,26 +837,32 @@ const npmDownloadsFmt = npmDownloads.toLocaleString("en-US");
         }
 
         // flame particles — dense, hot, turbulent, cooling as they rise
-        const targetFlames = Math.min(420, Math.floor(width / 3.4));
+        const baseFlames = Math.min(420, Math.floor(width / 3.4));
+        const targetFlames = Math.floor(baseFlames * (0.65 + 1.1 * wind));
         while (flames.length < targetFlames) flames.push(spawnFlame());
         for (let i = flames.length - 1; i >= 0; i--) {
           const f = flames[i]!;
           f.life++;
           const t = f.life / f.maxLife;
           if (t >= 1) {
-            flames[i] = spawnFlame();
+            if (flames.length > targetFlames) {
+              flames.splice(i, 1);
+            } else {
+              flames[i] = spawnFlame();
+            }
             continue;
           }
-          f.y -= f.vy * (1 - t * 0.45);
-          // turbulence grows as the flame rises and thins
-          const sway = n1d(f.seed + f.life * 0.045) * (3 + t * 26);
-          f.x = f.x0 + sway + n1d(f.seed * 2.7 + fireT * 0.7) * 4;
+          // wind feeds the burn: faster rise, stronger lean, hotter glow
+          f.y -= f.vy * (1 - t * 0.45) * (0.85 + 0.55 * wind);
+          // turbulence grows as the flame rises and thins; gusts lean the bed
+          const sway = n1d(f.seed + f.life * 0.045) * (3 + t * 26) * (1 + wind * 0.8);
+          f.x = f.x0 + sway + n1d(f.seed * 2.7 + fireT * 0.7) * 4 + gust * (14 + t * 30);
 
           // fire spectrum: white-hot birth -> amber -> deep red death
-          const hue = 48 - t * 34;
-          const light = 78 - t * 34;
-          const alpha = (t < 0.12 ? t / 0.12 : 1 - (t - 0.12) / 0.88) * 0.5;
-          const rad = f.size * (1.6 - t * 0.9) * 3.8;
+          const hue = 48 - t * 34 + wind * 4;
+          const light = 78 - t * 34 + wind * 6;
+          const alpha = (t < 0.12 ? t / 0.12 : 1 - (t - 0.12) / 0.88) * 0.5 * blaze;
+          const rad = f.size * (1.6 - t * 0.9) * 3.8 * (0.85 + 0.75 * wind);
           const g = ctx!.createRadialGradient(f.x, f.y, 0, f.x, f.y, rad);
           g.addColorStop(0, `hsla(${hue}, 100%, ${light}%, ${alpha})`);
           g.addColorStop(1, `hsla(${hue - 6}, 90%, 40%, 0)`);
@@ -854,8 +893,8 @@ const npmDownloadsFmt = npmDownloads.toLocaleString("en-US");
         for (let i = embers.length - 1; i >= 0; i--) {
           const e = embers[i]!;
           e.life++;
-          e.x += e.vx + Math.sin((e.life + i * 37) / 60) * 0.25;
-          e.y -= e.vy;
+          e.x += e.vx + Math.sin((e.life + i * 37) / 60) * 0.25 + gust * 1.4;
+          e.y -= e.vy * (0.9 + 0.5 * wind);
           const fade = e.life < 40 ? e.life / 40 : e.maxLife - e.life < 80 ? (e.maxLife - e.life) / 80 : 1;
           // dissolve through the upper band — nothing ever clips the top edge
           const topFade = Math.min(1, Math.max(0, (e.y - height * 0.07) / (height * 0.2)));
