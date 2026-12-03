@@ -94,8 +94,13 @@ const npmDownloadsFmt = npmDownloads.toLocaleString("en-US");
             View on GitHub →
           </a>
           <p class="npm-pulse reveal" style="--reveal-delay: 500ms">
-            <span class="npm-pulse-dot" aria-hidden="true"></span>
-            live on npm <strong>v{npmVersion}</strong> · <strong>{npmDownloadsFmt}</strong> downloads last month
+            <span class="np-part">
+              <span class="npm-pulse-dot" aria-hidden="true"></span>live on npm
+            </span>
+            <strong class="np-part">v{npmVersion}</strong>
+            <span class="np-part">
+              <strong>{npmDownloadsFmt}</strong> downloads last month
+            </span>
           </p>
         </div>
       </div>
