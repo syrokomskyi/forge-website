@@ -829,9 +829,9 @@ const npmDownloadsFmt = npmDownloads.toLocaleString("en-US");
             // a fast stroke sheds micro-detonations along its path — the
             // wake propagates outward as waves, like a hand through air
             const speed = Math.hypot(ivx, ivy);
-            if (speed > 480 && now - lastEmission > 55) {
+            if (speed > 480 && now - lastEmission > 80) {
               lastEmission = now;
-              detonate(ev.clientX, ev.clientY, Math.min(0.3 + (speed - 480) / 2000, 1));
+              detonate(ev.clientX, ev.clientY, Math.min(0.18 + (speed - 480) / 3200, 0.45));
             }
           }
           lastPX = ev.clientX;
