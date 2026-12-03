@@ -53,7 +53,6 @@ const npmDownloadsFmt = npmDownloads.toLocaleString("en-US");
       <div class="hero-grid-bg" aria-hidden="true"></div>
       <div class="hero-seam" aria-hidden="true">
         <div class="hero-seam-glow"></div>
-        <div class="hero-seam-core"></div>
       </div>
       <div class="wrap hero-inner">
         <p class="eyebrow hero-eyebrow reveal">Open source · Apache-2.0</p>
@@ -733,6 +732,109 @@ const npmDownloadsFmt = npmDownloads.toLocaleString("en-US");
         hue: 18 + Math.random() * 24,
       });
 
+      // --- Living fire bed along the bottom edge -------------------------
+      // Fire is density + turbulence + spectrum: small hot particles rise
+      // from the edge with curl-ish sway, cooling white -> amber -> deep
+      // red; wandering glow blobs hug the bottom; everything composites
+      // additively so overlaps sum to white-hot. No straight lines — the
+      // edge itself is organic.
+      const n1d = (seed: number) => {
+        // cheap smooth 1d noise — layered sines of incommensurate frequency
+        return Math.sin(seed * 0.9) * 0.55 + Math.sin(seed * 0.37 + 1.7) * 0.3 + Math.sin(seed * 1.9 + 4.1) * 0.15;
+      };
+
+      interface Flame {
+        x0: number;
+        x: number;
+        y: number;
+        vy: number;
+        life: number;
+        maxLife: number;
+        size: number;
+        seed: number;
+      }
+
+      // wandering heat blobs — the glow that makes the bed read as fire
+      // rather than sparks: they drift horizontally and breathe in intensity
+      const blobs = Array.from({ length: 6 }, (_, i) => ({
+        fx: (i + 0.5) / 6,
+        seed: i * 137.7,
+        r: 90 + Math.random() * 80,
+      }));
+
+      const flames: Flame[] = [];
+      const blobX = (b: { fx: number; seed: number }, t: number) => (b.fx + n1d(t * 0.16 + b.seed) * 0.055) * width;
+      const spawnFlame = (): Flame => {
+        // 85% of flames are born inside a wandering heat colony — the rest
+        // anywhere along the edge, so the bed never dies between blobs
+        const b = blobs[Math.floor(Math.random() * blobs.length)]!;
+        const colony = Math.random() < 0.85;
+        const x0 = colony ? blobX(b, fireT) + n1d(Math.random() * 40) * b.r * 0.85 : Math.random() * width;
+        return {
+          x0,
+          x: 0,
+          y: height + 4 + Math.random() * 14,
+          vy: 1.1 + Math.random() * 2.1,
+          life: 0,
+          maxLife: 55 + Math.random() * 95,
+          size: 0.7 + Math.random() * 1.6,
+          seed: Math.random() * 1000,
+        };
+      };
+
+      let fireT = 0;
+      const fireTick = () => {
+        fireT += 1 / 60;
+
+        // heat blobs — big soft additive glows hugging the edge
+        ctx!.globalCompositeOperation = "lighter";
+        for (const b of blobs) {
+          const wx = blobX(b, fireT);
+          const breathe = 0.55 + 0.45 * n1d(fireT * 0.5 + b.seed * 2.3);
+          const alpha = 0.1 + 0.13 * breathe;
+          const r = b.r * (0.85 + 0.3 * breathe);
+          const g = ctx!.createRadialGradient(wx, height + 30, 0, wx, height + 30, r * 2.6);
+          g.addColorStop(0, `hsla(22, 95%, 52%, ${alpha})`);
+          g.addColorStop(0.45, `hsla(18, 90%, 44%, ${alpha * 0.55})`);
+          g.addColorStop(1, "hsla(14, 85%, 38%, 0)");
+          ctx!.fillStyle = g;
+          ctx!.beginPath();
+          ctx!.arc(wx, height + 30, r * 2.6, 0, Math.PI * 2);
+          ctx!.fill();
+        }
+
+        // flame particles — dense, hot, turbulent, cooling as they rise
+        const targetFlames = Math.min(420, Math.floor(width / 3.4));
+        while (flames.length < targetFlames) flames.push(spawnFlame());
+        for (let i = flames.length - 1; i >= 0; i--) {
+          const f = flames[i]!;
+          f.life++;
+          const t = f.life / f.maxLife;
+          if (t >= 1) {
+            flames[i] = spawnFlame();
+            continue;
+          }
+          f.y -= f.vy * (1 - t * 0.45);
+          // turbulence grows as the flame rises and thins
+          const sway = n1d(f.seed + f.life * 0.045) * (3 + t * 26);
+          f.x = f.x0 + sway + n1d(f.seed * 2.7 + fireT * 0.7) * 4;
+
+          // fire spectrum: white-hot birth -> amber -> deep red death
+          const hue = 48 - t * 34;
+          const light = 78 - t * 34;
+          const alpha = (t < 0.12 ? t / 0.12 : 1 - (t - 0.12) / 0.88) * 0.5;
+          const rad = f.size * (1.6 - t * 0.9) * 3.8;
+          const g = ctx!.createRadialGradient(f.x, f.y, 0, f.x, f.y, rad);
+          g.addColorStop(0, `hsla(${hue}, 100%, ${light}%, ${alpha})`);
+          g.addColorStop(1, `hsla(${hue - 6}, 90%, 40%, 0)`);
+          ctx!.fillStyle = g;
+          ctx!.beginPath();
+          ctx!.arc(f.x, f.y, rad, 0, Math.PI * 2);
+          ctx!.fill();
+        }
+        ctx!.globalCompositeOperation = "source-over";
+      };
+
       const resize = () => {
         const rect = canvas.parentElement!.getBoundingClientRect();
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -745,6 +847,7 @@ const npmDownloadsFmt = npmDownloads.toLocaleString("en-US");
 
       const tick = () => {
         ctx!.clearRect(0, 0, width, height);
+        fireTick();
         const target = Math.floor((width * height) / 26000);
         while (embers.length < target) embers.push(spawn());
 
