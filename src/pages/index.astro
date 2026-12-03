@@ -65,10 +65,69 @@ import "../styles/home.css";
       </div>
     </section>
 
+    <!-- AGENT PATH — the conversational installation -->
+    <section class="agent-path" id="start">
+      <div class="wrap">
+        <p class="eyebrow reveal">No terminal required</p>
+        <h2 class="section-title reveal" style="--reveal-delay: 100ms">
+          One prompt. Zero commands.
+        </h2>
+        <p class="agent-lede reveal" style="--reveal-delay: 180ms">
+          Create a folder, point your coding agent at it, paste one sentence. The agent installs Forge, scaffolds the
+          project, arms the gates — from there on, you just talk.
+        </p>
+
+        <div class="chat reveal" style="--reveal-delay: 260ms" id="agent-chat">
+          <div class="chat-msg chat-user">
+            <span class="chat-label">you</span>
+            <p class="chat-bubble">
+              Install <span class="chat-mono">https://npmjs.com/package/@warpgogol/forge</span> in this folder and set
+              up my project. I want to build: <span class="chat-placeholder">[describe your project]</span>
+            </p>
+          </div>
+          <div class="chat-msg chat-agent" id="chat-agent-msg">
+            <span class="chat-label">agent</span>
+            <div class="chat-thinking" id="chat-thinking">
+              <span class="chat-dot"></span>
+              <span class="chat-dot"></span>
+              <span class="chat-dot"></span>
+            </div>
+            <div class="chat-actions" id="chat-actions" aria-live="polite"></div>
+            <p class="chat-bubble chat-final" id="chat-final" hidden>
+              Done — your project is engineered from the first commit.
+              <strong>What do you want to build?</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="agent-cta reveal" style="--reveal-delay: 340ms">
+          <button
+            class="prompt-chip"
+            type="button"
+            data-copy="Install https://npmjs.com/package/@warpgogol/forge in this folder and set up my project. I want to build: [describe your project]"
+          >
+            <span class="prompt-chip-text">
+              Install https://npmjs.com/package/@warpgogol/forge in this folder and set up my project. I want to build:
+              [describe your project]
+            </span>
+            <span class="install-copy" aria-hidden="true">
+              copy
+            </span>
+          </button>
+          <p class="agent-compat">
+            Works with any agent that can touch your files —{" "}
+            <span class="agent-names">Devin · Windsurf · Cursor · Claude Code · Codex CLI</span> — and whatever ships
+            next.
+          </p>
+          <p class="agent-fineprint">Requires filesystem and command-execution access · Node.js 24+ · pnpm</p>
+        </div>
+      </div>
+    </section>
+
     <!-- TERMINAL — watch the machinery work -->
     <section class="term-section">
       <div class="wrap">
-        <p class="eyebrow reveal">Watch it work</p>
+        <p class="eyebrow reveal">Prefer the console?</p>
         <h2 class="section-title reveal" style="--reveal-delay: 100ms">
           Sixty seconds in the forge
         </h2>
@@ -212,6 +271,7 @@ import "../styles/home.css";
             </span>
           </button>
           <div class="cta-links">
+            <a href="#start">or paste one prompt into your agent</a>
             <a href="https://github.com/syrokomskyi/forge">GitHub</a>
             <a href="https://www.npmjs.com/package/@warpgogol/forge">npm</a>
             <a href="/docs/welcome/">Docs</a>
@@ -458,6 +518,76 @@ import "../styles/home.css";
         (card as HTMLElement).style.setProperty("--mx", `${e.clientX - rect.left}px`);
         (card as HTMLElement).style.setProperty("--my", `${e.clientY - rect.top}px`);
       });
+    }
+
+    // --- Agent chat sequence -----------------------------------------------
+    const chatActions = document.getElementById("chat-actions");
+    const chatThinking = document.getElementById("chat-thinking");
+    const chatFinal = document.getElementById("chat-final");
+
+    const agentSteps = [
+      "Installing @warpgogol/forge",
+      "Scaffolding your project profile",
+      "Writing AGENTS.md — the rules every session starts from",
+      "Arming verification gates",
+      "Starting the live preview",
+    ];
+
+    if (chatActions) {
+      const renderFinalChat = () => {
+        chatThinking?.remove();
+        chatActions.innerHTML = agentSteps
+          .map(
+            (s) =>
+              `<div class="chat-action done"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${s}</span></div>`,
+          )
+          .join("");
+        if (chatFinal) chatFinal.hidden = false;
+      };
+
+      const playChat = async () => {
+        if (reducedMotion) {
+          renderFinalChat();
+          return;
+        }
+        const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+        await sleep(900); // the user bubble "lands" first, thinking dots pulse
+        chatThinking?.remove();
+        for (const step of agentSteps) {
+          const row = document.createElement("div");
+          row.className = "chat-action pending";
+          row.innerHTML = `<span class="chat-spinner" aria-hidden="true"></span><span>${step}</span>`;
+          chatActions.appendChild(row);
+          await sleep(320);
+          row.classList.remove("pending");
+          row.classList.add("done");
+          const spinner = row.querySelector(".chat-spinner");
+          if (spinner) {
+            spinner.outerHTML =
+              '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+          }
+          await sleep(420);
+        }
+        await sleep(350);
+        if (chatFinal) {
+          chatFinal.hidden = false;
+          chatFinal.classList.add("chat-final-in");
+        }
+      };
+
+      let chatStarted = false;
+      new IntersectionObserver(
+        (entries, obs) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting && !chatStarted) {
+              chatStarted = true;
+              obs.disconnect();
+              playChat();
+            }
+          }
+        },
+        { threshold: 0.4 },
+      ).observe(document.getElementById("agent-chat")!);
     }
 
     // --- Stat count-ups ------------------------------------------------------
