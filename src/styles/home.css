@@ -56,9 +56,7 @@
   flex-direction: column;
   justify-content: center;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 90% 55% at 50% 110%, rgba(226, 83, 29, 0.16), transparent 60%),
-    radial-gradient(ellipse 60% 40% at 50% 115%, rgba(255, 122, 26, 0.12), transparent 55%), var(--color-bg);
+  background: radial-gradient(ellipse 90% 55% at 50% 110%, rgba(226, 83, 29, 0.2), transparent 60%), var(--color-bg);
 }
 
 .hero-grid-bg {
@@ -70,6 +68,104 @@
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 80% 70% at 50% 60%, black 20%, transparent 75%);
   pointer-events: none;
+}
+
+/* --- the molten seam — the hero's bottom edge burns like a crucible rim --- */
+.hero-seam {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 46%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-seam-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    /* tongues of heat licking upward at irregular positions */
+    radial-gradient(ellipse 7% 68% at 9% 112%, rgba(255, 158, 64, 0.5), transparent 68%),
+    radial-gradient(ellipse 5% 78% at 31% 118%, rgba(255, 190, 112, 0.55), transparent 70%),
+    radial-gradient(ellipse 8% 62% at 57% 110%, rgba(255, 122, 26, 0.45), transparent 66%),
+    radial-gradient(ellipse 6% 74% at 79% 116%, rgba(255, 190, 112, 0.52), transparent 69%),
+    radial-gradient(ellipse 7% 66% at 94% 112%, rgba(255, 158, 64, 0.48), transparent 67%),
+    /* organic hot spots along the edge — uneven heat, never a flat band */
+    radial-gradient(ellipse 22% 55% at 12% 108%, rgba(255, 122, 26, 0.6), transparent 62%),
+    radial-gradient(ellipse 26% 60% at 38% 112%, rgba(255, 158, 64, 0.68), transparent 65%),
+    radial-gradient(ellipse 20% 52% at 63% 106%, rgba(226, 83, 29, 0.55), transparent 60%),
+    radial-gradient(ellipse 24% 58% at 86% 110%, rgba(255, 122, 26, 0.64), transparent 63%),
+    /* the broad heat bed — present but subordinate to the hotspots */
+    linear-gradient(
+        to top,
+        rgba(255, 122, 26, 0.28) 0%,
+        rgba(226, 83, 29, 0.13) 30%,
+        rgba(226, 83, 29, 0.04) 58%,
+        transparent 80%
+      );
+  animation: seam-breathe 5.2s ease-in-out infinite;
+}
+
+.hero-seam-core {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 190, 112, 0.75) 8%,
+    rgba(255, 226, 170, 0.95) 22%,
+    rgba(255, 158, 64, 0.7) 35%,
+    rgba(255, 226, 170, 1) 51%,
+    rgba(255, 158, 64, 0.72) 66%,
+    rgba(255, 226, 170, 0.92) 82%,
+    rgba(255, 190, 112, 0.7) 93%,
+    transparent 100%
+  );
+  filter: blur(0.4px);
+  box-shadow:
+    0 0 8px 2px rgba(255, 226, 170, 0.85),
+    0 0 26px 5px rgba(255, 158, 64, 0.7),
+    0 0 64px 10px rgba(255, 122, 26, 0.5),
+    0 0 140px 24px rgba(226, 83, 29, 0.38);
+  animation: seam-core-flicker 3.1s ease-in-out infinite;
+}
+
+@keyframes seam-breathe {
+  0%,
+  100% {
+    opacity: 0.88;
+    transform: scaleY(1);
+  }
+  42% {
+    opacity: 1;
+    transform: scaleY(1.045);
+  }
+  67% {
+    opacity: 0.94;
+  }
+}
+
+@keyframes seam-core-flicker {
+  0%,
+  100% {
+    opacity: 0.92;
+  }
+  31% {
+    opacity: 1;
+  }
+  58% {
+    opacity: 0.84;
+  }
+  80% {
+    opacity: 0.97;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-seam-glow,
+  .hero-seam-core {
+    animation: none;
+  }
 }
 
 .hero-embers {
