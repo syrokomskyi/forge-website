@@ -986,57 +986,86 @@ section {
   text-anchor: middle;
 }
 
-.sat-label {
+/* clockwork orbit — rails, minute ticks, spokes, detents */
+.cw-rail {
+  fill: none;
+  stroke: var(--color-accent-line);
+  stroke-width: 1.2;
+  opacity: 0.8;
+}
+
+.cw-rail-outer {
+  opacity: 0.55;
+}
+
+.cw-ticks {
+  fill: none;
+  stroke: var(--color-accent-line);
+  stroke-width: 6;
+  stroke-dasharray: 1.6 22.1;
+  opacity: 0.85;
+}
+
+.cw-ticks-outer {
+  stroke-width: 7;
+  stroke-dasharray: 1.6 24.2;
+  opacity: 0.7;
+}
+
+.cw-spoke {
+  stroke: var(--color-accent-line);
+  stroke-width: 1.6;
+  opacity: 0.95;
+}
+
+.cw-detent {
+  fill: var(--color-faint);
+  opacity: 0.55;
+}
+
+/* the spotlight — fixed, pointing up from the core */
+.beam {
+  opacity: 0;
+}
+
+.beam-core {
+  fill: #ffd694;
+  opacity: 0.55;
+}
+
+/* orbiting names — horizontal labels, positioned per frame by the clockwork */
+.orb-label {
   fill: var(--color-fg-dim);
   font-family: var(--font-mono);
   font-size: 9.5px;
   letter-spacing: 0.04em;
   text-anchor: middle;
+  transition: fill 0.25s ease;
 }
 
-.sat-dot {
+.orb-dot {
   fill: var(--color-muted);
+  transition: fill 0.25s ease;
 }
 
-.sat-dot-hot {
+.orb-inner {
+  transform-origin: center;
+  transform-box: fill-box;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* lit by the beam — the mechanism's current engagement */
+.orb.lit .orb-dot {
   fill: var(--color-ember);
+  filter: drop-shadow(0 0 5px rgba(255, 122, 26, 0.9));
 }
 
-.sat-label-hot {
+.orb.lit .orb-label {
   fill: var(--color-amber);
 }
 
-/* swap-slot chips — all but the first hidden; gsap crossfades them */
-.sat-chip {
-  opacity: 0;
-  transform-origin: center;
-  transform-box: fill-box;
-}
-
-.sat-chip[data-i="0"] {
-  opacity: 1;
-}
-
-.sat-slot-pulse {
-  fill: none;
-  stroke: var(--color-accent-line);
-  stroke-width: 1;
-  opacity: 0.35;
-  transform-origin: center;
-  transform-box: fill-box;
-  animation: slot-pulse 2.6s var(--ease-forge) infinite;
-}
-
-@keyframes slot-pulse {
-  0%,
-  100% {
-    transform: scale(0.85);
-    opacity: 0.35;
-  }
-  50% {
-    transform: scale(1.15);
-    opacity: 0.1;
-  }
+.orb.lit .orb-inner {
+  transform: scale(1.28);
 }
 
 /* pin progress hairline — communicates 'you are inside a scroll sequence' */
