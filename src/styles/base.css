@@ -1,0 +1,24 @@
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-body);
+  line-height: var(--line-height);
+}
+
+main {
+  max-width: var(--max-measure);
+  margin-inline: auto;
+  padding: calc(var(--space-unit) * 4) calc(var(--space-unit) * 2);
+}
+
+a {
+  color: var(--color-accent);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+}

@@ -1,0 +1,2 @@
+minimumReleaseAgeExclude:
+  - '@warpgogol/forge-astro@1.2.0'

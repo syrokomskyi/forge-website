@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+const docs = await getCollection("docs");
+---
+
+<Base title="Home">
+  <main>
+    <h1>forge-website</h1>
+    <p>An Astro site governed by Forge.</p>
+    <nav aria-label="Documentation">
+      <ul>
+        {docs.map((entry) => (
+          <li>
+            <a href={`/docs/${entry.id}/`}>{entry.data.title}</a> — {entry.data.description}
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </main>
+</Base>

@@ -1,0 +1,9 @@
+node_modules
+dist
+.astro
+.cache
+.agents/skills/
+
+# forge-agent-memory
+.agents/memory/daily/
+# /forge-agent-memory
