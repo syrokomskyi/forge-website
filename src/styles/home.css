@@ -590,7 +590,7 @@ section {
 
 @media (max-width: 56rem) {
   .problem-cols {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .problem-visual {
