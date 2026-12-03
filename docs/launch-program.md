@@ -21,7 +21,7 @@ Operator directive: implement everything from the improvement inventory. Do not 
 
 - HEAD at program writing: 04d445b (eight-model clockwork integrated)
 - pin-release jump: anticipatePin applied, NOT visually verified — check first
-- old forge-site fate: still open, fold into publishing decision
+- ~~old forge-site fate~~ — RESOLVED 2026-12-03: operator archived forge-site; forge-website is the only site repo. Site links target the product repo syrokomskyi/forge — verified correct
 
 ---
 
