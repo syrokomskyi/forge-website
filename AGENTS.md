@@ -316,6 +316,14 @@ In the creative register, the agent commits changes automatically after each com
 
 **Session-start read discipline (advisory):** At session start, read `MEMORY.md` (always), then `daily/<today>.md` and `daily/<yesterday>.md` (if present). Older daily files are cold — use grep when a task references past context.
 
+## Branch model
+
+- Every session starts with `pnpm exec forge flow.open --kind session --slug <slug>`; work and commit only in the returned worktree. The guard refuses commits on `develop` and `main`.
+- `pnpm exec forge flow.integrate --branch <name>` (operator) rebases, gates and fast-forwards `develop`; `pnpm exec forge flow.discard` drops a session.
+- Releases are `pnpm exec forge flow.cut` (repository line) and `pnpm exec forge flow.cut --lines <line>` (package lines); nothing leaves the machine except `pnpm exec forge flow.push --digest <id>` after the operator has read `pnpm exec forge flow.digest`.
+- Multi-minute commands (`flow.backmerge`, `flow.cut`, `flow.integrate`, `rfc.implement.stamp`) take `--detach`: it prints a run id and returns at once; then `pnpm exec forge gate.run.status --id <runId> --wait 600`. Exit 0 from `--detach` means started, not passed — read `data.runs[0].status`. Never a background shell or `timeout`.
+- Never edit `forge/registry.yaml`, `forge/journal.jsonl` or `forge/*.lock` in the git directory.
+
 ## RTK — Token Optimization
 
 Always prefix shell commands with `rtk` to minimize token consumption. RTK filters and compresses command output before it reaches the LLM context, cutting up to 90% of bash output on common operations.

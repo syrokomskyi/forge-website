@@ -44,7 +44,7 @@ bindings:
   terminology: {}
   compass: {}
 forge:
-  syncedVersion: 10.15.0
+  syncedVersion: 10.16.4
 outcomeSurfaces: []
 loopMetrics: []
 policy:

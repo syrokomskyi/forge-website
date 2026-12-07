@@ -1,2 +1,4 @@
 minimumReleaseAgeExclude:
-  - '@warpgogol/forge-astro@1.2.0'
+  - "@warpgogol/forge-astro@1.2.0 || 1.2.2"
+  - "@warpgogol/forge-typescript@1.0.6"
+  - "@warpgogol/forge@10.16.4"
