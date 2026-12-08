@@ -62,8 +62,16 @@ policy:
     - .github/CODEOWNERS
     - .forge/pinned.yaml
 push:
-  expectedRemote: "git@github.com:syrokomskyi/forge-website.git"
+  expectedRemote: git@github.com:syrokomskyi/forge-website.git
 profile: astro-site
 plugins:
   - "@warpgogol/forge-astro"
   - "@warpgogol/forge-typescript"
+business:
+  schema: forge/managed-product@1
+  role: managed-product
+  mode: session
+  id: forge-website
+  profile: astro-site
+  businessRoot: /home/syrokomskyi/projects/warpgogol
+  generatedAt: 2026-12-08T16:56:14.746Z
