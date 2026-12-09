@@ -877,8 +877,15 @@ const npmDownloadsFmt = npmDownloads.toLocaleString("en-US");
       const stirRadius = 170;
       const relax = 0.075; // drag coupling per frame — light particles, ~0.25s time constant
       const stir = (p: { jx: number; jy: number; jvx: number; jvy: number; hot: number; x: number; y: number }) => {
-        p.jvx += (0 - p.jvx) * relax;
-        p.jvy += (0 - p.jvy) * relax;
+        const sdx = p.x - ptrX;
+        const sdy = p.y - ptrY;
+        const sd = Math.hypot(sdx, sdy);
+        const influence = sd < stirRadius ? (1 - sd / stirRadius) ** 2 : 0;
+        const airVx = (pvx / 60) * influence;
+        const airVy = (pvy / 60) * influence;
+        p.jvx += (airVx - p.jvx) * relax;
+        p.jvy += (airVy - p.jvy) * relax;
+        if (influence > 0) p.hot = Math.min(1, p.hot + influence * 0.025);
         // shockwave shells: continuous radial shove while the front passes
         for (const b of blasts) {
           const age = (performance.now() - b.birth) / 1000;
