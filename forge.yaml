@@ -25,10 +25,10 @@ bindings:
     scopedBuild: null
     specValidate: ../../node_modules/.bin/forge spec.validate --spec={id} --json
     sessionSave: ../../node_modules/.bin/forge session.save --json
-    validate: null
-    produce: null
+    validate: pnpm run check
+    produce: pnpm run build
     verify: null
-    preview: null
+    preview: pnpm run dev
     lint: null
     verifyReproduction: null
     outcomeBuild: null
