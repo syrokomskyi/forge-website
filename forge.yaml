@@ -14,17 +14,17 @@ paths:
 bindings:
   schema: forge/bindings@1
   commands:
-    validateRfc: pnpm exec forge rfc.validate --id {id} --json
-    validateAdr: pnpm exec forge adr.validate --id {id} --json
-    implementStamp: pnpm exec forge rfc.implement.stamp --id {id}
+    validateRfc: ../../node_modules/.bin/forge rfc.validate --id {id} --json
+    validateAdr: ../../node_modules/.bin/forge adr.validate --id {id} --json
+    implementStamp: ../../node_modules/.bin/forge rfc.implement.stamp --id {id}
       --implementation-commit {commit}
-    adrImplementStamp: pnpm exec forge adr.implement.stamp --id {id}
+    adrImplementStamp: ../../node_modules/.bin/forge adr.implement.stamp --id {id}
       --implementation-commit {commit}
     typecheck: null
     test: null
     scopedBuild: null
-    specValidate: pnpm exec forge spec.validate --spec={id} --json
-    sessionSave: pnpm exec forge session.save --json
+    specValidate: ../../node_modules/.bin/forge spec.validate --spec={id} --json
+    sessionSave: ../../node_modules/.bin/forge session.save --json
     validate: null
     produce: null
     verify: null
