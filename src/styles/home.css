@@ -1,3 +1,15 @@
+/*
+<MODULE_CONTRACT>
+<purpose>Landing-page stylesheet — layout and visual design for the sections of src/pages/index.astro: hero, ember field, agent-path chat, terminal, problem statement, feature pillars, contrast, stats band, and call to action.</purpose>
+<non-goals>
+  <item>Do not add element-level resets or tokens here — those live in base.css and tokens.css; this file is class-scoped landing design only.</item>
+</non-goals>
+</MODULE_CONTRACT>
+<CHANGE_SUMMARY>
+  <item>Initial Compass v2 header authoring — no product-local RFC governs this change; the work is central WP-1 validation substance clearance under the business control plane.</item>
+</CHANGE_SUMMARY>
+*/
+
 /* Forge home — dark industrial forge aesthetic. */
 
 /* ============ NAV ============ */

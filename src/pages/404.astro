@@ -1,4 +1,20 @@
 ---
+/*
+<MODULE_CONTRACT>
+<purpose>The 404 error page — a minimal recovery surface rendered inside the Base layout when no route matches.</purpose>
+<non-goals>
+  <item>Do not add navigation chrome or search — recovery deliberately offers exactly one path: back to the start page.</item>
+</non-goals>
+</MODULE_CONTRACT>
+<KEY_DECISIONS>
+  <item>The page renders inside the Base layout rather than a standalone document so error responses inherit the same metadata, font, and baseline-style contract as the rest of the site.</item>
+  <item>Recovery is deliberately singular (start page link) — a 404 is not a navigation surface.</item>
+</KEY_DECISIONS>
+<CHANGE_SUMMARY>
+  <item>Initial Compass v2 header authoring — no product-local RFC governs this change; the work is central WP-1 validation substance clearance under the business control plane.</item>
+</CHANGE_SUMMARY>
+*/
+
 import Base from "../layouts/Base.astro";
 ---
 

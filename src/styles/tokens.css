@@ -1,3 +1,15 @@
+/*
+<MODULE_CONTRACT>
+<purpose>Design tokens — the single source of the Forge dark-industrial aesthetic: color scales (surfaces, text, molten amber), spacing, typography, and motion custom properties. Every other stylesheet consumes these variables.</purpose>
+<non-goals>
+  <item>Do not hardcode component-specific values here — tokens are semantic scales, not per-component measurements.</item>
+</non-goals>
+</MODULE_CONTRACT>
+<CHANGE_SUMMARY>
+  <item>Initial Compass v2 header authoring — no product-local RFC governs this change; the work is central WP-1 validation substance clearance under the business control plane.</item>
+</CHANGE_SUMMARY>
+*/
+
 /* Forge design tokens — dark industrial forge aesthetic.
    Plain modern CSS custom properties, no framework. */
 :root {
