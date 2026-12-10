@@ -1,15 +1,15 @@
 ---
 /*
 <MODULE_CONTRACT>
-<purpose>Docs article route — static path generation and rendering for every entry of the docs content collection. One page per collection entry, fully static at build time.</purpose>
+<purpose>Docs article route — static path generation and rendering keyed by collection entry id. One page per docs entry, fully static at build time.</purpose>
 <non-goals>
   <item>Do not add server-side rendering or dynamic lookup — docs are static content and build-time generation is the honesty contract.</item>
   <item>Do not style articles here — presentation lives in the stylesheets.</item>
 </non-goals>
 </MODULE_CONTRACT>
 <KEY_DECISIONS>
-  <item>getStaticPaths enumerates the docs collection at build time — an entry that fails the collection schema fails the build rather than rendering partially.</item>
-  <item>Rendering delegates to the content pipeline (render(entry)) so markup semantics stay owned by the content contract, not this route.</item>
+  <item>getStaticPaths enumerates the collection at build time — a schema-failing entry fails the build, never renders partially.</item>
+  <item>Rendering delegates to render(entry) — markup semantics stay owned by the content contract, not this route.</item>
 </KEY_DECISIONS>
 <CHANGE_SUMMARY>
   <item>Initial Compass v2 header authoring — no product-local RFC governs this change; the work is central WP-1 validation substance clearance under the business control plane.</item>

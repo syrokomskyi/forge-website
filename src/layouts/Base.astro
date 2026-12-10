@@ -1,17 +1,17 @@
 ---
 /*
 <MODULE_CONTRACT>
-<purpose>Root HTML document layout — every page on the site renders inside it. Owns the head contract: charset, viewport, meta/OG/Twitter metadata, canonical URL, font preloads, design-token and baseline stylesheets, and the no-js bootstrap flag.</purpose>
+<purpose>The base layout — the root HTML document every page renders inside. Owns the head contract: charset, viewport, meta/OG/Twitter metadata, canonical URL, font preloads, design-token and baseline stylesheets, and the no-js bootstrap flag.</purpose>
 <non-goals>
   <item>Do not place page content or navigation here — pages compose through the single default slot.</item>
   <item>Do not add client-side framework hydration — the site is static HTML plus progressive enhancement.</item>
 </non-goals>
 </MODULE_CONTRACT>
 <KEY_DECISIONS>
-  <item>Font preloads use woff2 with crossorigin and exact file URLs — a missing or wrong preload is a silent rendering regression, so the three primary faces are pinned explicitly.</item>
-  <item>The inline `js` class bootstrap must execute before first paint; deferring it into a bundled script would reintroduce the no-js styling flash it exists to prevent.</item>
-  <item>BASE_URL is normalized to exactly one trailing slash because the site deploys under a subpath — every derived link inherits correctness from this single normalization.</item>
-  <item>Canonical and Open Graph URLs derive from Astro.site rather than hardcoded origins so the metadata stays honest across environments.</item>
+  <item>Font preloads pin exact woff2 URLs with crossorigin — a wrong preload is a silent rendering regression.</item>
+  <item>The inline `js` bootstrap must run before first paint — deferring it reintroduces the no-js flash.</item>
+  <item>BASE_URL is normalized to one trailing slash — subpath deployment makes every derived link depend on it.</item>
+  <item>Canonical and OG URLs derive from Astro.site, never hardcoded origins — metadata stays honest across environments.</item>
 </KEY_DECISIONS>
 <CHANGE_SUMMARY>
   <item>Initial Compass v2 header authoring — no product-local RFC governs this change; the work is central WP-1 validation substance clearance under the business control plane.</item>

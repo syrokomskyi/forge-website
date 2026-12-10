@@ -1,17 +1,17 @@
 ---
 /*
 <MODULE_CONTRACT>
-<purpose>The landing page — hero with ember-field canvas, conversational agent-path installation walkthrough, terminal proof, problem statement, feature pillars, contrast argument, live stats band, and closing call to action. All motion is progressive enhancement over static HTML.</purpose>
+<purpose>The index landing page — hero with ember-field canvas, conversational agent-path installation walkthrough, terminal proof, problem statement, feature pillars, contrast argument, live stats band, and closing call to action. All motion is progressive enhancement over static HTML.</purpose>
 <non-goals>
   <item>Do not move marketing copy or section ordering into reusable components — this page is a single authored narrative, not a composition system.</item>
   <item>Do not make any section depend on JavaScript — every animation enhances static content that must read completely without it.</item>
 </non-goals>
 </MODULE_CONTRACT>
 <KEY_DECISIONS>
-  <item>npm version and download numbers are fetched live from the registry at build time with pinned fallback values — the page either quotes real numbers or falls back honestly, it never invents per-build data.</item>
-  <item>All reveal, count-up, and chat animations respect prefers-reduced-motion and render final states immediately when motion is reduced — accessibility is not a post-processing layer.</item>
-  <item>The ember canvas is aria-hidden decoration; no information is ever carried by canvas pixels alone.</item>
-  <item>Animations trigger through IntersectionObserver and disconnect after firing — scroll cost stays bounded on long pages.</item>
+  <item>npm numbers are fetched live at build time with pinned fallbacks — real or honestly stale, never invented.</item>
+  <item>All animations respect prefers-reduced-motion and render final states immediately — accessibility is not post-processing.</item>
+  <item>The ember canvas is aria-hidden decoration — no information lives in canvas pixels alone.</item>
+  <item>Animations use IntersectionObserver and disconnect after firing — scroll cost stays bounded.</item>
 </KEY_DECISIONS>
 <CHANGE_SUMMARY>
   <item>Initial Compass v2 header authoring — no product-local RFC governs this change; the work is central WP-1 validation substance clearance under the business control plane.</item>

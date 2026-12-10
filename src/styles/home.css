@@ -1,6 +1,6 @@
 /*
 <MODULE_CONTRACT>
-<purpose>Landing-page stylesheet — layout and visual design for the sections of src/pages/index.astro: hero, ember field, agent-path chat, terminal, problem statement, feature pillars, contrast, stats band, and call to action.</purpose>
+<purpose>The home page stylesheet — layout and visual design for the sections of the index landing page: hero, ember field, agent-path chat, terminal, problem statement, feature pillars, contrast, stats band, and call to action.</purpose>
 <non-goals>
   <item>Do not add element-level resets or tokens here — those live in base.css and tokens.css; this file is class-scoped landing design only.</item>
 </non-goals>

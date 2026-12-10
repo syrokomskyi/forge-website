@@ -1,6 +1,6 @@
 /*
 <MODULE_CONTRACT>
-<purpose>Element-level baseline stylesheet — resets, typography defaults, focus-visible treatment, selection color, and reduced-motion guards applied to bare HTML elements across every page.</purpose>
+<purpose>The base stylesheet — element-level resets, typography defaults, focus-visible treatment, selection color, and reduced-motion guards applied to bare HTML elements across every page.</purpose>
 <non-goals>
   <item>Do not style classes or components here — element defaults only; class-level design belongs to page or component stylesheets.</item>
 </non-goals>

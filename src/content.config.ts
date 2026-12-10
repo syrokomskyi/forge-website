@@ -1,6 +1,6 @@
 /*
 <MODULE_CONTRACT>
-<purpose>Astro content collection definitions — the single entry contract through which structured content (the docs collection) enters the site. Every collection carries an explicit zod schema: undocumented content is a defect, not a convenience.</purpose>
+<purpose>Astro content collections contract — the single entry definition through which structured content enters the site. Every exported collection carries an explicit zod schema: undocumented content is a defect, not a convenience.</purpose>
 <non-goals>
   <item>Do not render or transform content — this file declares shape only.</item>
   <item>Do not author content here — documents live in src/content/.</item>
