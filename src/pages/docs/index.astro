@@ -1,0 +1,63 @@
+---
+/*
+<MODULE_CONTRACT>
+<purpose>Documentation index — the curated map into the public Forge documentation corpus, backed by typed content metadata rather than filesystem accidents.</purpose>
+</MODULE_CONTRACT>
+<CHANGE_SUMMARY>
+  <item>Add a real documentation landing page replacing the placeholder single-document surface.</item>
+</CHANGE_SUMMARY>
+*/
+
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import SiteNav from "../../components/SiteNav.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import "../../styles/docs.css";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const docs = (await getCollection("docs")).sort((a, b) => a.data.order - b.data.order);
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Forge documentation",
+  url: "https://forge.warpgogol.com/docs/",
+  inLanguage: "en",
+  hasPart: docs.map((entry) => ({
+    "@type": "TechArticle",
+    headline: entry.data.title,
+    url: `https://forge.warpgogol.com/docs/${entry.id}/`,
+    description: entry.data.description,
+  })),
+};
+---
+
+<Base
+  title="Forge documentation"
+  description="Curated public documentation for Forge — getting started, CLI, forge.yaml, programmatic API, agent skills, and machine-readable interfaces."
+  structuredData={structuredData}
+>
+  <div class="docs-shell">
+    <SiteNav current="docs" />
+    <main class="docs-main" id="content">
+      <div class="wrap docs-index">
+        <p class="docs-kicker">Documentation</p>
+        <h1>Engineering memory, documented.</h1>
+        <p class="docs-description">
+          These pages document the public Forge surface. They are deliberately static, curated, and honest: installed
+          runtime help and the public repository remain canonical when implementation details move faster than prose.
+        </p>
+        <ol class="docs-index-list">
+          {docs.map((entry) => (
+            <li>
+              <a href={`${base}docs/${entry.id}/`}>
+                <h2>{entry.data.title}</h2>
+                <p>{entry.data.description}</p>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </main>
+    <SiteFooter />
+  </div>
+</Base>

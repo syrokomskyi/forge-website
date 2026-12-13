@@ -8,10 +8,12 @@
 </MODULE_CONTRACT>
 <CHANGE_SUMMARY>
   <item>Initial Compass v2 header authoring — no product-local RFC governs this change; the work is central WP-1 validation substance clearance under the business control plane.</item>
+  <item>Move to the non-deprecated astro/zod import and add documentation metadata used by the static docs index.</item>
 </CHANGE_SUMMARY>
 */
 
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
+import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 
 // ASTRO-002: every collection carries an explicit schema — undocumented
@@ -22,7 +24,8 @@ export const collections = {
     schema: z.object({
       title: z.string(),
       description: z.string(),
-      order: z.number().optional(),
+      order: z.number(),
+      section: z.string().default("Reference"),
     }),
   }),
 };

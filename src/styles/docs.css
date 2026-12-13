@@ -1,0 +1,262 @@
+/*
+<MODULE_CONTRACT>
+<purpose>Documentation page styles — quiet technical typography, responsive navigation, readable prose, tables, code blocks, and accessible interaction states for the curated Forge docs corpus.</purpose>
+<non-goals>
+  <item>Do not restyle marketing sections — home.css owns the landing narrative.</item>
+</non-goals>
+</MODULE_CONTRACT>
+<CHANGE_SUMMARY>
+  <item>Add the documentation design system for the technically excellent static product site.</item>
+</CHANGE_SUMMARY>
+*/
+
+.docs-shell {
+  min-height: 100vh;
+  background: radial-gradient(circle at 80% -10%, rgba(255, 122, 26, 0.08), transparent 34rem), var(--color-bg);
+}
+
+.docs-main {
+  padding-block: clamp(2.5rem, 7vw, 5rem);
+}
+
+.docs-grid {
+  display: grid;
+  grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.docs-sidebar {
+  position: sticky;
+  top: 5.5rem;
+  padding: 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.docs-sidebar-title {
+  margin: 0 0 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.docs-sidebar ol,
+.docs-index-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.docs-sidebar li + li {
+  margin-top: 0.2rem;
+}
+
+.docs-sidebar a {
+  display: block;
+  padding: 0.45rem 0.55rem;
+  border-radius: 7px;
+  color: var(--color-fg-dim);
+  font-size: 0.9rem;
+}
+
+.docs-sidebar a:hover,
+.docs-sidebar a[aria-current="page"] {
+  color: var(--color-spark);
+  background: rgba(255, 122, 26, 0.07);
+}
+
+.docs-article {
+  max-width: 47rem;
+  min-width: 0;
+}
+
+.docs-kicker {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-ember);
+}
+
+.docs-article > h1,
+.docs-index h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.docs-description {
+  margin: 1.2rem 0 2.5rem;
+  max-width: 42rem;
+  color: var(--color-fg-dim);
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+
+.docs-content {
+  color: var(--color-fg-dim);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.docs-content > * + * {
+  margin-top: 1.15rem;
+}
+
+.docs-content h2,
+.docs-content h3 {
+  color: var(--color-fg);
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  scroll-margin-top: 6rem;
+}
+
+.docs-content h2 {
+  margin-top: 2.8rem;
+  font-size: 1.65rem;
+}
+
+.docs-content h3 {
+  margin-top: 2rem;
+  font-size: 1.25rem;
+}
+
+.docs-content ul,
+.docs-content ol {
+  padding-left: 1.4rem;
+}
+
+.docs-content li + li {
+  margin-top: 0.35rem;
+}
+
+.docs-content code:not(pre code) {
+  padding: 0.12rem 0.32rem;
+  border: 1px solid var(--color-line);
+  border-radius: 5px;
+  background: var(--color-code-bg);
+  color: var(--color-spark);
+  font-size: 0.88em;
+}
+
+.docs-content pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background: var(--color-code-bg);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.docs-content table {
+  display: block;
+  overflow-x: auto;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.docs-content th,
+.docs-content td {
+  padding: 0.7rem 0.8rem;
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.docs-content th {
+  color: var(--color-fg);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.docs-content a {
+  color: var(--color-spark);
+  text-underline-offset: 0.18em;
+}
+
+.docs-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.docs-pager a {
+  padding: 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  color: var(--color-fg-dim);
+}
+
+.docs-pager a:hover {
+  border-color: var(--color-accent-line);
+  color: var(--color-spark);
+}
+
+.docs-pager span {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.docs-index-list {
+  display: grid;
+  gap: 1rem;
+  max-width: 48rem;
+}
+
+.docs-index-list a {
+  display: block;
+  padding: 1.2rem;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  color: inherit;
+}
+
+.docs-index-list a:hover {
+  border-color: var(--color-accent-line);
+  transform: translateY(-1px);
+}
+
+.docs-index-list h2 {
+  margin: 0 0 0.5rem;
+  color: var(--color-fg);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.docs-index-list p {
+  margin: 0;
+  color: var(--color-fg-dim);
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .docs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .docs-sidebar {
+    position: static;
+  }
+
+  .docs-pager {
+    grid-template-columns: 1fr;
+  }
+}
