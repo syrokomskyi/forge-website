@@ -610,16 +610,21 @@ section {
   padding-block: 1.5rem;
 }
 
+.footer-inner a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 .footer-inner {
   display: flex;
   justify-content: space-between;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: var(--color-faint);
+  color: var(--color-muted);
 }
 
 .footer-note {
-  color: var(--color-coal);
+  color: var(--color-ember);
 }
 
 /* ============ PROBLEM — two-column with visual ============ */
@@ -667,12 +672,17 @@ section {
     flex: 1;
     min-width: 0;
     text-align: left;
-    word-break: break-all;
+    overflow-wrap: anywhere;
   }
 
   .install-copy {
     flex-shrink: 0;
     margin-left: auto;
+  }
+
+  .install-chip {
+    font-size: 0.82rem;
+    padding-inline: 0.85rem;
   }
 }
 

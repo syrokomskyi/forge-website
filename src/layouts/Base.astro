@@ -1,7 +1,7 @@
 ---
 /*
 <MODULE_CONTRACT>
-<purpose>The base layout — the root HTML document every page renders inside. Owns the head contract: charset, viewport, meta/OG/Twitter metadata, canonical URL, font preloads, design-token and baseline stylesheets, and the no-js bootstrap flag.</purpose>
+<purpose>The base layout — the root HTML document every page renders inside. Owns the head contract: charset, viewport, meta/OG/Twitter metadata, canonical URL, font preloads, design-token and baseline stylesheets, optional JSON-LD structured data, and the no-js bootstrap flag.</purpose>
 <non-goals>
   <item>Do not place page content or navigation here — pages compose through the single default slot.</item>
   <item>Do not add client-side framework hydration — the site is static HTML plus progressive enhancement.</item>
@@ -12,9 +12,11 @@
   <item>The inline `js` bootstrap must run before first paint — deferring it reintroduces the no-js flash.</item>
   <item>BASE_URL is normalized to one trailing slash — subpath deployment makes every derived link depend on it.</item>
   <item>Canonical and OG URLs derive from Astro.site, never hardcoded origins — metadata stays honest across environments.</item>
+  <item>Structured data is an explicit page-supplied object — the layout never invents claims or machine facts.</item>
 </KEY_DECISIONS>
 <CHANGE_SUMMARY>
   <item>Initial Compass v2 header authoring — no product-local RFC governs this change; the work is central WP-1 validation substance clearance under the business control plane.</item>
+  <item>Extend the metadata contract for JSON-LD, robust social metadata, skip navigation, and explicit accessibility primitives.</item>
 </CHANGE_SUMMARY>
 */
 
@@ -32,12 +34,16 @@ import interVar from "@fontsource-variable/inter/files/inter-latin-wght-normal.w
 interface Props {
   title: string;
   description?: string;
+  ogType?: "website" | "article";
+  structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
-const { title, description = "" } = Astro.props;
+const { title, description = "", ogType = "website", structuredData } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(`${base}images/og-card.png`, Astro.site);
+const structuredDataJson = structuredData ? JSON.stringify(structuredData) : null;
+const socialImageAlt = "Forge — the control layer for agent-built software";
 ---
 
 <!doctype html>
@@ -50,12 +56,15 @@ const ogImage = new URL(`${base}images/og-card.png`, Astro.site);
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="application-name" content="Forge" />
     <meta name="theme-color" content="#0b0a08" />
     <link rel="preload" href={sg700} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={sg500} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interVar} as="font" type="font/woff2" crossorigin />
     <link rel="canonical" href={canonicalURL} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Forge" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
@@ -63,14 +72,20 @@ const ogImage = new URL(`${base}images/og-card.png`, Astro.site);
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={socialImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    {structuredDataJson && <script type="application/ld+json" set:html={structuredDataJson} />}
     <title>{title}</title>
   </head>
   <body>
+    <a class="skip-link" href="#content">
+      Skip to content
+    </a>
     <slot />
   </body>
 </html>
