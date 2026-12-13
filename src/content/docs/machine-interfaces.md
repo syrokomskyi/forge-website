@@ -21,7 +21,7 @@ This website is a static product site. Its machine interfaces are therefore read
 | `/schemas/agent-surface.schema.json`           | JSON Schema for this site's read-only agent manifest                 |
 | `/schemas/forge-config.schema.json`            | Informative editor-oriented schema for the core `forge.yaml` shape   |
 | `/auth.md`                                     | Authentication posture: anonymous read-only access, no registration  |
-| `/sitemap-index.xml`                           | XML sitemap generated at build time                                  |
+| `/sitemap-index.xml`                           | Deterministic XML sitemap served in dev and production               |
 | `/robots.txt`                                  | Crawl permission and sitemap discovery                               |
 
 HTML pages also carry canonical URLs, Open Graph/Twitter metadata, and Schema.org JSON-LD.

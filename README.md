@@ -32,7 +32,7 @@ The site is built as static HTML first and progressively enhanced in the browser
 - a conversational installation path alongside the terminal-oriented workflow;
 - live npm version and download figures at build time, with pinned offline fallbacks;
 - a typed documentation collection with build-time validation;
-- canonical metadata, Open Graph assets, robots.txt, and a sitemap generated for the production origin.
+- canonical metadata, Open Graph assets, robots.txt, and a deterministic sitemap served in development and production.
 
 ## Technology
 

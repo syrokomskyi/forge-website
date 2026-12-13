@@ -18,7 +18,6 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/mdx": "^8.1.6",
-    "@astrojs/sitemap": "^3.7.7",
     "astro": "^7.4.14",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2",
