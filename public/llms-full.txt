@@ -5,7 +5,7 @@ Forge is the control layer for agent-built software. AI agents write code; Forge
 ## Product facts
 
 - Package: `@warpgogol/forge`
-- Distribution: npm
+- Distribution: npm registry; package-manager workflow: pnpm
 - Interface: Node.js CLI plus documented TypeScript programmatic API
 - Runtime requirement: Node.js 24+
 - Package manager convention: pnpm

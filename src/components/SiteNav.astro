@@ -1,7 +1,7 @@
 ---
 /*
 <MODULE_CONTRACT>
-<purpose>Primary site navigation — the shared horizontal chrome linking the landing page, documentation, GitHub, and npm with correct aria-current state.</purpose>
+<purpose>Primary site navigation — the shared horizontal chrome linking the landing page, documentation, GitHub, and the npm registry with correct aria-current state.</purpose>
 <non-goals>
   <item>Do not put marketing copy or page-level actions here — this component is navigation only.</item>
 </non-goals>
@@ -38,7 +38,7 @@ const homeHref = base;
     </a>
     <div class="nav-links">
       <a href="https://github.com/syrokomskyi/forge">GitHub</a>
-      <a href="https://www.npmjs.com/package/@warpgogol/forge">npm</a>
+      <a href="https://www.npmjs.com/package/@warpgogol/forge">registry</a>
       <a href={docsHref} aria-current={current === "docs" ? "page" : undefined}>
         Docs
       </a>

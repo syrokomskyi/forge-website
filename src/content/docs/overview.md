@@ -7,7 +7,7 @@ section: Start
 
 Forge is repository-native governance for AI-assisted software development: project contracts, RFCs, ADRs, agent skills, and deterministic validation travel with the repository they govern.
 
-This documentation is intentionally static and curated. It describes the public product surface without pretending that a documentation website is the runtime authority. The installed npm package and the public repository remain canonical when they differ.
+This documentation is intentionally static and curated. It describes the public product surface without pretending that a documentation website is the runtime authority. The published package and public repository remain canonical when they differ.
 
 ## Reading map
 
@@ -20,6 +20,6 @@ This documentation is intentionally static and curated. It describes the public 
 
 ## Canonical links
 
-- npm package: [`@warpgogol/forge`](https://www.npmjs.com/package/@warpgogol/forge)
+- npm registry package: [`@warpgogol/forge`](https://www.npmjs.com/package/@warpgogol/forge)
 - Public repository: [`syrokomskyi/forge`](https://github.com/syrokomskyi/forge)
 - License: [Apache-2.0](https://github.com/syrokomskyi/forge/blob/main/LICENSE)

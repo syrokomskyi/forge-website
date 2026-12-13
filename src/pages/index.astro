@@ -102,9 +102,9 @@ const structuredData = [
           with the repository — independent of the agent, model or IDE doing the work.
         </p>
         <div class="hero-actions reveal" style="--reveal-delay: 500ms">
-          <button class="install-chip" type="button" data-copy="npm install @warpgogol/forge">
+          <button class="install-chip" type="button" data-copy="pnpm add -D @warpgogol/forge">
             <span class="install-prompt">$</span>
-            <code>npm install @warpgogol/forge</code>
+            <code>pnpm add -D @warpgogol/forge</code>
             <span class="install-copy copy-pill" aria-hidden="true">
               <svg
                 viewBox="0 0 16 16"
@@ -297,9 +297,9 @@ const structuredData = [
           <pre
             class="term-body"
             aria-label="Animated terminal session"
-          ><code id="term-output"><span class="term-cmd"><span class="term-dollar">$</span> npm install @warpgogol/forge</span>
+          ><code id="term-output"><span class="term-cmd"><span class="term-dollar">$</span> pnpm add -D @warpgogol/forge</span>
 <span class="term-line">added 1 package in 4s</span>
-<span class="term-cmd"><span class="term-dollar">$</span> forge init</span>
+<span class="term-cmd"><span class="term-dollar">$</span> pnpm exec forge init</span>
 <span class="term-line ok">✓ AGENTS.md written — agents now read your project's rules</span>
 <span class="term-line ok">✓ skills installed — 41 workflows available to every session</span>
 <span class="term-line ok">✓ verification gates armed</span>
@@ -719,9 +719,9 @@ const structuredData = [
           to every agent.
         </h2>
         <div class="cta-actions reveal" style="--reveal-delay: 200ms">
-          <button class="install-chip" type="button" data-copy="npm install @warpgogol/forge">
+          <button class="install-chip" type="button" data-copy="pnpm add -D @warpgogol/forge">
             <span class="install-prompt">$</span>
-            <code>npm install @warpgogol/forge</code>
+            <code>pnpm add -D @warpgogol/forge</code>
             <span class="install-copy copy-pill" aria-hidden="true">
               <svg
                 viewBox="0 0 16 16"
@@ -742,7 +742,7 @@ const structuredData = [
           <div class="cta-links">
             <a href="#start">or paste one prompt into your agent</a>
             <a href="https://github.com/syrokomskyi/forge">GitHub</a>
-            <a href="https://www.npmjs.com/package/@warpgogol/forge">npm</a>
+            <a href="https://www.npmjs.com/package/@warpgogol/forge">npm registry</a>
             <a href={`${base}docs/`}>Docs</a>
           </div>
         </div>
@@ -1166,10 +1166,10 @@ const structuredData = [
       { kind: "cmd"; text: string } | { kind: "out"; text: string; cls?: string } | { kind: "pause"; ms: number };
 
     const session: TermStep[] = [
-      { kind: "cmd", text: "npm install @warpgogol/forge" },
+      { kind: "cmd", text: "pnpm add -D @warpgogol/forge" },
       { kind: "out", text: "added 1 package in 4s" },
       { kind: "pause", ms: 500 },
-      { kind: "cmd", text: "forge init" },
+      { kind: "cmd", text: "pnpm exec forge init" },
       { kind: "out", text: "✓ AGENTS.md written — agents now read your project's rules", cls: "ok" },
       { kind: "out", text: "✓ skills installed — 41 workflows available to every session", cls: "ok" },
       { kind: "out", text: "✓ verification gates armed", cls: "ok" },

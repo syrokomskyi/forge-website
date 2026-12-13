@@ -104,4 +104,12 @@ describe("progressive-enhancement source contract", () => {
     expect(index).toContain('<span class="visually-hidden">Agents</span>');
     expect(index).toContain('<span class="visually-hidden">Models</span>');
   });
+
+  it("uses pnpm rather than the npm CLI in user-facing commands", () => {
+    const index = readFileSync("src/pages/index.astro", "utf8");
+
+    expect(index).not.toContain("npm install @warpgogol/forge");
+    expect(index).toContain("pnpm add -D @warpgogol/forge");
+    expect(index).toContain("pnpm exec forge init");
+  });
 });

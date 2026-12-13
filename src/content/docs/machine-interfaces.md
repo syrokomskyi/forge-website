@@ -32,4 +32,4 @@ The site does **not** advertise MCP, A2A, OAuth registration, agent actions, vec
 
 ## Consumption contract
 
-Agents should treat `/.well-known/agent.json` as the root discovery document, follow `llms.txt` for human-language context, and use the documentation pages as the stable public explanation. The npm package and public repository remain authoritative for runtime behavior.
+Agents should treat `/.well-known/agent.json` as the root discovery document, follow `llms.txt` for human-language context, and use the documentation pages as the stable public explanation. The published package and public repository remain authoritative for runtime behavior.

@@ -2,7 +2,7 @@
 
 > Forge is the control layer for agent-built software: repository-native governance, decisions, skills, and verification for AI-assisted development.
 
-Forge is distributed as the npm package `@warpgogol/forge`. It is a Node.js CLI and TypeScript library, not a hosted HTTP service. This website is static and publishes only read-only documentation and discovery artifacts.
+Forge is distributed through the npm registry as `@warpgogol/forge` and is intended to be installed or executed with pnpm. It is a Node.js CLI and TypeScript library, not a hosted HTTP service. This website is static and publishes only read-only documentation and discovery artifacts.
 
 ## Documentation
 
@@ -26,7 +26,7 @@ Forge is distributed as the npm package `@warpgogol/forge`. It is a Node.js CLI 
 
 ## Canonical product links
 
-- npm: https://www.npmjs.com/package/@warpgogol/forge
+- npm registry: https://www.npmjs.com/package/@warpgogol/forge
 - Repository: https://github.com/syrokomskyi/forge
 - License: Apache-2.0
 
