@@ -37,12 +37,37 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Forge gates
+      - name: Provision Forge verifier closure
+        shell: bash
         run: |
-          pnpm exec forge astro.config.validate
-          pnpm exec forge astro.content-collections.validate
-          pnpm exec forge ts.tsconfig.validate
-          pnpm exec forge ts.strict.mode.validate
+          set -euo pipefail
+          closure="$RUNNER_TEMP/forge-verifier-closure"
+          mkdir -p "$closure"
+          printf '%s\n' \
+            '{' \
+            '  "name": "forge-verifier-closure",' \
+            '  "private": true,' \
+            '  "type": "module",' \
+            '  "dependencies": {' \
+            '    "@warpgogol/forge": "11.4.2",' \
+            '    "@warpgogol/forge-astro": "1.3.1",' \
+            '    "@warpgogol/forge-typescript": "1.0.10"' \
+            '  }' \
+            '}' > "$closure/package.json"
+          npm install --prefix "$closure" --ignore-scripts --no-audit --no-fund
+
+      - name: Forge verifier gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          closure="$RUNNER_TEMP/forge-verifier-closure"
+          "$closure/node_modules/.bin/forge" ci.validate \
+            --closure "$closure" \
+            --command astro.config.validate \
+            --command astro.content-collections.validate \
+            --command ts.tsconfig.validate \
+            --command ts.strict.mode.validate \
+            --json
 
       - name: Astro check
         run: pnpm check
