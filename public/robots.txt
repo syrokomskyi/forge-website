@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://syrokomskyi.github.io/forge-website/sitemap-index.xml
+Sitemap: https://forge.warpgogol.com/sitemap-index.xml
