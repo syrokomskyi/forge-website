@@ -1,0 +1,52 @@
+# Forge — expanded agent brief
+
+Forge is the control layer for agent-built software. AI agents write code; Forge keeps the project engineered by moving durable project knowledge into the repository: `AGENTS.md`, `forge.yaml`, RFCs, ADRs, portable agent skills, validation gates, and auditable evidence.
+
+## Product facts
+
+- Package: `@warpgogol/forge`
+- Distribution: npm
+- Interface: Node.js CLI plus documented TypeScript programmatic API
+- Runtime requirement: Node.js 24+
+- Package manager convention: pnpm
+- License: Apache-2.0
+- Repository: https://github.com/syrokomskyi/forge
+
+## Core model
+
+`forge.yaml` is the project contract: project metadata, paths, command/path bindings, terminology, skill packs, correctness settings, and policy surfaces. `AGENTS.md` is the operating instruction layer agents read at session start. RFCs record governed change; ADRs record architectural decisions. Skills encode repeatable workflows. Flow sessions isolate substantive product work in deterministic branches/worktrees.
+
+## Usage summary
+
+Standalone project creation is in place:
+
+```sh
+mkdir my-project
+cd my-project
+pnpm dlx @warpgogol/forge@latest project.create --profile typescript
+```
+
+Business control plane creation:
+
+```sh
+mkdir my-business
+cd my-business
+pnpm dlx @warpgogol/forge@latest business.create --first-product alpha --profile typescript
+```
+
+Managed products are governed from the business root with `--product <id>`. They do not host independent authoritative Forge runtimes.
+
+## Public documentation map
+
+- `/docs/getting-started/` — installation and operating modes
+- `/docs/cli/` — grouped CLI surface and invocation discipline
+- `/docs/configuration/` — human-readable forge.yaml contract
+- `/docs/programmatic-api/` — TypeScript import boundary and examples
+- `/docs/skills/` — 41-skill agent workflow catalog
+- `/docs/machine-interfaces/` — exact static machine-readable surface
+
+## Machine contract
+
+Start at `/.well-known/agent.json`. Use `/llms.txt` for a concise natural-language map and `/llms-full.txt` for this expanded brief. Use `/.well-known/agent-skills/use-forge/SKILL.md` when an agent needs operational instructions.
+
+This static site intentionally does not expose MCP, A2A, OAuth, actions, vector search, or write endpoints. Any client needing operational behavior should install and invoke the Forge CLI or use documented package exports.

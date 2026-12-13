@@ -1,0 +1,92 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Forge static machine-readable surface",
+    "version": "1.0.0",
+    "description": "OpenAPI description of the anonymous read-only machine-readable resources published by forge.warpgogol.com. This document intentionally describes only static GET resources; it does not invent dynamic server behavior."
+  },
+  "servers": [{ "url": "https://forge.warpgogol.com" }],
+  "paths": {
+    "/.well-known/agent.json": {
+      "get": {
+        "summary": "Read the static agent surface manifest",
+        "responses": {
+          "200": {
+            "description": "Agent surface manifest",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "https://forge.warpgogol.com/schemas/agent-surface.schema.json" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/.well-known/api-catalog": {
+      "get": {
+        "summary": "Read the RFC 9264 API catalog linkset",
+        "responses": {
+          "200": {
+            "description": "API catalog linkset",
+            "content": { "application/linkset+json": { "schema": { "type": "object" } } }
+          }
+        }
+      }
+    },
+    "/.well-known/agent-skills/index.json": {
+      "get": {
+        "summary": "Read the Agent Skills index",
+        "responses": {
+          "200": {
+            "description": "Agent Skills index",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          }
+        }
+      }
+    },
+    "/.well-known/agent-skills/use-forge/SKILL.md": {
+      "get": {
+        "summary": "Read agent-facing Forge usage instructions",
+        "responses": {
+          "200": {
+            "description": "Agent skill markdown",
+            "content": { "text/markdown": { "schema": { "type": "string" } } }
+          }
+        }
+      }
+    },
+    "/llms.txt": {
+      "get": {
+        "summary": "Read the concise LLM site summary",
+        "responses": {
+          "200": {
+            "description": "LLM-oriented plain-text summary",
+            "content": { "text/plain": { "schema": { "type": "string" } } }
+          }
+        }
+      }
+    },
+    "/llms-full.txt": {
+      "get": {
+        "summary": "Read the expanded LLM knowledge brief",
+        "responses": {
+          "200": {
+            "description": "Expanded LLM-oriented plain-text brief",
+            "content": { "text/plain": { "schema": { "type": "string" } } }
+          }
+        }
+      }
+    },
+    "/docs/": {
+      "get": {
+        "summary": "Read the curated Forge documentation index",
+        "responses": {
+          "200": {
+            "description": "Documentation index HTML",
+            "content": { "text/html": { "schema": { "type": "string" } } }
+          }
+        }
+      }
+    }
+  }
+}

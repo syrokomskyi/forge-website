@@ -1,0 +1,13 @@
+{
+  "skills": [
+    {
+      "name": "use-forge",
+      "description": "Install, initialize, validate, and operate Forge in a repository without inventing unsupported server APIs.",
+      "url": "/.well-known/agent-skills/use-forge/SKILL.md",
+      "digest": {
+        "algorithm": "sha256",
+        "value": "7a031d6868f59860257e76430ccfc3c73338f72befc501c466f21421580736e6"
+      }
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forge.warpgogol.com/schemas/forge-config.schema.json",
+  "title": "Forge project configuration (informative editor schema)",
+  "description": "Editor-oriented schema for the core forge.yaml contract. The installed Forge runtime validator is authoritative; this schema intentionally permits extension keys.",
+  "type": "object",
+  "required": ["schema", "project"],
+  "properties": {
+    "schema": { "const": "forge/config@1" },
+    "project": {
+      "type": "object",
+      "required": ["name", "stack", "packageManager"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "stack": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "packageManager": { "const": "pnpm" }
+      },
+      "additionalProperties": true
+    },
+    "paths": {
+      "type": "object",
+      "properties": {
+        "rfcsDir": { "type": "string" },
+        "adrsDir": { "type": "string" },
+        "skillsDir": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "bindings": {
+      "type": "object",
+      "properties": {
+        "schema": { "const": "forge/bindings@1" },
+        "commands": { "type": "object", "additionalProperties": { "type": "string" } },
+        "paths": { "type": "object", "additionalProperties": true },
+        "terminology": { "type": "object", "additionalProperties": { "type": "string" } }
+      },
+      "additionalProperties": true
+    },
+    "skillPacks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["prefix", "dir"],
+        "properties": {
+          "prefix": { "type": "string", "pattern": "^(?!fo$)[a-z][a-z0-9-]*$" },
+          "dir": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": true
+      }
+    },
+    "correctness": {
+      "type": "object",
+      "properties": {
+        "mode": { "enum": ["warn", "enforce", "exempt"] },
+        "tier": { "enum": ["standard", "high", "formal"] }
+      },
+      "additionalProperties": true
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "mutable": { "type": "array", "items": { "type": "string" } },
+        "additive": { "type": "array", "items": { "type": "string" } },
+        "freezeFiles": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": true
+    },
+    "syncedVersion": { "type": "string" }
+  },
+  "additionalProperties": true
+}

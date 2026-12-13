@@ -1,0 +1,35 @@
+# Forge
+
+> Forge is the control layer for agent-built software: repository-native governance, decisions, skills, and verification for AI-assisted development.
+
+Forge is distributed as the npm package `@warpgogol/forge`. It is a Node.js CLI and TypeScript library, not a hosted HTTP service. This website is static and publishes only read-only documentation and discovery artifacts.
+
+## Documentation
+
+- [Documentation index](https://forge.warpgogol.com/docs/): curated public documentation map
+- [Getting started](https://forge.warpgogol.com/docs/getting-started/): installation, standalone projects, business control planes, managed products
+- [CLI reference](https://forge.warpgogol.com/docs/cli/): command surface grouped by workflow
+- [forge.yaml](https://forge.warpgogol.com/docs/configuration/): project contract configuration
+- [Programmatic API](https://forge.warpgogol.com/docs/programmatic-api/): supported TypeScript imports and module boundaries
+- [Skills catalog](https://forge.warpgogol.com/docs/skills/): portable agent workflow skills
+- [Machine interfaces](https://forge.warpgogol.com/docs/machine-interfaces/): exact machine-readable surface and deliberate omissions
+
+## Machine-readable resources
+
+- [Agent surface manifest](https://forge.warpgogol.com/.well-known/agent.json)
+- [Static OpenAPI description](https://forge.warpgogol.com/.well-known/agent.openapi.json)
+- [API catalog linkset](https://forge.warpgogol.com/.well-known/api-catalog)
+- [Agent Skills index](https://forge.warpgogol.com/.well-known/agent-skills/index.json)
+- [Use Forge agent skill](https://forge.warpgogol.com/.well-known/agent-skills/use-forge/SKILL.md)
+- [Agent surface JSON Schema](https://forge.warpgogol.com/schemas/agent-surface.schema.json)
+- [forge.yaml JSON Schema](https://forge.warpgogol.com/schemas/forge-config.schema.json)
+
+## Canonical product links
+
+- npm: https://www.npmjs.com/package/@warpgogol/forge
+- Repository: https://github.com/syrokomskyi/forge
+- License: Apache-2.0
+
+## Important boundary
+
+Do not infer MCP, A2A, OAuth, write actions, hosted search, or other server APIs from this domain. They are intentionally absent because the site is static. Use the Forge CLI and documented package exports for operational automation.

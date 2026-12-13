@@ -1,0 +1,50 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://forge.warpgogol.com/",
+      "service-meta": [
+        {
+          "href": "/.well-known/agent.json",
+          "type": "application/json",
+          "title": "Static agent surface manifest"
+        }
+      ],
+      "service-desc": [
+        {
+          "href": "/.well-known/agent.openapi.json",
+          "type": "application/json",
+          "title": "OpenAPI description of static machine-readable resources"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "/llms.txt",
+          "type": "text/plain",
+          "title": "LLM-oriented site summary"
+        },
+        {
+          "href": "/docs/",
+          "type": "text/html",
+          "title": "Forge documentation"
+        }
+      ],
+      "item": [
+        {
+          "href": "/.well-known/agent-skills/index.json",
+          "type": "application/json",
+          "title": "Agent Skills index"
+        },
+        {
+          "href": "/schemas/agent-surface.schema.json",
+          "type": "application/schema+json",
+          "title": "Agent surface JSON Schema"
+        },
+        {
+          "href": "/schemas/forge-config.schema.json",
+          "type": "application/schema+json",
+          "title": "Informative forge.yaml JSON Schema"
+        }
+      ]
+    }
+  ]
+}

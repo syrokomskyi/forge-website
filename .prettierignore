@@ -48,4 +48,5 @@
 docs/sessions/
 docs/metrics/
 docs/queues/session-*.yaml
+pnpm-lock.yaml
 # end forge-managed

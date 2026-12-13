@@ -1,0 +1,61 @@
+{
+  "$schema": "https://forge.warpgogol.com/schemas/agent-surface.schema.json",
+  "surfaceVersion": "1.0.0",
+  "site": "Forge",
+  "baseUrl": "https://forge.warpgogol.com",
+  "generatedAt": "2026-12-13T00:00:00Z",
+  "languages": {
+    "default": "en",
+    "supported": ["en"]
+  },
+  "access": {
+    "authentication": "none",
+    "readOnly": true
+  },
+  "supportedProtocols": ["agent-skills", "api-catalog", "json-ld", "llms", "openapi", "sitemap"],
+  "interfaces": {
+    "llms": "/llms.txt",
+    "llmsFull": "/llms-full.txt",
+    "openapi": "/.well-known/agent.openapi.json",
+    "apiCatalog": "/.well-known/api-catalog",
+    "agentSkills": "/.well-known/agent-skills/index.json",
+    "sitemap": "/sitemap-index.xml"
+  },
+  "documentation": {
+    "index": "/docs/",
+    "gettingStarted": "/docs/getting-started/",
+    "cli": "/docs/cli/",
+    "configuration": "/docs/configuration/",
+    "programmaticApi": "/docs/programmatic-api/",
+    "skills": "/docs/skills/",
+    "machineInterfaces": "/docs/machine-interfaces/"
+  },
+  "product": {
+    "npmPackage": "@warpgogol/forge",
+    "repository": "https://github.com/syrokomskyi/forge",
+    "license": "Apache-2.0",
+    "runtime": "Node.js CLI and TypeScript library"
+  },
+  "absentInterfaces": [
+    {
+      "interface": "MCP",
+      "reason": "No server-hosted Model Context Protocol endpoint exists on this static documentation site."
+    },
+    {
+      "interface": "A2A",
+      "reason": "No server-hosted agent runtime exists on this static documentation site."
+    },
+    {
+      "interface": "actions",
+      "reason": "No write or side-effect endpoints are exposed; the Forge CLI is the supported operational interface."
+    },
+    {
+      "interface": "OAuth",
+      "reason": "All published resources are anonymous read-only static files, so no authorization server is required."
+    },
+    {
+      "interface": "vector-search",
+      "reason": "No server-side embedding or search service is deployed."
+    }
+  ]
+}

@@ -1,11 +1,107 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-// Vitest skeleton — unit-testable logic belongs in src/ modules, not .astro files.
-// For browser-level end-to-end tests, Playwright is the opt-in addition:
-// install @playwright/test and wire a separate playwright.config.ts — it is
-// deliberately NOT part of this scaffold's default surface.
-describe("scaffold sanity", () => {
-  it("the test runner is wired", () => {
-    expect(true).toBe(true);
+const readPublic = (path: string) => readFileSync(`public/${path}`, "utf8");
+const readJson = (path: string) => JSON.parse(readPublic(path)) as Record<string, unknown>;
+
+describe("static machine-readable surface", () => {
+  it("publishes a coherent read-only agent manifest", () => {
+    const manifest = readJson(".well-known/agent.json");
+
+    expect(manifest.$schema).toBe("https://forge.warpgogol.com/schemas/agent-surface.schema.json");
+    expect(manifest.baseUrl).toBe("https://forge.warpgogol.com");
+    expect(manifest.access).toEqual({ authentication: "none", readOnly: true });
+    expect(manifest.interfaces).toMatchObject({
+      llms: "/llms.txt",
+      openapi: "/.well-known/agent.openapi.json",
+      apiCatalog: "/.well-known/api-catalog",
+      agentSkills: "/.well-known/agent-skills/index.json",
+    });
+    expect(JSON.stringify(manifest)).not.toMatch(/"actions"\s*:/);
+  });
+
+  it("does not advertise server-backed interfaces a static host cannot provide", () => {
+    const manifest = readJson(".well-known/agent.json");
+    const serialized = JSON.stringify(manifest).toLowerCase();
+
+    expect(manifest.absentInterfaces).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ interface: "MCP" }),
+        expect.objectContaining({ interface: "A2A" }),
+        expect.objectContaining({ interface: "actions" }),
+      ]),
+    );
+    expect(serialized).not.toContain('"mcp":{"url"');
+    expect(serialized).not.toContain('"a2a":{"url"');
+    expect(serialized).not.toContain("authorization_endpoint");
+  });
+
+  it("keeps the Agent Skills digest aligned with the published skill bytes", () => {
+    const index = readJson(".well-known/agent-skills/index.json") as {
+      skills: Array<{ digest: { algorithm: string; value: string } }>;
+    };
+    const skill = readPublic(".well-known/agent-skills/use-forge/SKILL.md");
+    const digest = createHash("sha256").update(skill, "utf8").digest("hex");
+
+    expect(index.skills).toHaveLength(1);
+    expect(index.skills[0]?.digest).toEqual({ algorithm: "sha256", value: digest });
+  });
+
+  it("describes only GET resources in the static OpenAPI document", () => {
+    const openapi = readJson(".well-known/agent.openapi.json") as {
+      openapi: string;
+      paths: Record<string, Record<string, unknown>>;
+    };
+
+    expect(openapi.openapi).toBe("3.1.0");
+    for (const [path, operations] of Object.entries(openapi.paths)) {
+      expect(path).toMatch(/^\//);
+      expect(Object.keys(operations)).toEqual(["get"]);
+    }
+    expect(Object.keys(openapi.paths)).toContain("/.well-known/agent.json");
+  });
+
+  it("keeps the RFC 9264 catalog anchored to real published artifacts", () => {
+    const catalog = readJson(".well-known/api-catalog") as {
+      linkset: Array<Record<string, unknown>>;
+    };
+    const root = catalog.linkset[0];
+    const serialized = JSON.stringify(root);
+
+    expect(root?.anchor).toBe("https://forge.warpgogol.com/");
+    expect(serialized).toContain("/.well-known/agent.json");
+    expect(serialized).toContain("/.well-known/agent.openapi.json");
+    expect(serialized).toContain("/schemas/agent-surface.schema.json");
+    expect(serialized).not.toContain("/api/agent/action");
+  });
+
+  it("states the static boundary plainly in llms.txt", () => {
+    const llms = readPublic("llms.txt");
+
+    expect(llms).toContain("/docs/machine-interfaces/");
+    expect(llms).toContain("not a hosted HTTP service");
+    expect(llms).toContain("intentionally absent");
+  });
+});
+
+describe("progressive-enhancement source contract", () => {
+  it("ships meaningful terminal, chat, and statistics content before JavaScript runs", () => {
+    const index = readFileSync("src/pages/index.astro", "utf8");
+
+    expect(index).toContain("forge flow.integrate");
+    expect(index).toContain("integrated — develop is green");
+    expect(index).toContain("Installing @warpgogol/forge");
+    expect(index).toContain("1,500+");
+    expect(index).not.toContain('data-count="1500" data-suffix="+">\n            0');
+  });
+
+  it("uses semantically valid rotating-word markup", () => {
+    const index = readFileSync("src/pages/index.astro", "utf8");
+
+    expect(index).not.toContain('class="swap-window swap-agents" aria-label');
+    expect(index).not.toContain('class="swap-window swap-models" aria-label');
+    expect(index).toContain('<span class="visually-hidden">Agents</span>');
+    expect(index).toContain('<span class="visually-hidden">Models</span>');
   });
 });
