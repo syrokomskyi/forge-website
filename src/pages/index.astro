@@ -623,7 +623,7 @@ const structuredData = [
               <span class="structure-step-index">02</span>
               <span class="structure-step-copy">
                 <strong>One monorepo</strong>
-                <small>Web, CLI, core. Shared memory, one release rhythm.</small>
+                <small>Pulse, relay, drift. Shared memory, one release rhythm.</small>
               </span>
             </li>
             <li class="structure-step" data-step="2">
@@ -658,7 +658,7 @@ const structuredData = [
                   </div>
                 </header>
                 <div class="file-tree" aria-label="Single-project repository structure">
-                  <div class="tree-row is-root" style="--depth: 0">
+                  <div class="tree-row is-root lineage-pulse" style="--depth: 0">
                     <code>pulse/</code>
                     <span class="tree-tag">uptime monitor</span>
                   </div>
@@ -672,9 +672,7 @@ const structuredData = [
                     <code>forge.yaml</code>
                   </div>
                 </div>
-                <p class="tree-caption">
-                  Small enough to hold in your head. Already disciplined enough to survive the next agent.
-                </p>
+                <p class="tree-caption">Small enough to hold in your head.</p>
               </article>
 
               <article class="tree-state tree-state-mono" data-state="1">
@@ -693,14 +691,19 @@ const structuredData = [
                     <span class="tree-tag">monorepo</span>
                   </div>
                   <div class="tree-row" style="--depth: 1">
-                    <code>apps/</code>
+                    <code>projects/</code>
                   </div>
-                  <div class="tree-row is-hot" style="--depth: 2">
-                    <code>web/</code>
-                    <span class="tree-note">was pulse/</span>
+                  <div class="tree-row lineage-pulse" style="--depth: 2">
+                    <code>pulse/</code>
+                    <span class="tree-note">uptime monitor</span>
                   </div>
-                  <div class="tree-row" style="--depth: 2">
-                    <code>cli/</code>
+                  <div class="tree-row lineage-relay" style="--depth: 2">
+                    <code>relay/</code>
+                    <span class="tree-note">webhook delivery</span>
+                  </div>
+                  <div class="tree-row lineage-drift" style="--depth: 2">
+                    <code>drift/</code>
+                    <span class="tree-note">schema diff</span>
                   </div>
                   <div class="tree-row" style="--depth: 1">
                     <code>packages/</code>
@@ -715,7 +718,7 @@ const structuredData = [
                     <code>forge.yaml</code>
                   </div>
                 </div>
-                <p class="tree-caption">The project splits by responsibility — not by losing its history.</p>
+                <p class="tree-caption">More projects arrive.</p>
               </article>
 
               <article class="tree-state tree-state-business" data-state="2">
@@ -736,24 +739,30 @@ const structuredData = [
                   <div class="tree-row" style="--depth: 1">
                     <code>products/</code>
                   </div>
-                  <div class="tree-row is-hot" style="--depth: 2">
+                  <div class="tree-row" style="--depth: 2">
                     <code>pulse-mono/</code>
                     <span class="tree-note">one product</span>
                   </div>
-                  <div class="tree-row" style="--depth: 2">
-                    <code>billing/</code>
+                  <div class="tree-row" style="--depth: 3">
+                    <code>projects/</code>
+                  </div>
+                  <div class="tree-row lineage-pulse" style="--depth: 4">
+                    <code>pulse/</code>
+                  </div>
+                  <div class="tree-row lineage-relay" style="--depth: 4">
+                    <code>relay/</code>
+                  </div>
+                  <div class="tree-row lineage-drift" style="--depth: 4">
+                    <code>drift/</code>
+                  </div>
+                  <div class="tree-row lineage-canary" style="--depth: 2">
+                    <code>canary/</code>
                   </div>
                   <div class="tree-row" style="--depth: 1">
                     <code>system/</code>
                   </div>
-                  <div class="tree-row" style="--depth: 2">
-                    <code>business-products.yaml</code>
-                  </div>
-                  <div class="tree-row" style="--depth: 2">
-                    <code>export-lines.yaml</code>
-                  </div>
                 </div>
-                <p class="tree-caption">The monorepo becomes one managed product among several.</p>
+                <p class="tree-caption">One managed product.</p>
               </article>
             </div>
             <span class="structure-progress" aria-hidden="true">
@@ -1763,27 +1772,29 @@ const structuredData = [
     }
 
     // --- Structure evolution — pinned topology transformation ---------------
-    // Scroll is the clock: the first project folds into a monorepo, then the
-    // monorepo compresses into one managed product inside the business plane.
-    // Without JS or with reduced motion, all three states remain fully readable.
+    // The motion is deliberately hard-edged: whole opaque topology panels
+    // slide as one mechanical surface. There is no blur, no translucent
+    // crossfade, and no dead lead-in — the first scroll tick moves the seam.
     const structureSection = document.querySelector(".structure") as HTMLElement | null;
     if (structureSection && !reducedMotion) {
       const states = gsap.utils.toArray(structureSection.querySelectorAll(".tree-state")) as HTMLElement[];
       const state0 = states[0]!;
       const state1 = states[1]!;
       const state2 = states[2]!;
+      const progressLine = structureSection.querySelector(".structure-progress") as HTMLElement;
       const progressFill = structureSection.querySelector(".structure-progress-fill") as HTMLElement;
       const structureMm = gsap.matchMedia();
 
       structureMm.add("(min-width: 56rem)", () => {
         structureSection.classList.add("structure-pin-active");
-        const rows = states.map((state) => Array.from(state.querySelectorAll(".tree-row")) as HTMLElement[]);
         const setStage = (progress: number) => {
-          structureSection.dataset.stage = progress < 0.36 ? "0" : progress < 0.72 ? "1" : "2";
+          structureSection.dataset.stage = progress < 0.27 ? "0" : progress < 0.73 ? "1" : "2";
         };
         setStage(0);
-        gsap.set(state1, { opacity: 0, y: 44, scale: 0.965, filter: "blur(7px)" });
-        gsap.set(state2, { opacity: 0, y: 44, scale: 0.965, filter: "blur(7px)" });
+        gsap.set(state0, { xPercent: 0 });
+        gsap.set(state1, { xPercent: 100 });
+        gsap.set(state2, { xPercent: 100 });
+        gsap.set(progressLine, { opacity: 0 });
         gsap.set(progressFill, { scaleX: 0, transformOrigin: "left center" });
 
         const tl = gsap.timeline({
@@ -1791,44 +1802,22 @@ const structuredData = [
           scrollTrigger: {
             trigger: structureSection,
             start: "top top",
-            end: "+=2200",
-            scrub: 0.65,
+            end: "+=1500",
+            scrub: true,
             pin: true,
             anticipatePin: 1,
             onUpdate: (self) => setStage(self.progress),
           },
         });
 
-        // Fold the single project into the monorepo. The opening tree stays
-        // readable before the pin engages; scroll motion begins with the fold.
-        tl.to(state0, { opacity: 0, y: -34, scale: 0.96, filter: "blur(7px)", duration: 0.75 }, 1.0)
-          .fromTo(
-            state1,
-            { opacity: 0, y: 46, scale: 0.955, filter: "blur(7px)" },
-            { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.75 },
-            1.08,
-          )
-          .fromTo(
-            rows[1]!,
-            { opacity: 0, x: -16 },
-            { opacity: 1, x: 0, stagger: 0.045, duration: 0.5, ease: "power1.out", immediateRender: false },
-            1.2,
-          )
-          // Compress the monorepo into one bounded product in the business plane.
-          .to(state1, { opacity: 0, y: -34, scale: 0.96, filter: "blur(7px)", duration: 0.75 }, 2.62)
-          .fromTo(
-            state2,
-            { opacity: 0, y: 46, scale: 0.955, filter: "blur(7px)" },
-            { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.75 },
-            2.7,
-          )
-          .fromTo(
-            rows[2]!,
-            { opacity: 0, x: -16 },
-            { opacity: 1, x: 0, stagger: 0.045, duration: 0.5, ease: "power1.out", immediateRender: false },
-            2.82,
-          )
-          .to(progressFill, { scaleX: 1, duration: 3.65, ease: "none" }, 0);
+        // First transformation starts at the first scroll tick: project → monorepo.
+        tl.to(state0, { xPercent: -100, duration: 0.4 }, 0)
+          .to(state1, { xPercent: 0, duration: 0.4 }, 0)
+          // Hold the finished monorepo long enough to read it, then promote it.
+          .to(state1, { xPercent: -100, duration: 0.4 }, 0.7)
+          .to(state2, { xPercent: 0, duration: 0.4 }, 0.7)
+          .to(progressLine, { opacity: 0.9, duration: 0.45, ease: "none" }, 0)
+          .to(progressFill, { scaleX: 1, duration: 1.5, ease: "none" }, 0);
 
         document.fonts?.ready.then(() => ScrollTrigger.refresh());
         return () => {

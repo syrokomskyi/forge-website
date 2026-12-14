@@ -1535,9 +1535,9 @@ section {
   padding: 1rem;
   border: 1px solid var(--color-line);
   border-radius: 12px;
-  background: rgba(11, 10, 8, 0.74);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.012), transparent 32%), #0b0a08;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
-  will-change: opacity, transform, filter;
+  will-change: transform;
 }
 
 .tree-state-head {
@@ -1578,6 +1578,24 @@ section {
   color: var(--color-faint);
 }
 
+/* Project lineage colors are identity, not decoration: each project keeps
+   its own hue as the tree deepens. Structural folders stay quiet. */
+.lineage-pulse {
+  --row-color: #ff9f45;
+}
+
+.lineage-relay {
+  --row-color: #82cfff;
+}
+
+.lineage-drift {
+  --row-color: #c7a5ff;
+}
+
+.lineage-canary {
+  --row-color: #94e7b8;
+}
+
 .file-tree {
   display: grid;
   gap: 0.08rem;
@@ -1593,7 +1611,7 @@ section {
   min-width: 0;
   align-items: baseline;
   gap: 0.45rem;
-  padding: 0.18rem 0 0.18rem calc(var(--depth) * 1.15rem + 0.2rem);
+  padding: 0.12rem 0 0.12rem calc(var(--depth) * 1.15rem + 0.2rem);
   color: var(--color-muted);
   will-change: opacity, transform;
 }
@@ -1601,12 +1619,22 @@ section {
 .tree-row::before {
   content: "";
   position: absolute;
-  left: calc((var(--depth) - 0.5) * 1.15rem + 0.2rem);
-  top: 0.34rem;
-  width: 0.55rem;
+  left: calc(var(--depth) * 1.15rem - 0.62rem);
+  top: 50%;
+  width: 0.44rem;
   height: 1px;
-  background: var(--color-line-strong);
-  opacity: var(--connector, 1);
+  transform: translateY(-50%);
+  background: var(--row-color, var(--color-line-strong));
+  opacity: var(--connector, 0.72);
+}
+
+.tree-row[class*="lineage-"] {
+  color: var(--row-color);
+  font-weight: 550;
+}
+
+.tree-row[class*="lineage-"]::before {
+  opacity: 0.95;
 }
 
 .tree-row[style*="--depth: 0"]::before {
@@ -1629,21 +1657,8 @@ section {
   font-weight: 600;
 }
 
-.tree-row.is-hot {
-  color: var(--color-spark);
-  text-shadow: 0 0 16px rgba(255, 201, 100, 0.18);
-}
-
-.tree-row.is-hot::after {
-  content: "";
-  position: absolute;
-  top: 0.12rem;
-  bottom: 0.12rem;
-  left: calc(var(--depth) * 1.15rem - 0.18rem);
-  width: 2px;
-  border-radius: 2px;
-  background: linear-gradient(var(--color-spark), var(--color-ember));
-  box-shadow: 0 0 12px rgba(255, 122, 26, 0.55);
+.tree-row.is-root[class*="lineage-"] {
+  color: var(--row-color);
 }
 
 .tree-tag,
@@ -1661,7 +1676,8 @@ section {
 }
 
 .tree-note {
-  color: var(--color-ember);
+  color: var(--row-color, var(--color-faint));
+  opacity: 0.78;
 }
 
 .tree-caption {
@@ -1686,24 +1702,18 @@ section {
   transition: opacity var(--dur-med);
 }
 
-.structure-pin-active .structure-progress {
-  opacity: 1;
-}
-
 .structure-progress-fill {
   display: block;
   width: 100%;
   height: 100%;
   background: linear-gradient(90deg, var(--color-flame), var(--color-ember), var(--color-spark));
-  transform: scaleX(0);
-  transform-origin: left center;
 }
 
 /* Active pinned mode: the three complete static snapshots collapse into one
    stage. Base mode remains the no-JS/no-pin truth: all three are visible. */
 .structure-pin-active .tree-states {
   display: block;
-  height: clamp(24rem, 58vh, 29rem);
+  height: clamp(22rem, 52vh, 25rem);
   padding: 1rem;
 }
 
