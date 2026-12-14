@@ -1,0 +1,29 @@
+{
+  "schema": "forge-astro:mwg-receipt/v1",
+  "operation": "retrieve",
+  "providerVersion": "1.0.4",
+  "providerIntegrity": "36e38d78b1889c94276a25eb8a0f33b7cd2032da54842ecab58675d36fb2da76",
+  "policyDigest": "0bffd3d99baf80ebc9bf039fa54ccd53ed607d39913cd44db584ce3ae6f935be",
+  "inputDigest": "def4180288ffb42443aad0268d6646e9d62e4825b2025cc9c7caf7f73823473d",
+  "inputs": {
+    "ids": [
+      "motion",
+      "scroll-entry-exit-effects",
+      "scroll-progress-indicator",
+      "scrollytelling"
+    ]
+  },
+  "revision": "6d96172d5d124d6798d9bfc44d16f61afff66c3a",
+  "scopeRef": "src",
+  "status": "SUCCESS",
+  "exitCode": 0,
+  "durationMs": 30,
+  "outputDigest": "cfe94c4829cc0b8832ab53f2d5964a0da34adf56a76a01f18686465319976699",
+  "guideIds": [
+    "motion",
+    "scroll-entry-exit-effects",
+    "scroll-progress-indicator",
+    "scrollytelling"
+  ],
+  "errorCode": null
+}

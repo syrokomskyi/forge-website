@@ -1,0 +1,10 @@
+[{"id":"scrollytelling","description":"Animate visual properties on a target element — such as fading a backdrop, shifting a background color, or to create scrollytelling experiences — driven entirely by the scrollport position of a completely different element."},
+{"id":"parallax-scroll-effects","description":"Create scroll-based effects (such as parallax) where foreground and background layers move at different rates, creating a sense of depth as the user scrolls."},
+{"id":"stack-drill-down","description":"Build full-screen hierarchical navigation that lets users drill down into nested views and swipe or navigate back to return, with browser history kept in sync."},
+{"id":"scroll-progress-indicator","description":"Create a scroll progress bar, stepped progress tracker, or any visual affordance that communicates how far through a page or section the user has scrolled."},
+{"id":"shrinking-header-on-scroll","description":"Smoothly animate a fixed header or full-page cover on scroll to dynamically shrink, gain shadows, and transform its layout over a predefined scroll distance."},
+{"id":"scrollability-affordance-hints","description":"Build scroll shadows or fading edges that appear only when there's actually more content to scroll to in that direction."},
+{"id":"scroll-entry-exit-effects","description":"Create fade-in, scale-up, or other complex reveal-type effects on elements as they enter and exit the scrollport (or viewport) while the user is scrolling."},
+{"id":"carousel-slide-effects","description":"Create a carousel of slides with images or other visual elements, where each slide animates as they enter/center/exit their scroller. For example, the slides may fade-in/fade-out, rotate, get bigger or smaller, etc."},
+{"id":"tabs","description":"Build a responsive tabbed interface with good UX when not all tabs fit on screen."},
+{"id":"motion","description":"Animate UI with CSS transitions, animations, scroll-driven animations, and view transitions while keeping motion on the compositor and respecting reduced-motion preferences."}]

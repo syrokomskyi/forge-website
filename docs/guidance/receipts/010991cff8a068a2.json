@@ -1,0 +1,30 @@
+{
+  "schema": "forge-astro:mwg-receipt/v1",
+  "operation": "search",
+  "providerVersion": "1.0.4",
+  "providerIntegrity": "36e38d78b1889c94276a25eb8a0f33b7cd2032da54842ecab58675d36fb2da76",
+  "policyDigest": "0bffd3d99baf80ebc9bf039fa54ccd53ed607d39913cd44db584ce3ae6f935be",
+  "inputDigest": "face0872765acc796679061b0a4d2537ed03c93c1f3c12bb53dcbe942a2ee340",
+  "inputs": {
+    "query": "scroll driven animation"
+  },
+  "revision": "6d96172d5d124d6798d9bfc44d16f61afff66c3a",
+  "scopeRef": "src",
+  "status": "SUCCESS",
+  "exitCode": 0,
+  "durationMs": 123,
+  "outputDigest": "bac5dad1f5b87646f5eb5a1c432951010d6cde476681930bcf37158a51641396",
+  "guideIds": [
+    "carousel-slide-effects",
+    "motion",
+    "parallax-scroll-effects",
+    "scroll-entry-exit-effects",
+    "scroll-progress-indicator",
+    "scrollability-affordance-hints",
+    "scrollytelling",
+    "shrinking-header-on-scroll",
+    "stack-drill-down",
+    "tabs"
+  ],
+  "errorCode": null
+}

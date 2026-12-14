@@ -1330,3 +1330,421 @@ section {
     grid-template-columns: 1fr;
   }
 }
+
+/* ============ STRUCTURE — scroll-driven topology evolution ============ */
+.structure {
+  position: relative;
+  padding-block: clamp(5rem, 11vh, 8rem);
+  background:
+    radial-gradient(ellipse 58% 48% at 78% 22%, rgba(255, 122, 26, 0.055), transparent 62%),
+    linear-gradient(180deg, rgba(255, 122, 26, 0.018), transparent 34%), var(--color-bg);
+  border-bottom: 1px solid var(--color-line);
+  overflow: clip;
+}
+
+.structure::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 122, 26, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 122, 26, 0.028) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 70% 60% at 72% 45%, black, transparent 72%);
+  opacity: 0.45;
+}
+
+.structure-cols {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: clamp(2.25rem, 5.5vw, 5rem);
+  align-items: center;
+  z-index: 1;
+}
+
+.structure-lede {
+  max-width: 51ch;
+  margin: -1.15rem 0 2rem;
+  color: var(--color-fg-dim);
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.structure-steps {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: structure-stage;
+}
+
+.structure-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: start;
+  padding: 0.82rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  opacity: 0.52;
+  transition:
+    opacity var(--dur-med) var(--ease-out-expo),
+    border-color var(--dur-med),
+    background var(--dur-med),
+    transform var(--dur-med) var(--ease-out-expo);
+}
+
+.structure-step-index {
+  margin-top: 0.08rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--color-faint);
+}
+
+.structure-step-copy {
+  display: grid;
+  gap: 0.18rem;
+}
+
+.structure-step-copy strong {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  letter-spacing: -0.01em;
+  color: var(--color-fg-dim);
+}
+
+.structure-step-copy small {
+  color: var(--color-muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.structure[data-stage="0"] .structure-step[data-step="0"],
+.structure[data-stage="1"] .structure-step[data-step="1"],
+.structure[data-stage="2"] .structure-step[data-step="2"],
+.structure:not(.structure-pin-active) .structure-step {
+  opacity: 1;
+  border-color: rgba(255, 122, 26, 0.18);
+  background: rgba(255, 122, 26, 0.035);
+}
+
+.structure[data-stage="0"] .structure-step[data-step="0"] .structure-step-copy strong,
+.structure[data-stage="1"] .structure-step[data-step="1"] .structure-step-copy strong,
+.structure[data-stage="2"] .structure-step[data-step="2"] .structure-step-copy strong {
+  color: var(--color-spark);
+}
+
+.structure[data-stage="0"] .structure-step[data-step="0"] .structure-step-index,
+.structure[data-stage="1"] .structure-step[data-step="1"] .structure-step-index,
+.structure[data-stage="2"] .structure-step[data-step="2"] .structure-step-index {
+  color: var(--color-ember);
+}
+
+.structure-visual {
+  min-width: 0;
+}
+
+.structure-console {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse 90% 65% at 50% 0%, rgba(255, 122, 26, 0.055), transparent 70%), var(--color-bg-inset);
+  box-shadow:
+    0 28px 90px rgba(0, 0, 0, 0.48),
+    0 0 70px rgba(255, 122, 26, 0.05);
+}
+
+.structure-console::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.045),
+    transparent 28%,
+    transparent 70%,
+    rgba(255, 122, 26, 0.035)
+  );
+}
+
+.structure-console-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.78rem 1rem;
+  border-bottom: 1px solid var(--color-line);
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.structure-dots {
+  display: inline-flex;
+  gap: 0.36rem;
+}
+
+.structure-dots span {
+  width: 0.52rem;
+  height: 0.52rem;
+  border-radius: 999px;
+  background: var(--color-line-strong);
+}
+
+.structure-dots span:first-child {
+  background: var(--color-coal);
+}
+
+.structure-dots span:nth-child(2) {
+  background: var(--color-flame);
+}
+
+.structure-dots span:nth-child(3) {
+  background: var(--color-amber);
+}
+
+.structure-console-title {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+.tree-states {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.8rem;
+  padding: 1rem;
+}
+
+.tree-state {
+  display: flex;
+  min-width: 0;
+  min-height: 22rem;
+  flex-direction: column;
+  padding: 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: rgba(11, 10, 8, 0.74);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+  will-change: opacity, transform, filter;
+}
+
+.tree-state-head {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.tree-count {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: var(--color-ember);
+}
+
+.tree-state h3 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.1;
+}
+
+.tree-state h3 code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-fg);
+  font-size: inherit;
+}
+
+.tree-state-head p {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+.file-tree {
+  display: grid;
+  gap: 0.08rem;
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.tree-row {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.18rem 0 0.18rem calc(var(--depth) * 1.15rem + 0.2rem);
+  color: var(--color-muted);
+  will-change: opacity, transform;
+}
+
+.tree-row::before {
+  content: "";
+  position: absolute;
+  left: calc((var(--depth) - 0.5) * 1.15rem + 0.2rem);
+  top: 0.34rem;
+  width: 0.55rem;
+  height: 1px;
+  background: var(--color-line-strong);
+  opacity: var(--connector, 1);
+}
+
+.tree-row[style*="--depth: 0"]::before {
+  opacity: 0;
+}
+
+.tree-row code {
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tree-row.is-root {
+  color: var(--color-fg);
+  font-weight: 600;
+}
+
+.tree-row.is-hot {
+  color: var(--color-spark);
+  text-shadow: 0 0 16px rgba(255, 201, 100, 0.18);
+}
+
+.tree-row.is-hot::after {
+  content: "";
+  position: absolute;
+  top: 0.12rem;
+  bottom: 0.12rem;
+  left: calc(var(--depth) * 1.15rem - 0.18rem);
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(var(--color-spark), var(--color-ember));
+  box-shadow: 0 0 12px rgba(255, 122, 26, 0.55);
+}
+
+.tree-tag,
+.tree-note {
+  overflow: hidden;
+  flex: none;
+  font-size: 0.64rem;
+  letter-spacing: 0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tree-tag {
+  color: var(--color-faint);
+}
+
+.tree-note {
+  color: var(--color-ember);
+}
+
+.tree-caption {
+  margin: auto 0 0;
+  padding-top: 1.15rem;
+  color: var(--color-fg-dim);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.structure-progress {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.72rem;
+  left: 1rem;
+  z-index: 3;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--color-line);
+  opacity: 0;
+  transition: opacity var(--dur-med);
+}
+
+.structure-pin-active .structure-progress {
+  opacity: 1;
+}
+
+.structure-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-flame), var(--color-ember), var(--color-spark));
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* Active pinned mode: the three complete static snapshots collapse into one
+   stage. Base mode remains the no-JS/no-pin truth: all three are visible. */
+.structure-pin-active .tree-states {
+  display: block;
+  height: clamp(24rem, 58vh, 29rem);
+  padding: 1rem;
+}
+
+.structure-pin-active .tree-state {
+  position: absolute;
+  inset: 1rem;
+  min-height: 0;
+}
+
+@media (max-width: 56rem) {
+  .structure-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .structure-copy {
+    max-width: 44rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .structure {
+    padding-block: 4.5rem;
+  }
+
+  .tree-states {
+    padding: 0.75rem;
+  }
+
+  .tree-state {
+    padding: 0.85rem;
+  }
+
+  .file-tree {
+    font-size: 0.72rem;
+  }
+
+  .tree-tag,
+  .tree-note {
+    display: none;
+  }
+}
+
+/* Scroll effects here are JS/GSAP progressive enhancement. In reduced motion
+   the enhancement never activates; the static three-state topology remains. */

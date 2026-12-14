@@ -599,6 +599,171 @@ const structuredData = [
       </div>
     </section>
 
+    <!-- STRUCTURE — project topology evolution -->
+    <section class="structure" id="structure" aria-labelledby="structure-title" data-stage="0">
+      <div class="wrap structure-cols">
+        <div class="structure-copy">
+          <p class="eyebrow reveal">Topology that grows</p>
+          <h2 class="section-title reveal" id="structure-title" style="--reveal-delay: 80ms">
+            Start with one repo. Grow into a business.
+          </h2>
+          <p class="structure-lede reveal" style="--reveal-delay: 160ms">
+            Forge does not force the ending first. Split when the work splits. Promote the monorepo when it becomes one
+            product among many.
+          </p>
+          <ol class="structure-steps" aria-label="Three topology stages">
+            <li class="structure-step" data-step="0">
+              <span class="structure-step-index">01</span>
+              <span class="structure-step-copy">
+                <strong>One project</strong>
+                <small>A tiny uptime monitor. One repo is enough — and already governed.</small>
+              </span>
+            </li>
+            <li class="structure-step" data-step="1">
+              <span class="structure-step-index">02</span>
+              <span class="structure-step-copy">
+                <strong>One monorepo</strong>
+                <small>Web, CLI, core. Shared memory, one release rhythm.</small>
+              </span>
+            </li>
+            <li class="structure-step" data-step="2">
+              <span class="structure-step-index">03</span>
+              <span class="structure-step-copy">
+                <strong>One product</strong>
+                <small>The monorepo joins the business control plane — bounded, managed, still itself.</small>
+              </span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="structure-visual reveal" style="--reveal-delay: 180ms">
+          <div class="structure-console">
+            <div class="structure-console-top" aria-hidden="true">
+              <span class="structure-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+              </span>
+              <span class="structure-console-title">topology / scroll</span>
+            </div>
+            <div class="tree-states">
+              <article class="tree-state tree-state-single" data-state="0">
+                <header class="tree-state-head">
+                  <span class="tree-count">01</span>
+                  <div>
+                    <h3>
+                      <code>pulse/</code>
+                    </h3>
+                    <p>single project</p>
+                  </div>
+                </header>
+                <div class="file-tree" aria-label="Single-project repository structure">
+                  <div class="tree-row is-root" style="--depth: 0">
+                    <code>pulse/</code>
+                    <span class="tree-tag">uptime monitor</span>
+                  </div>
+                  <div class="tree-row" style="--depth: 1">
+                    <code>src/</code>
+                  </div>
+                  <div class="tree-row" style="--depth: 1">
+                    <code>package.json</code>
+                  </div>
+                  <div class="tree-row" style="--depth: 1">
+                    <code>forge.yaml</code>
+                  </div>
+                </div>
+                <p class="tree-caption">
+                  Small enough to hold in your head. Already disciplined enough to survive the next agent.
+                </p>
+              </article>
+
+              <article class="tree-state tree-state-mono" data-state="1">
+                <header class="tree-state-head">
+                  <span class="tree-count">02</span>
+                  <div>
+                    <h3>
+                      <code>pulse-mono/</code>
+                    </h3>
+                    <p>monorepo</p>
+                  </div>
+                </header>
+                <div class="file-tree" aria-label="Monorepo structure">
+                  <div class="tree-row is-root" style="--depth: 0">
+                    <code>pulse-mono/</code>
+                    <span class="tree-tag">monorepo</span>
+                  </div>
+                  <div class="tree-row" style="--depth: 1">
+                    <code>apps/</code>
+                  </div>
+                  <div class="tree-row is-hot" style="--depth: 2">
+                    <code>web/</code>
+                    <span class="tree-note">was pulse/</span>
+                  </div>
+                  <div class="tree-row" style="--depth: 2">
+                    <code>cli/</code>
+                  </div>
+                  <div class="tree-row" style="--depth: 1">
+                    <code>packages/</code>
+                  </div>
+                  <div class="tree-row" style="--depth: 2">
+                    <code>core/</code>
+                  </div>
+                  <div class="tree-row" style="--depth: 2">
+                    <code>ui/</code>
+                  </div>
+                  <div class="tree-row" style="--depth: 1">
+                    <code>forge.yaml</code>
+                  </div>
+                </div>
+                <p class="tree-caption">The project splits by responsibility — not by losing its history.</p>
+              </article>
+
+              <article class="tree-state tree-state-business" data-state="2">
+                <header class="tree-state-head">
+                  <span class="tree-count">03</span>
+                  <div>
+                    <h3>
+                      <code>business/</code>
+                    </h3>
+                    <p>control plane</p>
+                  </div>
+                </header>
+                <div class="file-tree" aria-label="Business control-plane structure">
+                  <div class="tree-row is-root" style="--depth: 0">
+                    <code>business/</code>
+                    <span class="tree-tag">control plane</span>
+                  </div>
+                  <div class="tree-row" style="--depth: 1">
+                    <code>products/</code>
+                  </div>
+                  <div class="tree-row is-hot" style="--depth: 2">
+                    <code>pulse-mono/</code>
+                    <span class="tree-note">one product</span>
+                  </div>
+                  <div class="tree-row" style="--depth: 2">
+                    <code>billing/</code>
+                  </div>
+                  <div class="tree-row" style="--depth: 1">
+                    <code>system/</code>
+                  </div>
+                  <div class="tree-row" style="--depth: 2">
+                    <code>business-products.yaml</code>
+                  </div>
+                  <div class="tree-row" style="--depth: 2">
+                    <code>export-lines.yaml</code>
+                  </div>
+                </div>
+                <p class="tree-caption">The monorepo becomes one managed product among several.</p>
+              </article>
+            </div>
+            <span class="structure-progress" aria-hidden="true">
+              <span class="structure-progress-fill"></span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- FEATURES — the four pillars -->
     <section class="features">
       <div class="wrap">
@@ -1595,6 +1760,82 @@ const structuredData = [
 
       // Fonts change the geometry — recalculate pin distances once they land.
       document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    }
+
+    // --- Structure evolution — pinned topology transformation ---------------
+    // Scroll is the clock: the first project folds into a monorepo, then the
+    // monorepo compresses into one managed product inside the business plane.
+    // Without JS or with reduced motion, all three states remain fully readable.
+    const structureSection = document.querySelector(".structure") as HTMLElement | null;
+    if (structureSection && !reducedMotion) {
+      const states = gsap.utils.toArray(structureSection.querySelectorAll(".tree-state")) as HTMLElement[];
+      const state0 = states[0]!;
+      const state1 = states[1]!;
+      const state2 = states[2]!;
+      const progressFill = structureSection.querySelector(".structure-progress-fill") as HTMLElement;
+      const structureMm = gsap.matchMedia();
+
+      structureMm.add("(min-width: 56rem)", () => {
+        structureSection.classList.add("structure-pin-active");
+        const rows = states.map((state) => Array.from(state.querySelectorAll(".tree-row")) as HTMLElement[]);
+        const setStage = (progress: number) => {
+          structureSection.dataset.stage = progress < 0.36 ? "0" : progress < 0.72 ? "1" : "2";
+        };
+        setStage(0);
+        gsap.set(state1, { opacity: 0, y: 44, scale: 0.965, filter: "blur(7px)" });
+        gsap.set(state2, { opacity: 0, y: 44, scale: 0.965, filter: "blur(7px)" });
+        gsap.set(progressFill, { scaleX: 0, transformOrigin: "left center" });
+
+        const tl = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: structureSection,
+            start: "top top",
+            end: "+=2200",
+            scrub: 0.65,
+            pin: true,
+            anticipatePin: 1,
+            onUpdate: (self) => setStage(self.progress),
+          },
+        });
+
+        // Fold the single project into the monorepo. The opening tree stays
+        // readable before the pin engages; scroll motion begins with the fold.
+        tl.to(state0, { opacity: 0, y: -34, scale: 0.96, filter: "blur(7px)", duration: 0.75 }, 1.0)
+          .fromTo(
+            state1,
+            { opacity: 0, y: 46, scale: 0.955, filter: "blur(7px)" },
+            { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.75 },
+            1.08,
+          )
+          .fromTo(
+            rows[1]!,
+            { opacity: 0, x: -16 },
+            { opacity: 1, x: 0, stagger: 0.045, duration: 0.5, ease: "power1.out", immediateRender: false },
+            1.2,
+          )
+          // Compress the monorepo into one bounded product in the business plane.
+          .to(state1, { opacity: 0, y: -34, scale: 0.96, filter: "blur(7px)", duration: 0.75 }, 2.62)
+          .fromTo(
+            state2,
+            { opacity: 0, y: 46, scale: 0.955, filter: "blur(7px)" },
+            { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.75 },
+            2.7,
+          )
+          .fromTo(
+            rows[2]!,
+            { opacity: 0, x: -16 },
+            { opacity: 1, x: 0, stagger: 0.045, duration: 0.5, ease: "power1.out", immediateRender: false },
+            2.82,
+          )
+          .to(progressFill, { scaleX: 1, duration: 3.65, ease: "none" }, 0);
+
+        document.fonts?.ready.then(() => ScrollTrigger.refresh());
+        return () => {
+          structureSection.classList.remove("structure-pin-active");
+          structureSection.dataset.stage = "0";
+        };
+      });
     }
 
     // --- Feature-card pointer glow ------------------------------------------
