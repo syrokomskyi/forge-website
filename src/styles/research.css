@@ -1,0 +1,275 @@
+/*
+<MODULE_CONTRACT>
+<purpose>Research surface styles — restrained scholarly typography, archival metadata rail, evidence-scope notices, responsive article grid, and research index cards.</purpose>
+<non-goals>
+  <item>Do not duplicate the docs prose system — this file extends docs.css for scholarly metadata and long-form research layout.</item>
+</non-goals>
+</MODULE_CONTRACT>
+<CHANGE_SUMMARY>
+  <item>Add the first research index and article presentation layer.</item>
+</CHANGE_SUMMARY>
+*/
+
+.research-shell {
+  min-height: 100vh;
+  background: radial-gradient(circle at 76% -8%, rgba(255, 122, 26, 0.075), transparent 34rem), var(--color-bg);
+}
+
+.research-main {
+  padding-block: calc(clamp(2.5rem, 7vw, 5rem) + 3.5rem) clamp(2.5rem, 7vw, 5rem);
+}
+
+.research-index h1 {
+  margin: 0;
+  max-width: 54rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.45rem, 6vw, 4.7rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.96;
+}
+
+.research-list {
+  display: grid;
+  gap: 1rem;
+  max-width: 55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.research-card {
+  display: block;
+  padding: clamp(1.25rem, 3vw, 1.7rem);
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.022), rgba(255, 255, 255, 0.006));
+  color: inherit;
+  transition:
+    border-color var(--dur-fast),
+    transform var(--dur-fast);
+}
+
+.research-card:hover {
+  border-color: var(--color-accent-line);
+  transform: translateY(-1px);
+}
+
+.research-card h2 {
+  margin: 0.75rem 0 0.3rem;
+  color: var(--color-fg);
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+.research-card p {
+  max-width: 46rem;
+  margin: 0.7rem 0 0;
+  color: var(--color-fg-dim);
+  line-height: 1.62;
+}
+
+.research-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.research-card-meta span {
+  padding: 0.2rem 0.45rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+}
+
+.research-subtitle {
+  color: var(--color-fg) !important;
+  font-size: 1.06rem;
+}
+
+.research-scope {
+  display: block;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-faint);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.research-read {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--color-spark);
+  font-weight: 600;
+}
+
+.research-grid {
+  display: grid;
+  grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.research-rail {
+  position: sticky;
+  top: 5.5rem;
+  padding: 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.research-rail-title {
+  margin: 0 0 0.85rem;
+  color: var(--color-faint);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.research-facts {
+  margin: 0;
+}
+
+.research-facts div {
+  padding-block: 0.55rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.research-facts dt {
+  color: var(--color-faint);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.research-facts dd {
+  margin: 0.2rem 0 0;
+  color: var(--color-fg-dim);
+  overflow-wrap: anywhere;
+  font-size: 0.9rem;
+}
+
+.research-downloads {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.research-downloads a {
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--color-line);
+  border-radius: 7px;
+  color: var(--color-fg-dim);
+  font-size: 0.9rem;
+}
+
+.research-downloads a:hover {
+  border-color: var(--color-accent-line);
+  color: var(--color-spark);
+}
+
+.research-article {
+  min-width: 0;
+  max-width: 50rem;
+}
+
+.research-article > h1 {
+  margin: 0;
+  max-width: 48rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 5.5vw, 4.2rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+
+.research-subtitle-large {
+  margin: 0.9rem 0 0;
+  color: var(--color-fg);
+  font-size: clamp(1.2rem, 2.6vw, 1.55rem);
+  letter-spacing: -0.015em;
+  line-height: 1.28;
+}
+
+.research-author-line {
+  margin: 1.1rem 0 2rem;
+  color: var(--color-fg-dim);
+  font-size: 0.98rem;
+}
+
+.research-scope-note,
+.research-artifact-note,
+.research-citation {
+  margin-block: 1.5rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--color-line);
+  border-left-color: var(--color-ember);
+  border-radius: 10px;
+  background: rgba(255, 122, 26, 0.035);
+  color: var(--color-fg-dim);
+  line-height: 1.65;
+}
+
+.research-artifact-note h2,
+.research-citation h2 {
+  margin: 0 0 0.65rem;
+  color: var(--color-fg);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.research-artifact-note p,
+.research-citation p {
+  margin: 0.6rem 0 0;
+}
+
+.research-citation pre {
+  overflow-x: auto;
+  margin-top: 1rem;
+  padding: 0.9rem;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  background: var(--color-code-bg);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.research-content img {
+  height: auto;
+  margin-inline: auto;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.research-content strong {
+  color: var(--color-fg);
+}
+
+@media (max-width: 760px) {
+  .research-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .research-rail {
+    position: static;
+    order: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .research-main {
+    padding-top: calc(clamp(2.5rem, 7vw, 5rem) + 5rem);
+  }
+}

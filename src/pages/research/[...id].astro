@@ -1,0 +1,185 @@
+---
+/*
+<MODULE_CONTRACT>
+<purpose>Research article route — statically renders a complete scholarly preprint with archival links, evidence scope, artifact orientation, citation metadata, and machine-readable ScholarlyArticle JSON-LD.</purpose>
+<non-goals>
+  <item>Do not replace Zenodo as the archive — this page is a readable edition and orienting surface, not the preservation copy.</item>
+  <item>Do not soften scope limitations — author involvement, historical software version, and lack of independent replication stay visible before the manuscript.</item>
+</non-goals>
+</MODULE_CONTRACT>
+<CHANGE_SUMMARY>
+  <item>Add the first full HTML research edition and repeatable scholarly route for future Forge research.</item>
+</CHANGE_SUMMARY>
+*/
+
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import SiteNav from "../../components/SiteNav.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import "../../styles/docs.css";
+import "../../styles/research.css";
+
+export async function getStaticPaths() {
+  const entries = (await getCollection("research")).sort((a, b) => a.data.order - b.data.order);
+  return entries.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const datePublished = entry.data.publicationDate.toISOString().slice(0, 10);
+const doiUrl = `https://doi.org/${entry.data.doi}`;
+const conceptDoiUrl = entry.data.conceptDoi ? `https://doi.org/${entry.data.conceptDoi}` : undefined;
+const pageUrl = `https://forge.warpgogol.com/research/${entry.id}/`;
+const citationAuthors = entry.data.authors.map((author) => author.name).join(", ");
+const publicationYear = entry.data.publicationDate.getFullYear();
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  headline: entry.data.title,
+  alternativeHeadline: entry.data.subtitle,
+  abstract: entry.data.abstract,
+  description: entry.data.description,
+  url: pageUrl,
+  inLanguage: "en",
+  datePublished,
+  version: entry.data.version,
+  isAccessibleForFree: true,
+  license: entry.data.license,
+  keywords: entry.data.keywords.join(", "),
+  author: entry.data.authors.map((author) => ({
+    "@type": "Person",
+    name: author.name,
+    identifier: author.orcid,
+    affiliation: author.affiliation ? { "@type": "Organization", name: author.affiliation } : undefined,
+  })),
+  identifier: [
+    { "@type": "PropertyValue", propertyID: "DOI", value: entry.data.doi },
+    ...(entry.data.conceptDoi
+      ? [{ "@type": "PropertyValue", propertyID: "concept DOI", value: entry.data.conceptDoi }]
+      : []),
+  ],
+  sameAs: [doiUrl, entry.data.zenodoUrl, ...(conceptDoiUrl ? [conceptDoiUrl] : [])],
+  encoding: [
+    { "@type": "MediaObject", contentUrl: entry.data.pdfUrl, encodingFormat: "application/pdf" },
+    { "@type": "MediaObject", contentUrl: entry.data.dataUrl, encodingFormat: "application/zip" },
+  ],
+  about: {
+    "@type": "SoftwareApplication",
+    name: entry.data.studiedSoftware.name,
+    softwareVersion: entry.data.studiedSoftware.version,
+    url: entry.data.studiedSoftware.url,
+  },
+};
+---
+
+<Base
+  title={`${entry.data.title} — Forge research`}
+  description={entry.data.description}
+  ogType="article"
+  structuredData={structuredData}
+>
+  <div class="research-shell">
+    <SiteNav current="research" />
+    <main class="research-main" id="content">
+      <div class="wrap research-grid">
+        <aside class="research-rail" aria-label="Artifact metadata">
+          <p class="research-rail-title">Artifact identity</p>
+          <dl class="research-facts">
+            <div>
+              <dt>Type</dt>
+              <dd>{entry.data.status}</dd>
+            </div>
+            <div>
+              <dt>Version</dt>
+              <dd>{entry.data.version}</dd>
+            </div>
+            <div>
+              <dt>Published</dt>
+              <dd>{datePublished}</dd>
+            </div>
+            <div>
+              <dt>License</dt>
+              <dd>{entry.data.license}</dd>
+            </div>
+            <div>
+              <dt>DOI</dt>
+              <dd>
+                <a href={doiUrl}>{entry.data.doi}</a>
+              </dd>
+            </div>
+            {entry.data.conceptDoi && (
+              <div>
+                <dt>All versions</dt>
+                <dd>
+                  <a href={conceptDoiUrl}>{entry.data.conceptDoi}</a>
+                </dd>
+              </div>
+            )}
+          </dl>
+          <nav class="research-downloads" aria-label="Archival downloads">
+            <a href={entry.data.pdfUrl}>PDF manuscript</a>
+            <a href={entry.data.dataUrl}>data.zip</a>
+            <a href={entry.data.zenodoUrl}>Zenodo record</a>
+          </nav>
+        </aside>
+
+        <article class="research-article">
+          <p class="docs-kicker">
+            Forge research · {entry.data.status} · version {entry.data.version}
+          </p>
+          <h1>{entry.data.title}</h1>
+          <p class="research-subtitle-large">{entry.data.subtitle}</p>
+          <p class="research-author-line">
+            {entry.data.authors.map((author) => (
+              <span>
+                {author.orcid ? <a href={author.orcid}>{author.name}</a> : author.name}
+                {author.affiliation ? ` — ${author.affiliation}` : ""}
+              </span>
+            ))}
+          </p>
+
+          <div class="research-scope-note" role="note" aria-label="Evidence scope">
+            <strong>Evidence scope.</strong> {entry.data.softwareScope} This is a single-case, author-involved preprint
+            without independent external replication. Read it as a baseline and design pressure, not as validation of
+            the current Forge release.
+          </div>
+
+          <section class="research-artifact-note" id="artifact" aria-labelledby="artifact-title">
+            <h2 id="artifact-title">Artifact and reproduction</h2>
+            <p>
+              The manuscript links to appendices, aggregate CSV tables, examples, and reproduction scripts. Those files
+              intentionally remain in the archival <a href={entry.data.dataUrl}>data.zip</a> rather than being copied
+              into this website. Download the archive, then follow <code>REPRODUCTION.md</code>.
+            </p>
+            <p>
+              Known package limitation: version 0.9 documents a <code>SHA256SUMS</code> manifest check, but the
+              published archive does not contain the <code>SHA256SUMS</code> file itself. The arithmetic checks and
+              figure regeneration are still reproducible; the manifest-specific command is not.
+            </p>
+          </section>
+
+          <div class="research-content docs-content">
+            <Content />
+          </div>
+
+          <section class="research-citation" id="cite" aria-labelledby="cite-title">
+            <h2 id="cite-title">Cite this preprint</h2>
+            <p>
+              {citationAuthors} ({publicationYear}).{" "}
+              <em>
+                {entry.data.title} {entry.data.subtitle}
+              </em>{" "}
+              (Version {entry.data.version}) [{entry.data.status}]. Zenodo.{" "}
+              <a href={doiUrl}>https://doi.org/{entry.data.doi}</a>
+            </p>
+            <pre><code>{entry.data.bibtex}</code></pre>
+          </section>
+        </article>
+      </div>
+    </main>
+    <SiteFooter />
+  </div>
+</Base>

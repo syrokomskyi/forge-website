@@ -112,4 +112,38 @@ describe("progressive-enhancement source contract", () => {
     expect(index).toContain("pnpm add -D @warpgogol/forge");
     expect(index).toContain("pnpm exec forge init");
   });
+
+  it("links the research baseline with its historical-version boundary", () => {
+    const index = readFileSync("src/pages/index.astro", "utf8");
+
+    expect(index).toContain("research/integration-refusals/");
+    expect(index).toContain("A green integration is not yet a verified fix.");
+    expect(index).toContain("9.6.3");
+    expect(index).toContain("not validation of the current 11.x line");
+  });
+});
+
+describe("research source contract", () => {
+  it("keeps the scholarly artifact versioned and redirects internal artifact links to the archive note", () => {
+    const paper = readFileSync("src/content/research/integration-refusals.md", "utf8");
+
+    expect(paper).toContain('doi: "10.5281/zenodo.25458043"');
+    expect(paper).toContain("## Abstract");
+    expect(paper).toContain("## References");
+    expect(paper).not.toContain("](appendix/");
+    expect(paper).not.toContain("](data/");
+    expect(paper).toContain("](#artifact)");
+  });
+
+  it("keeps paper-specific evidence and citation data in entry metadata rather than the generic route", () => {
+    const paper = readFileSync("src/content/research/integration-refusals.md", "utf8");
+    const route = readFileSync("src/pages/research/[...id].astro", "utf8");
+
+    expect(paper).toContain("studiedSoftware:");
+    expect(paper).toContain('version: "9.6.3"');
+    expect(paper).toContain("@misc{syrokomskyi2026integrationrefusals");
+    expect(route).not.toContain("syrokomskyi2026integrationrefusals");
+    expect(route).toContain("entry.data.studiedSoftware.version");
+    expect(route).toContain("entry.data.bibtex");
+  });
 });

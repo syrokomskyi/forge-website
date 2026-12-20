@@ -1,0 +1,76 @@
+/*
+<MODULE_CONTRACT>
+<purpose>Primary navigation chrome — shared fixed header styling, wrapping small-screen behavior, and current-page treatment for every route that renders SiteNav.</purpose>
+<non-goals>
+  <item>Do not put page-specific layout here — owning pages reserve their own top clearance below the fixed header.</item>
+</non-goals>
+</MODULE_CONTRACT>
+<CHANGE_SUMMARY>
+  <item>Move shared navigation styles out of the landing stylesheet so documentation and research routes receive the same chrome as the homepage.</item>
+</CHANGE_SUMMARY>
+*/
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  backdrop-filter: blur(12px);
+  background: linear-gradient(to bottom, rgba(11, 10, 8, 0.85), rgba(11, 10, 8, 0.4));
+  border-bottom: 1px solid transparent;
+}
+
+.nav-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.9rem;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--color-fg);
+  letter-spacing: -0.01em;
+}
+
+.nav-mark {
+  color: var(--color-ember);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.nav-links a {
+  color: var(--color-fg-dim);
+  transition: color var(--dur-fast);
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  color: var(--color-spark);
+}
+
+@media (max-width: 640px) {
+  .nav-inner {
+    row-gap: 0.55rem;
+    padding-block: 0.75rem;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 0.45rem 0.95rem;
+    font-size: 0.72rem;
+  }
+}

@@ -1,7 +1,7 @@
 ---
 /*
 <MODULE_CONTRACT>
-<purpose>The index landing page — hero with ember-field canvas, conversational agent-path installation walkthrough, terminal proof, problem statement, feature pillars, contrast argument, live stats band, and closing call to action. All motion is progressive enhancement over static HTML.</purpose>
+<purpose>The index landing page — hero with ember-field canvas, conversational agent-path installation walkthrough, terminal proof, problem statement, feature pillars, contrast argument, research baseline, live stats band, and closing call to action. All motion is progressive enhancement over static HTML.</purpose>
 <non-goals>
   <item>Do not move marketing copy or section ordering into reusable components — this page is a single authored narrative, not a composition system.</item>
   <item>Do not make any section depend on JavaScript — every animation enhances static content that must read completely without it.</item>
@@ -850,6 +850,48 @@ const structuredData = [
           The tool is governed the way it governs —{" "}
           <a href="https://github.com/syrokomskyi/forge">read the repository itself →</a>
         </p>
+      </div>
+    </section>
+
+    <!-- RESEARCH — the first empirical baseline -->
+    <section class="research-signal" id="research" aria-labelledby="research-title">
+      <div class="wrap research-signal-grid">
+        <div>
+          <p class="eyebrow reveal">First research baseline</p>
+          <h2 class="section-title reveal" id="research-title" style="--reveal-delay: 100ms">
+            A green integration is not yet a verified fix.
+          </h2>
+        </div>
+        <article class="research-brief reveal" style="--reveal-delay: 180ms">
+          <div class="research-numbers" aria-label="Study scale">
+            <span>
+              <strong>399</strong> integration attempts
+            </span>
+            <span>
+              <strong>162</strong> refusals
+            </span>
+            <span>
+              <strong>8 of 20</strong> next refusals without the original diagnostic
+            </span>
+          </div>
+          <p>
+            The first Forge preprint follows what happens after an integration refusal. Its central warning is narrow
+            and useful: a diagnostic can disappear while the original requirement still has not been rechecked. A green
+            next step is not, by itself, evidence that the fix was verified.
+          </p>
+          <p class="research-caveat">
+            Single-case, author-involved preprint. Public interface checks target <code>@warpgogol/forge</code>
+            <strong>9.6.3</strong> — a historical baseline and design pressure, not validation of the current 11.x line.
+          </p>
+          <div class="research-actions">
+            <a class="research-primary" href={`${base}research/integration-refusals/`}>
+              Read the research
+            </a>
+            <a class="research-secondary" href="https://doi.org/10.5281/zenodo.25458043">
+              DOI ↗
+            </a>
+          </div>
+        </article>
       </div>
     </section>
 

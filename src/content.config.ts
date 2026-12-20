@@ -28,4 +28,38 @@ export const collections = {
       section: z.string().default("Reference"),
     }),
   }),
+  research: defineCollection({
+    loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/research" }),
+    schema: z.object({
+      title: z.string(),
+      subtitle: z.string(),
+      description: z.string(),
+      abstract: z.string(),
+      order: z.number(),
+      publicationDate: z.coerce.date(),
+      version: z.string(),
+      status: z.enum(["preprint", "accepted", "published"]),
+      authors: z.array(
+        z.object({
+          name: z.string(),
+          orcid: z.url().optional(),
+          affiliation: z.string().optional(),
+        }),
+      ),
+      doi: z.string(),
+      conceptDoi: z.string().optional(),
+      zenodoUrl: z.url(),
+      pdfUrl: z.url(),
+      dataUrl: z.url(),
+      license: z.string(),
+      keywords: z.array(z.string()),
+      softwareScope: z.string(),
+      studiedSoftware: z.object({
+        name: z.string(),
+        version: z.string(),
+        url: z.url(),
+      }),
+      bibtex: z.string(),
+    }),
+  }),
 };

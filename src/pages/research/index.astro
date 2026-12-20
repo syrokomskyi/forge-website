@@ -1,0 +1,78 @@
+---
+/*
+<MODULE_CONTRACT>
+<purpose>Research index — the stable public map of Forge research artifacts, with scope and archival identity exposed before results.</purpose>
+<non-goals>
+  <item>Do not mirror Zenodo data files — the index links archival objects and keeps the site human-readable.</item>
+</non-goals>
+</MODULE_CONTRACT>
+<CHANGE_SUMMARY>
+  <item>Add the first research collection index for repeatable future preprints.</item>
+</CHANGE_SUMMARY>
+*/
+
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import SiteNav from "../../components/SiteNav.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import "../../styles/docs.css";
+import "../../styles/research.css";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const research = (await getCollection("research")).sort((a, b) => a.data.order - b.data.order);
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Forge research",
+  url: "https://forge.warpgogol.com/research/",
+  inLanguage: "en",
+  hasPart: research.map((entry) => ({
+    "@type": "ScholarlyArticle",
+    headline: entry.data.title,
+    alternativeHeadline: entry.data.subtitle,
+    url: `https://forge.warpgogol.com/research/${entry.id}/`,
+    description: entry.data.description,
+    datePublished: entry.data.publicationDate.toISOString().slice(0, 10),
+    identifier: entry.data.doi,
+  })),
+};
+---
+
+<Base
+  title="Forge research"
+  description="Public research artifacts about Forge — preprints, evidence boundaries, reproducibility links, and their relationship to the software line."
+  structuredData={structuredData}
+>
+  <div class="research-shell">
+    <SiteNav current="research" />
+    <main class="research-main" id="content">
+      <div class="wrap research-index">
+        <p class="docs-kicker">Research</p>
+        <h1>Empirical work, with its boundaries attached.</h1>
+        <p class="docs-description">
+          Forge publishes research as versioned scholarly artifacts, not as marketing badges. Each entry identifies the
+          archival record, the software version it studied, and the limits on what its evidence can support.
+        </p>
+        <ol class="research-list">
+          {research.map((entry) => (
+            <li>
+              <a class="research-card" href={`${base}research/${entry.id}/`}>
+                <span class="research-card-meta">
+                  <span>{entry.data.status}</span>
+                  <span>version {entry.data.version}</span>
+                  <span>{entry.data.publicationDate.toISOString().slice(0, 10)}</span>
+                </span>
+                <h2>{entry.data.title}</h2>
+                <p class="research-subtitle">{entry.data.subtitle}</p>
+                <p>{entry.data.description}</p>
+                <span class="research-scope">{entry.data.softwareScope}</span>
+                <span class="research-read">Read the HTML edition →</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </main>
+    <SiteFooter />
+  </div>
+</Base>

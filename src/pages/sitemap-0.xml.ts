@@ -26,7 +26,14 @@ const escapeXml = (value: string) =>
 export const GET: APIRoute = async ({ site }) => {
   const origin = site?.origin ?? fallbackOrigin;
   const docs = (await getCollection("docs")).sort((a, b) => a.data.order - b.data.order);
-  const paths = ["/", "/docs/", ...docs.map((entry) => `/docs/${entry.id}/`)];
+  const research = (await getCollection("research")).sort((a, b) => a.data.order - b.data.order);
+  const paths = [
+    "/",
+    "/docs/",
+    ...docs.map((entry) => `/docs/${entry.id}/`),
+    "/research/",
+    ...research.map((entry) => `/research/${entry.id}/`),
+  ];
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths.map((path) => `  <url><loc>${escapeXml(`${origin}${path}`)}</loc></url>`).join("\n")}

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="466" viewBox="0 0 1160 466" role="img" aria-labelledby="title description">
+<title id="title">Next attempt after a refusal with code WT-GATE-08</title>
+<desc id="description">Of 20 attempts, 9 ended in integration, 8 in a refusal without the code, and 3 in a refusal with the same code. For both subgroups the numbers are 8, 5, and 1.</desc>
+<rect width="1160" height="466" fill="#ffffff"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="26" y="42" text-anchor="start" font-size="29" font-weight="700" fill="#132948">Next attempt after a refusal with code WT-GATE-08</text>
+<rect x="28" y="78" width="22" height="22" fill="#126564"/>
+<text x="61" y="97" text-anchor="start" font-size="21" font-weight="400" fill="#132948">Integration</text>
+<rect x="330" y="78" width="22" height="22" fill="#b45122"/>
+<text x="363" y="97" text-anchor="start" font-size="21" font-weight="400" fill="#132948">Refusal without this code</text>
+<rect x="658" y="78" width="22" height="22" fill="#ccd6e6"/>
+<text x="691" y="97" text-anchor="start" font-size="21" font-weight="400" fill="#132948">Refusal with the same code</text>
+<text x="26" y="170" text-anchor="start" font-size="21" font-weight="400" fill="#132948">All mentions</text>
+<rect x="380" y="136" width="306" height="52" fill="#126564"/>
+<text x="533.0" y="170" text-anchor="middle" font-size="23" font-weight="700" fill="white">9</text>
+<rect x="686" y="136" width="272" height="52" fill="#b45122"/>
+<text x="822.0" y="170" text-anchor="middle" font-size="23" font-weight="700" fill="white">8</text>
+<rect x="958" y="136" width="102" height="52" fill="#ccd6e6"/>
+<text x="1009.0" y="170" text-anchor="middle" font-size="23" font-weight="700" fill="#132948">3</text>
+<text x="1077" y="170" text-anchor="start" font-size="21" font-weight="400" fill="#344861">of 20</text>
+<text x="26" y="266" text-anchor="start" font-size="21" font-weight="400" fill="#132948">First mention per branch</text>
+<rect x="380" y="232" width="272" height="52" fill="#126564"/>
+<text x="516.0" y="266" text-anchor="middle" font-size="23" font-weight="700" fill="white">8</text>
+<rect x="652" y="232" width="170" height="52" fill="#b45122"/>
+<text x="737.0" y="266" text-anchor="middle" font-size="23" font-weight="700" fill="white">5</text>
+<rect x="822" y="232" width="34" height="52" fill="#ccd6e6"/>
+<text x="839.0" y="266" text-anchor="middle" font-size="23" font-weight="700" fill="#132948">1</text>
+<text x="873" y="266" text-anchor="start" font-size="21" font-weight="400" fill="#344861">of 14</text>
+<text x="26" y="362" text-anchor="start" font-size="21" font-weight="400" fill="#132948">Without the 18-refusal branch</text>
+<rect x="380" y="328" width="272" height="52" fill="#126564"/>
+<text x="516.0" y="362" text-anchor="middle" font-size="23" font-weight="700" fill="white">8</text>
+<rect x="652" y="328" width="170" height="52" fill="#b45122"/>
+<text x="737.0" y="362" text-anchor="middle" font-size="23" font-weight="700" fill="white">5</text>
+<rect x="822" y="328" width="34" height="52" fill="#ccd6e6"/>
+<text x="839.0" y="362" text-anchor="middle" font-size="23" font-weight="700" fill="#132948">1</text>
+<text x="873" y="362" text-anchor="start" font-size="21" font-weight="400" fill="#344861">of 14</text>
+<text x="26" y="437" text-anchor="start" font-size="20" font-weight="400" fill="#344861">Segment length is proportional to the number of attempts. The subgroups overlap.</text>
+</g>
+</svg>

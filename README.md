@@ -72,14 +72,16 @@ Run all three before publishing or opening a pull request.
 | `src/pages/index.astro`  | The landing page narrative, interaction model, and progressive-enhancement scripts    |
 | `src/layouts/Base.astro` | Root HTML document, metadata, canonical URLs, fonts, favicon, and OG/Twitter contract |
 | `src/content/docs/`      | Markdown/MDX documentation entries                                                    |
-| `src/content.config.ts`  | Typed content collection schema                                                       |
+| `src/content/research/`  | Markdown/MDX research artifact editions                                               |
+| `src/pages/research/`    | Research index and scholarly article routes                                           |
+| `src/content.config.ts`  | Typed content collection schemas                                                      |
 | `src/styles/`            | Design tokens, base styles, and page-specific CSS                                     |
 | `public/`                | Static assets served as-is, including images and robots.txt                           |
 | `tests/`                 | Vitest test entry points                                                              |
 
 ## Content
 
-Documentation entries live in `src/content/docs/` and must satisfy the schema in `src/content.config.ts`:
+Documentation entries live in `src/content/docs/` and research artifact editions live in `src/content/research/`. Both collections must satisfy the schemas in `src/content.config.ts`:
 
 ```md
 ---
@@ -89,7 +91,7 @@ order: 1
 ---
 ```
 
-Because collections are typed and pages are generated at build time, malformed content fails the build instead of rendering a partial page.
+Because collections are typed and pages are generated at build time, malformed content fails the build instead of rendering a partial page. Research entries additionally carry archival identity, publication date, version, DOI, license, author metadata, keywords, and software-scope boundaries; the archival PDF and data bundle remain on Zenodo rather than being vendored into this repository.
 
 ## Deployment
 
