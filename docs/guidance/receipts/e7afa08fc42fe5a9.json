@@ -1,0 +1,30 @@
+{
+  "schema": "forge-astro:mwg-receipt/v1",
+  "operation": "search",
+  "providerVersion": "1.0.4",
+  "providerIntegrity": "36e38d78b1889c94276a25eb8a0f33b7cd2032da54842ecab58675d36fb2da76",
+  "policyDigest": "0bffd3d99baf80ebc9bf039fa54ccd53ed607d39913cd44db584ce3ae6f935be",
+  "inputDigest": "73ba81ec57ca045dc025efee1e4c611f040f05325e06d0771d7a8e0dcc56e7f6",
+  "inputs": {
+    "query": "responsive card grid"
+  },
+  "revision": "d530d51f447034312241fba38b4e43bfa28147c1",
+  "scopeRef": "src",
+  "status": "SUCCESS",
+  "exitCode": 0,
+  "durationMs": 120,
+  "outputDigest": "28052eaf215e97c3d9275948facf5a971e76fffd4d74602aa61ca08ee51bfcc9",
+  "guideIds": [
+    "card",
+    "content-based-styling",
+    "css-layout",
+    "custom-select-picker-layouts",
+    "dynamic-sort",
+    "form-factor-adaptation",
+    "group-element-transitions",
+    "interactions-in-complex-layouts",
+    "responsive-design",
+    "responsive-table"
+  ],
+  "errorCode": null
+}

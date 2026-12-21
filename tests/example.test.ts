@@ -119,7 +119,30 @@ describe("progressive-enhancement source contract", () => {
     expect(index).toContain("research/integration-refusals/");
     expect(index).toContain("A green integration is not yet a verified fix.");
     expect(index).toContain("9.6.3");
-    expect(index).toContain("not validation of the current 11.x line");
+    expect(index).toContain("not validation of the current");
+    expect(index).toContain("{npmMajorVersion}.x line");
+  });
+
+  it("ships the versioned conceptual-history milestones as static content", () => {
+    const index = readFileSync("src/pages/index.astro", "utf8");
+
+    expect(index).toContain("The questions Forge learned to answer.");
+    expect(index).toContain("Can project governance become portable?");
+    expect(index).toContain("0.1.4–0.x");
+    expect(index).toContain("Who has the authority to decide?");
+    expect(index).toContain("Can the evidence itself be trusted?");
+    expect(index).toContain("What proves a defect was actually remediated?");
+    expect(index).toContain("evolutionMilestones.map");
+    expect(index).not.toContain("dateLabel");
+    expect(index).not.toContain("<time");
+  });
+
+  it("pins current npm fallbacks instead of the superseded v10 line", () => {
+    const index = readFileSync("src/pages/index.astro", "utf8");
+
+    expect(index).toContain('let npmVersion = "12.0.1";');
+    expect(index).toContain("let npmDownloads = 19186;");
+    expect(index).not.toContain('let npmVersion = "10.15.0";');
   });
 });
 

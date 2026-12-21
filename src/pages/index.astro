@@ -1,7 +1,7 @@
 ---
 /*
 <MODULE_CONTRACT>
-<purpose>The index landing page — hero with ember-field canvas, conversational agent-path installation walkthrough, terminal proof, problem statement, feature pillars, contrast argument, research baseline, live stats band, and closing call to action. All motion is progressive enhancement over static HTML.</purpose>
+<purpose>The index landing page — hero with ember-field canvas, conversational agent-path installation walkthrough, terminal proof, problem statement, feature pillars, versioned evidence history, contrast argument, research baseline, live stats band, and closing call to action. All motion is progressive enhancement over static HTML.</purpose>
 <non-goals>
   <item>Do not move marketing copy or section ordering into reusable components — this page is a single authored narrative, not a composition system.</item>
   <item>Do not make any section depend on JavaScript — every animation enhances static content that must read completely without it.</item>
@@ -15,6 +15,7 @@
 </KEY_DECISIONS>
 <CHANGE_SUMMARY>
   <item>Initial Compass v2 header authoring — no product-local RFC governs this change; the work is central WP-1 validation substance clearance under the business control plane.</item>
+  <item>Add the versioned conceptual-history section and refresh current-line npm fallbacks under the managed-product homepage-history session.</item>
 </CHANGE_SUMMARY>
 */
 
@@ -28,8 +29,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 // Live npm proof at build time — the numbers on this page are real or the
 // page says nothing. Falls back to pinned values when the registry is
 // unreachable so the build never breaks offline.
-let npmVersion = "10.15.0";
-let npmDownloads = 11102;
+let npmVersion = "12.0.1";
+let npmDownloads = 19186;
 try {
   const [latest, downloads] = await Promise.all([
     fetch("https://registry.npmjs.org/@warpgogol/forge/latest").then((r) => r.json()),
@@ -41,6 +42,112 @@ try {
   // offline or registry down — pinned fallback values stand
 }
 const npmDownloadsFmt = npmDownloads.toLocaleString("en-US");
+const npmMajorVersion = npmVersion.split(".", 1)[0];
+
+const evolutionMilestones = [
+  {
+    version: "0.1.4–0.x",
+    question: "Can project governance become portable?",
+    answer:
+      "The first visible Forge was already a Werkstatt package for RFC/ADR governance, skills and project bootstrapping. Compass/Werkstatt handlers began moving into Forge itself, while pinned-file protection and validation rules hardened the incubation line.",
+  },
+  {
+    version: "1.x–2.x",
+    question: "Can governance survive as a real npm artifact?",
+    answer:
+      "Node 24 standardization, extraction repairs, workspace-protocol stripping and compiled dist publication turned an internal package into something consumers could actually install.",
+  },
+  {
+    version: "4.1.2",
+    question: "Who controls the version line?",
+    answer:
+      "package.json became the version source of truth and unauthorized major bumps were blocked. Release authority itself became governed state.",
+  },
+  {
+    version: "4.1.6",
+    question: "What may Forge claim publicly?",
+    answer:
+      "Positioning, documentation, security and changelog surfaces were rebuilt as a public product narrative, then checked for consistency instead of drifting into marketing claims.",
+  },
+  {
+    version: "5.0.0",
+    question: "Can source files carry machine-checkable intent?",
+    answer:
+      "Compass header v2 gave modules explicit purpose, non-goals, key decisions and compressed change memory that validation could enforce.",
+  },
+  {
+    version: "6.0.0",
+    question: "Who has the authority to decide?",
+    answer:
+      "Operator questions stopped being chat improvisation. Decision windows, durable ledgers and queue state made authority explicit before execution.",
+  },
+  {
+    version: "7.0.0",
+    question: "Is the verification evidence still current?",
+    answer:
+      "The implement stamp began rehashing the RFC and its acceptance state. Evidence that once passed stopped certifying new work after the inputs moved.",
+  },
+  {
+    version: "8.0.2",
+    question: "Who verified the claimed result?",
+    answer:
+      "Probe provenance moved into git history, high-tier claims required non-self probes, and independent acceptance reports became binding evidence.",
+  },
+  {
+    version: "9.0.0",
+    question: "Where may agent work happen?",
+    answer:
+      "Session isolation, composite gates, knowledge authorization and audit surfaces turned agent execution into a bounded operating environment.",
+  },
+  {
+    version: "9.6.0",
+    question: "Can the criterion be changed just to pass?",
+    answer:
+      "Correctness became a manifest with frozen oracles and an integration gate. The target became part of the evidence, not a movable convenience.",
+  },
+  {
+    version: "9.7.x",
+    question: "Can the evidence itself be trusted?",
+    answer:
+      "Governed git reads moved behind a judged evidence channel that fingerprints repository state, watches mutation surfaces and attests frozen policy inputs.",
+  },
+  {
+    version: "10.0.0",
+    question: "Can Forge stand outside its birthplace?",
+    answer:
+      "The clean v10 line moved Forge into its own monorepo, removed Werkstatt runtime imports and made self-hosting a forward-only contract.",
+  },
+  {
+    version: "10.1.0",
+    question: "How much power may a plugin have?",
+    answer:
+      "Typed ports, capability enforcement and fail-closed loading made extension power explicit instead of ambient repository access.",
+  },
+  {
+    version: "11.0.0",
+    question: "Where does authority live across a fleet?",
+    answer:
+      "The business control plane moved product authority out of individual repositories into a central lifecycle, with managed products as targets rather than owners.",
+  },
+  {
+    version: "11.4.0",
+    question: "What proves this unit of work is complete?",
+    answer:
+      "RFC work packets gained typed units with outcome, scope, oracle and decision authority. Completion became evidence-backed instead of a narrative claim.",
+  },
+  {
+    version: "11.7.x",
+    question: "Did the verified state survive closure unchanged?",
+    answer:
+      "Closure became a governed lifecycle: exact frozen inputs, independent review and worktree teardown joined the success contract.",
+  },
+  {
+    version: "12.0.0",
+    question: "What proves a defect was actually remediated?",
+    answer:
+      "Findings received durable identity, observations became explicit backlog truth, and closure began requiring independent zero-open pass evidence.",
+  },
+];
 
 const structuredData = [
   {
@@ -818,7 +925,41 @@ const structuredData = [
       </div>
     </section>
 
-    <!-- STATS — count-up band -->
+    <!-- EVOLUTION — trust questions earned version by version -->
+    <section class="evolution" id="evolution" aria-labelledby="evolution-title">
+      <div class="wrap">
+        <div class="evolution-head">
+          <div>
+            <p class="eyebrow reveal">Proof accumulated in versions</p>
+            <h2 class="section-title reveal" id="evolution-title" style="--reveal-delay: 100ms">
+              The questions Forge learned to answer.
+            </h2>
+          </div>
+          <p class="evolution-lede reveal" style="--reveal-delay: 180ms">
+            Forge did not become a control layer in one design jump. From the first visible Werkstatt package onward,
+            each milestone converted informal judgment into explicit state, a gate, or an evidence contract.
+          </p>
+        </div>
+        <ol class="evolution-timeline">
+          {evolutionMilestones.map((milestone, index) => (
+            <li class="evolution-item reveal" style={`--reveal-delay: ${Math.min(index * 45, 450)}ms`}>
+              <article class="evolution-card">
+                <span class="evolution-version">{milestone.version}</span>
+                <h3>{milestone.question}</h3>
+                <p>{milestone.answer}</p>
+              </article>
+            </li>
+          ))}
+        </ol>
+        <p class="evolution-note reveal" style="--reveal-delay: 220ms">
+          0.1.4 is the first retained visible state, not proven birth. Early milestones are reconstructed from
+          package-version evidence; later entries follow the authored contract history. These are curated conceptual
+          boundaries, not every release; the first published 11.4.x npm artifact was 11.4.1. Full chronology lives in
+          the <a href="https://github.com/syrokomskyi/forge/blob/main/CHANGELOG.md">public changelog</a>.
+        </p>
+      </div>
+    </section>
+
     <!-- CONTRAST — the difference, in the project's own voice -->
     <section class="contrast">
       <div class="wrap">
@@ -881,7 +1022,8 @@ const structuredData = [
           </p>
           <p class="research-caveat">
             Single-case, author-involved preprint. Public interface checks target <code>@warpgogol/forge</code>
-            <strong>9.6.3</strong> — a historical baseline and design pressure, not validation of the current 11.x line.
+            <strong>9.6.3</strong> — a historical baseline and design pressure, not validation of the current{" "}
+            {npmMajorVersion}.x line.
           </p>
           <div class="research-actions">
             <a class="research-primary" href={`${base}research/integration-refusals/`}>

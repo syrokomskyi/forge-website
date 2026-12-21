@@ -26,7 +26,7 @@ keywords:
   - repository rules
   - verifiability of fixes
   - Forge
-softwareScope: "Historical internal Forge deployment observed 2–17 November 2026; public interface checks target @warpgogol/forge 9.6.3, not the current 11.x line."
+softwareScope: "Historical internal Forge deployment observed 2–17 November 2026; public interface checks target @warpgogol/forge 9.6.3, not the later 10.x, 11.x, or 12.x lines."
 studiedSoftware:
   name: "Forge"
   version: "9.6.3"
