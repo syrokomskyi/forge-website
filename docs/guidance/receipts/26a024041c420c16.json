@@ -1,0 +1,30 @@
+{
+  "schema": "forge-astro:mwg-receipt/v1",
+  "operation": "search",
+  "providerVersion": "1.0.4",
+  "providerIntegrity": "36e38d78b1889c94276a25eb8a0f33b7cd2032da54842ecab58675d36fb2da76",
+  "policyDigest": "0bffd3d99baf80ebc9bf039fa54ccd53ed607d39913cd44db584ce3ae6f935be",
+  "inputDigest": "9d979b7f7d55e4f0af3cd148b8d54a9180995051669efa62cd829334fa0eac15",
+  "inputs": {
+    "query": "responsive text wrapping overflow"
+  },
+  "revision": "c3f4fd83ef4248f52e2aba04178ff666390d2d97",
+  "scopeRef": "src",
+  "status": "SUCCESS",
+  "exitCode": 0,
+  "durationMs": 142,
+  "outputDigest": "7012048256181f2da0cecae2b2572ea7b03a2cbc063b3de9a24fb1011fab8782",
+  "guideIds": [
+    "css-layout",
+    "form-factor-adaptation",
+    "improve-text-layout-and-legibility",
+    "overflow-clipping-control",
+    "respect-os-text-scale",
+    "responsive-design",
+    "responsive-table",
+    "single-line-overflow",
+    "tabs",
+    "typography"
+  ],
+  "errorCode": null
+}

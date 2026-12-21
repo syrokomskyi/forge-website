@@ -113,6 +113,14 @@ describe("progressive-enhancement source contract", () => {
     expect(index).toContain("pnpm exec forge init");
   });
 
+  it("keeps problem display lines wrappable until JavaScript activates fitting", () => {
+    const css = readFileSync("src/styles/home.css", "utf8");
+    const baseProblemLine = css.match(/\.problem-line\s*\{[^}]+\}/)?.[0] ?? "";
+
+    expect(baseProblemLine).not.toContain("white-space: nowrap");
+    expect(css).toMatch(/\.problem-pin-active \.problem-line\s*\{[^}]*white-space:\s*nowrap/);
+  });
+
   it("links the research baseline with its historical-version boundary", () => {
     const index = readFileSync("src/pages/index.astro", "utf8");
 

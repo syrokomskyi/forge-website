@@ -8,6 +8,7 @@
 <CHANGE_SUMMARY>
   <item>Initial Compass v2 header authoring — no product-local RFC governs this change; the work is central WP-1 validation substance clearance under the business control plane.</item>
   <item>Style the versioned conceptual-history timeline as static semantic content with progressive reveal only.</item>
+  <item>Keep problem-statement lines wrappable in the static baseline; reserve nowrap for the JS-activated pinned fitting state.</item>
 </CHANGE_SUMMARY>
 */
 
@@ -399,7 +400,6 @@ section {
   color: var(--color-muted);
   margin-bottom: 0.5em;
   max-width: none;
-  white-space: nowrap;
 }
 
 .problem-fire {
@@ -952,6 +952,10 @@ section {
 /* While the pinned sequence plays, the two interchangeable lines start
    strong and fade — gsap owns their opacity when active. The static
    design below remains the no-JS truth. */
+.problem-pin-active .problem-line {
+  white-space: nowrap;
+}
+
 .problem-pin-active .problem-line-1,
 .problem-pin-active .problem-line-2 {
   color: var(--color-muted);
