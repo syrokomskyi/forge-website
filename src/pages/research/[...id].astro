@@ -9,6 +9,7 @@
 </MODULE_CONTRACT>
 <CHANGE_SUMMARY>
   <item>Add the first full HTML research edition and repeatable scholarly route for future Forge research.</item>
+  <item>Make the scrollable citation block keyboard-focusable for scrollable-region accessibility.</item>
 </CHANGE_SUMMARY>
 */
 
@@ -175,7 +176,7 @@ const structuredData = {
               (Version {entry.data.version}) [{entry.data.status}]. Zenodo.{" "}
               <a href={doiUrl}>https://doi.org/{entry.data.doi}</a>
             </p>
-            <pre><code>{entry.data.bibtex}</code></pre>
+            <pre tabindex="0"><code>{entry.data.bibtex}</code></pre>
           </section>
         </article>
       </div>

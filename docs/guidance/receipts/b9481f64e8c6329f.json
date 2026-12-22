@@ -1,0 +1,30 @@
+{
+  "schema": "forge-astro:mwg-receipt/v1",
+  "operation": "search",
+  "providerVersion": "1.0.4",
+  "providerIntegrity": "36e38d78b1889c94276a25eb8a0f33b7cd2032da54842ecab58675d36fb2da76",
+  "policyDigest": "0bffd3d99baf80ebc9bf039fa54ccd53ed607d39913cd44db584ce3ae6f935be",
+  "inputDigest": "d36a58c4004d8c54a208e325782e2cba5d7f4b014a84beb282265de27cc8ce5e",
+  "inputs": {
+    "query": "keyboard accessible scrolling"
+  },
+  "revision": "9dadcd964eb5f922ee00f4778877eb0fb8dc5134",
+  "scopeRef": "src",
+  "status": "SUCCESS",
+  "exitCode": 0,
+  "durationMs": 131,
+  "outputDigest": "d664ad81d993db3b964438aa2547440c9d88cae28ca8ca059ec62f6e275226bd",
+  "guideIds": [
+    "2d-panning",
+    "accessibility",
+    "carousel-snap-highlights",
+    "drag",
+    "drag-and-drop",
+    "scroll-completion-effects",
+    "sortable-table",
+    "spatial-navigation",
+    "swipe-to-reveal",
+    "tabs"
+  ],
+  "errorCode": null
+}

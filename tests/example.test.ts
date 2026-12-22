@@ -154,6 +154,41 @@ describe("progressive-enhancement source contract", () => {
   });
 });
 
+describe("SEO and structured-data source contract", () => {
+  it("keeps the base metadata contract explicit and crawlable", () => {
+    const layout = readFileSync("src/layouts/Base.astro", "utf8");
+
+    expect(layout).toContain('name="description"');
+    expect(layout).toContain('name="robots" content="index,follow,max-image-preview:large"');
+    expect(layout).toContain('rel="canonical"');
+    expect(layout).toContain('property="og:image"');
+    expect(layout).toContain('name="twitter:card" content="summary_large_image"');
+    expect(layout).toContain('type="application/ld+json"');
+  });
+
+  it("pins homepage, docs, and research schema.org types to real page entities", () => {
+    const index = readFileSync("src/pages/index.astro", "utf8");
+    const docs = readFileSync("src/pages/docs/[...id].astro", "utf8");
+    const research = readFileSync("src/pages/research/[...id].astro", "utf8");
+
+    expect(index).toContain('"@type": "WebSite"');
+    expect(index).toContain('"@type": "SoftwareApplication"');
+    expect(index).toContain("softwareVersion: npmVersion");
+    expect(docs).toContain('"@type": "TechArticle"');
+    expect(research).toContain('"@type": "ScholarlyArticle"');
+    expect(research).toContain('propertyID: "DOI"');
+  });
+
+  it("keeps crawler entry points published", () => {
+    const robots = readFileSync("public/robots.txt", "utf8");
+    const sitemapIndex = readFileSync("src/pages/sitemap-index.xml.ts", "utf8");
+
+    expect(robots).toContain("Allow: /");
+    expect(robots).toContain("Sitemap: https://forge.warpgogol.com/sitemap-index.xml");
+    expect(sitemapIndex).toContain("sitemap-0.xml");
+  });
+});
+
 describe("research source contract", () => {
   it("keeps the scholarly artifact versioned and redirects internal artifact links to the archive note", () => {
     const paper = readFileSync("src/content/research/integration-refusals.md", "utf8");
@@ -164,6 +199,14 @@ describe("research source contract", () => {
     expect(paper).not.toContain("](appendix/");
     expect(paper).not.toContain("](data/");
     expect(paper).toContain("](#artifact)");
+  });
+
+  it("keeps the scrollable citation block keyboard-accessible and prose links underlined", () => {
+    const route = readFileSync("src/pages/research/[...id].astro", "utf8");
+    const docsCss = readFileSync("src/styles/docs.css", "utf8");
+
+    expect(route).toContain('<pre tabindex="0"><code>{entry.data.bibtex}</code></pre>');
+    expect(docsCss).toMatch(/\.docs-content a\s*\{[^}]*text-decoration:\s*underline/);
   });
 
   it("keeps paper-specific evidence and citation data in entry metadata rather than the generic route", () => {

@@ -7,6 +7,7 @@
 </MODULE_CONTRACT>
 <CHANGE_SUMMARY>
   <item>Add the documentation design system for the technically excellent static product site.</item>
+  <item>Underline prose links so link meaning is not carried by color alone.</item>
 </CHANGE_SUMMARY>
 */
 
@@ -181,6 +182,7 @@
 
 .docs-content a {
   color: var(--color-spark);
+  text-decoration: underline;
   text-underline-offset: 0.18em;
 }
 

@@ -1,0 +1,10 @@
+[{"id":"accessibility","description":"Actionable coding guidelines for building accessible web applications, covering semantic HTML, focus management, forms, media, and testing. Use this skill when auditing or implementing accessibility features, keyboard navigation, or ARIA."},
+{"id":"spatial-navigation","description":"Implement accessible spatial navigation using arrow keys that works correctly in different layout modes (grid etc)"},
+{"id":"2d-panning","description":"Allow users to freely pan or scroll two-dimensional surfaces—such as maps, zoomed images, infinite canvases, or large data grids—across both directions (whether diagonally or changing direction mid-gesture) without the gesture locking to a single horizontal or vertical axis."},
+{"id":"tabs","description":"Build a responsive tabbed interface with good UX when not all tabs fit on screen."},
+{"id":"drag-and-drop","description":"Support dragging to rearrange the children of a container along one axis (horizontal or vertical) while preserving their state and accessible order."},
+{"id":"scroll-completion-effects","description":"Trigger visual effects, animations, or focus changes on a target element only after a smooth programmatic scroll to that element has finished."},
+{"id":"drag","description":"Support dragging to move a floating element around the page."},
+{"id":"carousel-snap-highlights","description":"Visually highlight the currently snapped non-interactive item in scroll-snapping carousels, galleries, or full-page swipe experiences. For example, expanding a card when snapped, or revealing hidden content."},
+{"id":"swipe-to-reveal","description":"Let users swipe horizontally on a list item or content pane to reveal contextual action buttons or a side menu without automatically triggering an action."},
+{"id":"sortable-table","description":"Progressively enhance a data table with behaviors that allow users to sort rows by clicking on column headers."}]
