@@ -18,6 +18,7 @@ zenodoUrl: "https://zenodo.org/records/25458043"
 pdfUrl: "https://zenodo.org/api/records/25458043/files/Forge_first_research_v0.9.pdf/content"
 dataUrl: "https://zenodo.org/api/records/25458043/files/data.zip/content"
 license: "CC-BY-4.0"
+licenseUrl: "https://creativecommons.org/licenses/by/4.0/"
 keywords:
   - software engineering
   - AI agents

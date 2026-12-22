@@ -9,6 +9,7 @@
 <CHANGE_SUMMARY>
   <item>Initial Compass v2 header authoring — no product-local RFC governs this change; the work is central WP-1 validation substance clearance under the business control plane.</item>
   <item>Move to the non-deprecated astro/zod import and add documentation metadata used by the static docs index.</item>
+  <item>Require a license document URL for research structured data alongside the human-readable license label.</item>
 </CHANGE_SUMMARY>
 */
 
@@ -52,6 +53,7 @@ export const collections = {
       pdfUrl: z.url(),
       dataUrl: z.url(),
       license: z.string(),
+      licenseUrl: z.url(),
       keywords: z.array(z.string()),
       softwareScope: z.string(),
       studiedSoftware: z.object({

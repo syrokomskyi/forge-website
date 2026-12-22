@@ -7,6 +7,7 @@
 </MODULE_CONTRACT>
 <CHANGE_SUMMARY>
   <item>Initial Compass v2 header authoring — no product-local RFC governs this change; the work is central WP-1 validation substance clearance under the business control plane.</item>
+  <item>Raise secondary text tokens to WCAG AA contrast on dark product surfaces.</item>
 </CHANGE_SUMMARY>
 */
 
@@ -23,8 +24,8 @@
   /* Text — warm off-whites */
   --color-fg: #f5f0e8;
   --color-fg-dim: #b8b0a3;
-  --color-muted: #8a8175;
-  --color-faint: #5c554b;
+  --color-muted: #a39a8d;
+  --color-faint: #999183;
 
   /* Molten amber scale — the forge fire */
   --color-ember: #ff7a1a;

@@ -154,6 +154,49 @@ describe("progressive-enhancement source contract", () => {
   });
 });
 
+function hexLuminance(hex: string): number {
+  const channels = hex
+    .replace("#", "")
+    .match(/../g)!
+    .map((part) => parseInt(part, 16) / 255)
+    .map((value) => (value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4)));
+  const [red = 0, green = 0, blue = 0] = channels;
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+}
+
+function contrastRatio(foreground: string, background: string): number {
+  const values = [hexLuminance(foreground), hexLuminance(background)].sort((a, b) => b - a);
+  const [high = 0, low = 0] = values;
+  return (high + 0.05) / (low + 0.05);
+}
+
+function tokenColor(source: string, name: string): string {
+  const match = source.match(new RegExp(`--color-${name}:\\s*(#[0-9a-f]{6})`));
+  if (!match) throw new Error(`missing color token: ${name}`);
+  return match[1] as string;
+}
+
+describe("accessible color source contract", () => {
+  it("keeps secondary text tokens at WCAG AA contrast on product surfaces", () => {
+    const tokens = readFileSync("src/styles/tokens.css", "utf8");
+
+    for (const textToken of ["muted", "faint"]) {
+      for (const surfaceToken of ["bg", "bg-raise", "bg-inset"]) {
+        expect(contrastRatio(tokenColor(tokens, textToken), tokenColor(tokens, surfaceToken))).toBeGreaterThanOrEqual(
+          4.5,
+        );
+      }
+    }
+  });
+
+  it("does not dim persistent topology copy below readable opacity", () => {
+    const home = readFileSync("src/styles/home.css", "utf8");
+
+    expect(home).toMatch(/\.structure-step\s*\{[^}]*opacity:\s*0\.85/);
+    expect(home).toMatch(/\.tree-note\s*\{[^}]*opacity:\s*1/);
+  });
+});
+
 describe("SEO and structured-data source contract", () => {
   it("keeps the base metadata contract explicit and crawlable", () => {
     const layout = readFileSync("src/layouts/Base.astro", "utf8");
@@ -174,9 +217,13 @@ describe("SEO and structured-data source contract", () => {
     expect(index).toContain('"@type": "WebSite"');
     expect(index).toContain('"@type": "SoftwareApplication"');
     expect(index).toContain("softwareVersion: npmVersion");
+    expect(index).toContain('runtimePlatform: "Node.js 24+"');
+    expect(index).not.toContain('operatingSystem: "Node.js 24+"');
+    expect(index).not.toContain("codeRepository:");
     expect(docs).toContain('"@type": "TechArticle"');
     expect(research).toContain('"@type": "ScholarlyArticle"');
     expect(research).toContain('propertyID: "DOI"');
+    expect(research).toContain("license: entry.data.licenseUrl");
   });
 
   it("keeps crawler entry points published", () => {
@@ -209,11 +256,24 @@ describe("research source contract", () => {
     expect(docsCss).toMatch(/\.docs-content a\s*\{[^}]*text-decoration:\s*underline/);
   });
 
+  it("keeps prose artifact links underlined and does not attach unsupported labels to generic containers", () => {
+    const index = readFileSync("src/pages/index.astro", "utf8");
+    const researchCss = readFileSync("src/styles/research.css", "utf8");
+
+    expect(researchCss).toMatch(
+      /\.research-artifact-note a,\s*\.research-citation a\s*\{\s*text-decoration:\s*underline/,
+    );
+    expect(index).not.toContain('aria-label="Animated terminal session"');
+    expect(index).not.toMatch(/class="file-tree"\s+aria-label=/);
+    expect(index).not.toContain('class="research-numbers" aria-label="Study scale"');
+  });
+
   it("keeps paper-specific evidence and citation data in entry metadata rather than the generic route", () => {
     const paper = readFileSync("src/content/research/integration-refusals.md", "utf8");
     const route = readFileSync("src/pages/research/[...id].astro", "utf8");
 
     expect(paper).toContain("studiedSoftware:");
+    expect(paper).toContain('licenseUrl: "https://creativecommons.org/licenses/by/4.0/"');
     expect(paper).toContain('version: "9.6.3"');
     expect(paper).toContain("@misc{syrokomskyi2026integrationrefusals");
     expect(route).not.toContain("syrokomskyi2026integrationrefusals");

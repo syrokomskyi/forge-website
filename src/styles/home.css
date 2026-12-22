@@ -9,6 +9,7 @@
   <item>Initial Compass v2 header authoring — no product-local RFC governs this change; the work is central WP-1 validation substance clearance under the business control plane.</item>
   <item>Style the versioned conceptual-history timeline as static semantic content with progressive reveal only.</item>
   <item>Keep problem-statement lines wrappable in the static baseline; reserve nowrap for the JS-activated pinned fitting state.</item>
+  <item>Keep inactive topology steps and tree annotations readable instead of relying on sub-contrast dimming.</item>
 </CHANGE_SUMMARY>
 */
 
@@ -1507,7 +1508,7 @@ section {
   padding: 0.82rem 0.9rem;
   border: 1px solid transparent;
   border-radius: 10px;
-  opacity: 0.52;
+  opacity: 0.85;
   transition:
     opacity var(--dur-med) var(--ease-out-expo),
     border-color var(--dur-med),
@@ -1795,7 +1796,7 @@ section {
 
 .tree-note {
   color: var(--row-color, var(--color-faint));
-  opacity: 0.78;
+  opacity: 1;
 }
 
 .tree-caption {

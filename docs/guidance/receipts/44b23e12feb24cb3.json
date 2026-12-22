@@ -1,0 +1,30 @@
+{
+  "schema": "forge-astro:mwg-receipt/v1",
+  "operation": "search",
+  "providerVersion": "1.0.4",
+  "providerIntegrity": "36e38d78b1889c94276a25eb8a0f33b7cd2032da54842ecab58675d36fb2da76",
+  "policyDigest": "0bffd3d99baf80ebc9bf039fa54ccd53ed607d39913cd44db584ce3ae6f935be",
+  "inputDigest": "21d505035823df2ccf0e0c338a8afd11e29aa91ae4b30d367d29229dfc52a3d9",
+  "inputs": {
+    "query": "accessible color contrast"
+  },
+  "revision": "83627d6a934e4f5724cd8e4ff40b3ae45437e729",
+  "scopeRef": "src",
+  "status": "SUCCESS",
+  "exitCode": 0,
+  "durationMs": 122,
+  "outputDigest": "1884a90cd5ef979f4432164f8d69c3110f4968bbcdbbda58075065c4b8e5b1f7",
+  "guideIds": [
+    "accessibility",
+    "adapt-scrollbar-to-contrast-preferences",
+    "brand-consistent-forms",
+    "browser-ui-theming",
+    "color",
+    "contrast-color",
+    "dark-mode",
+    "highlight-text-ranges",
+    "switch",
+    "visual-effects"
+  ],
+  "errorCode": null
+}

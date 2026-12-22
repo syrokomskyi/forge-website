@@ -16,6 +16,8 @@
 <CHANGE_SUMMARY>
   <item>Initial Compass v2 header authoring — no product-local RFC governs this change; the work is central WP-1 validation substance clearance under the business control plane.</item>
   <item>Add the versioned conceptual-history section and refresh current-line npm fallbacks under the managed-product homepage-history session.</item>
+  <item>Remove unsupported ARIA labels from generic terminal, file-tree, and statistic containers whose visible text already carries the meaning.</item>
+  <item>Type the Node.js requirement as runtimePlatform in SoftwareApplication JSON-LD and drop repository metadata invalid for that schema type.</item>
 </CHANGE_SUMMARY>
 */
 
@@ -163,11 +165,10 @@ const structuredData = [
     "@type": "SoftwareApplication",
     name: "Forge",
     applicationCategory: "DeveloperApplication",
-    operatingSystem: "Node.js 24+",
+    runtimePlatform: "Node.js 24+",
     softwareVersion: npmVersion,
     license: "https://www.apache.org/licenses/LICENSE-2.0",
     downloadUrl: "https://www.npmjs.com/package/@warpgogol/forge",
-    codeRepository: "https://github.com/syrokomskyi/forge",
     url: "https://forge.warpgogol.com/",
     offers: {
       "@type": "Offer",
@@ -401,10 +402,7 @@ const structuredData = [
             <span class="term-dot"></span>
             <span class="term-title">forge — zsh</span>
           </div>
-          <pre
-            class="term-body"
-            aria-label="Animated terminal session"
-          ><code id="term-output"><span class="term-cmd"><span class="term-dollar">$</span> pnpm add -D @warpgogol/forge</span>
+          <pre class="term-body"><code id="term-output"><span class="term-cmd"><span class="term-dollar">$</span> pnpm add -D @warpgogol/forge</span>
 <span class="term-line">added 1 package in 4s</span>
 <span class="term-cmd"><span class="term-dollar">$</span> pnpm exec forge init</span>
 <span class="term-line ok">✓ AGENTS.md written — agents now read your project's rules</span>
@@ -764,7 +762,7 @@ const structuredData = [
                     <p>single project</p>
                   </div>
                 </header>
-                <div class="file-tree" aria-label="Single-project repository structure">
+                <div class="file-tree">
                   <div class="tree-row is-root lineage-pulse" style="--depth: 0">
                     <code>pulse/</code>
                     <span class="tree-tag">uptime monitor</span>
@@ -792,7 +790,7 @@ const structuredData = [
                     <p>monorepo</p>
                   </div>
                 </header>
-                <div class="file-tree" aria-label="Monorepo structure">
+                <div class="file-tree">
                   <div class="tree-row is-root" style="--depth: 0">
                     <code>pulse-mono/</code>
                     <span class="tree-tag">monorepo</span>
@@ -838,7 +836,7 @@ const structuredData = [
                     <p>control plane</p>
                   </div>
                 </header>
-                <div class="file-tree" aria-label="Business control-plane structure">
+                <div class="file-tree">
                   <div class="tree-row is-root" style="--depth: 0">
                     <code>business/</code>
                     <span class="tree-tag">control plane</span>
@@ -1004,7 +1002,7 @@ const structuredData = [
           </h2>
         </div>
         <article class="research-brief reveal" style="--reveal-delay: 180ms">
-          <div class="research-numbers" aria-label="Study scale">
+          <div class="research-numbers">
             <span>
               <strong>399</strong> integration attempts
             </span>

@@ -8,6 +8,7 @@
 <CHANGE_SUMMARY>
   <item>Add the first research index and article presentation layer.</item>
   <item>Make inline research links visually distinguishable beyond color and keep scrollable citation blocks keyboard-accessible.</item>
+  <item>Underline artifact-note links inside scholarly prose.</item>
 </CHANGE_SUMMARY>
 */
 
@@ -256,6 +257,7 @@
 
 .research-author-line a,
 .research-scope-note a,
+.research-artifact-note a,
 .research-citation a {
   text-decoration: underline;
   text-underline-offset: 0.18em;

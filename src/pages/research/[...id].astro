@@ -10,6 +10,7 @@
 <CHANGE_SUMMARY>
   <item>Add the first full HTML research edition and repeatable scholarly route for future Forge research.</item>
   <item>Make the scrollable citation block keyboard-focusable for scrollable-region accessibility.</item>
+  <item>Use the license document URL in ScholarlyArticle JSON-LD while keeping the short license label visible to readers.</item>
 </CHANGE_SUMMARY>
 */
 
@@ -48,7 +49,7 @@ const structuredData = {
   datePublished,
   version: entry.data.version,
   isAccessibleForFree: true,
-  license: entry.data.license,
+  license: entry.data.licenseUrl,
   keywords: entry.data.keywords.join(", "),
   author: entry.data.authors.map((author) => ({
     "@type": "Person",

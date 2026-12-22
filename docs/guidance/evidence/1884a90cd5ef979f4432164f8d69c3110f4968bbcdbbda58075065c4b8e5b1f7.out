@@ -1,0 +1,10 @@
+[{"id":"accessibility","description":"Actionable coding guidelines for building accessible web applications, covering semantic HTML, focus management, forms, media, and testing. Use this skill when auditing or implementing accessibility features, keyboard navigation, or ARIA."},
+{"id":"color","description":"Color guidance for the web, including contrast requirements, light and dark color schemes, Forced Colors Mode, and generating tints and shades from a base color."},
+{"id":"contrast-color","description":"Select a readable text color with sufficient contrast on a dynamic background color."},
+{"id":"switch","description":"Build an accessible switch with the native HTML switch attribute, falling back to a styled checkbox when not supported."},
+{"id":"visual-effects","description":"Visual effects with CSS such as layered shadows, blend modes, gradients with predictable color interpolation, and patterns like stripes, checkerboards, dots, and pie charts built from gradients alone."},
+{"id":"adapt-scrollbar-to-contrast-preferences","description":"Enhance scrollbar visibility for users who prefer high-contrast interfaces"},
+{"id":"browser-ui-theming","description":"Theme browser-generated UI such as text selection, scrollbars, form controls, and pickers with CSS instead of re-creating it with custom elements."},
+{"id":"highlight-text-ranges","description":"Highlight arbitrary text ranges on a page such as search results, spelling errors, or collaborative editing cursors."},
+{"id":"brand-consistent-forms","description":"Match checkboxes, radio buttons, range sliders, and progress bars to your site's color palette without replacing them with custom components."},
+{"id":"dark-mode","description":"Implement dark mode support in a way that respects the user's light/dark theme preference and adapts browser UI (e.g. scrollbars, form controls, etc)"}]
