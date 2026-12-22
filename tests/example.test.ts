@@ -247,6 +247,61 @@ describe("accessible color source contract", () => {
   });
 });
 
+describe("syntax-highlighting contrast source contract", () => {
+  it("pins a shiki theme whose documented comment token passes WCAG AA", () => {
+    const config = readFileSync("astro.config.ts", "utf8");
+
+    expect(config).toContain('theme: "github-dark-default"');
+    expect(config).not.toMatch(/theme:\s*"github-dark"/);
+  });
+
+  it("audits every prose foreground of the configured shiki theme against its own background", async () => {
+    const config = readFileSync("astro.config.ts", "utf8");
+    const themeName = config.match(/theme:\s*"([\w-]+)"/)?.[1];
+    expect(themeName).toBeTruthy();
+
+    // Resolve the theme through astro's own dependency chain so the audited
+    // palette is exactly the one the build embeds into rendered pages.
+    const { createRequire } = await import("node:module");
+    const { readFileSync: read } = await import("node:fs");
+    const requireFromTests = createRequire(import.meta.url);
+    const astroPkg = requireFromTests.resolve("astro/package.json");
+    const requireFromAstro = createRequire(astroPkg);
+    const shikiPkg = requireFromAstro.resolve("shiki/package.json");
+    const requireFromShiki = createRequire(shikiPkg);
+    const themePath = requireFromShiki.resolve(`@shikijs/themes/${themeName}`);
+    const themeModule = read(themePath, "utf8");
+    const blobMatch = themeModule.match(/JSON\.parse\(("(?:[^"\\]|\\.)*")\)/s);
+    expect(blobMatch, `theme ${themeName} embeds a parseable palette`).toBeTruthy();
+    const theme = JSON.parse(JSON.parse(blobMatch![1]!)) as {
+      bg?: string;
+      fg?: string;
+      colors?: Record<string, string>;
+      tokenColors: Array<{ scope?: string | string[]; settings?: { foreground?: string } }>;
+    };
+    const background = (theme.bg ?? theme.colors?.["editor.background"])?.toLowerCase();
+    expect(background).toMatch(/^#[0-9a-f]{6}$/);
+
+    // Meta scopes that never render as prose: the invisible carriage-return
+    // glyph and git-meta de-emphasis scopes (ignored/untracked markup), which
+    // are intentionally near-invisible in every GitHub theme variant.
+    const isMetaScope = (scope: string) => /carriage-return|markup\.(ignored|untracked)/.test(scope);
+    const failures: string[] = [];
+    for (const entry of theme.tokenColors) {
+      const foreground = entry.settings?.foreground?.toLowerCase();
+      if (!foreground || !/^#[0-9a-f]{6}$/.test(foreground)) continue;
+      const scopes = Array.isArray(entry.scope) ? entry.scope : [entry.scope ?? ""];
+      if (scopes.length > 0 && scopes.every((scope) => isMetaScope(scope))) continue;
+      const ratio = contrastRatio(foreground, background!);
+      if (ratio < 4.5) failures.push(`${foreground} (${scopes.join(",")}) at ${ratio.toFixed(2)}:1`);
+    }
+    expect(failures, `sub-AA prose colors in ${themeName} on ${background}`).toEqual([]);
+    if (theme.fg) {
+      expect(contrastRatio(theme.fg.toLowerCase(), background!)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+});
+
 describe("SEO and structured-data source contract", () => {
   it("keeps the base metadata contract explicit and crawlable", () => {
     const layout = readFileSync("src/layouts/Base.astro", "utf8");

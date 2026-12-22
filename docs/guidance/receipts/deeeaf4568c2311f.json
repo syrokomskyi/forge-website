@@ -1,0 +1,25 @@
+{
+  "schema": "forge-astro:mwg-receipt/v1",
+  "operation": "retrieve",
+  "providerVersion": "1.0.4",
+  "providerIntegrity": "36e38d78b1889c94276a25eb8a0f33b7cd2032da54842ecab58675d36fb2da76",
+  "policyDigest": "0bffd3d99baf80ebc9bf039fa54ccd53ed607d39913cd44db584ce3ae6f935be",
+  "inputDigest": "e184f70b9de09ab86bf73b08a7ca5991683791bbf5c2268c7fc2fe2fb6245edc",
+  "inputs": {
+    "ids": [
+      "color",
+      "contrast-color"
+    ]
+  },
+  "revision": "f9c305e0f699783f3c6400c734db183ba2863a41",
+  "scopeRef": "src",
+  "status": "SUCCESS",
+  "exitCode": 0,
+  "durationMs": 27,
+  "outputDigest": "ec8ca1d6a1ae45fdafc7005be23da1221677bfb412c157740fc540aed62ff666",
+  "guideIds": [
+    "color",
+    "contrast-color"
+  ],
+  "errorCode": null
+}
