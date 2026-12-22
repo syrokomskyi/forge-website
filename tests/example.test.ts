@@ -152,6 +152,23 @@ describe("progressive-enhancement source contract", () => {
     expect(index).toContain("let npmDownloads = 19186;");
     expect(index).not.toContain('let npmVersion = "10.15.0";');
   });
+
+  it("bails out of typing choreography before mutating the complete static DOM under reduced motion", () => {
+    const index = readFileSync("src/pages/index.astro", "utf8");
+
+    expect(index).toMatch(/runTerminal = async \(\) => \{\s*if \(reducedMotion\)/);
+    expect(index).toMatch(/playChat = async \(\) => \{\s*if \(reducedMotion\)/);
+    expect(index).toMatch(/if \(reducedMotion\) \{\s*el\.textContent = target/);
+  });
+
+  it("keeps keyboard focus visible and skip navigation present", () => {
+    const base = readFileSync("src/styles/base.css", "utf8");
+    const layout = readFileSync("src/layouts/Base.astro", "utf8");
+
+    expect(base).toMatch(/:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--color-spark\)/);
+    expect(layout).toContain('class="skip-link"');
+    expect(layout).toContain('href="#content"');
+  });
 });
 
 function hexLuminance(hex: string): number {
@@ -168,6 +185,19 @@ function contrastRatio(foreground: string, background: string): number {
   const values = [hexLuminance(foreground), hexLuminance(background)].sort((a, b) => b - a);
   const [high = 0, low = 0] = values;
   return (high + 0.05) / (low + 0.05);
+}
+
+function compositeHex(foreground: string, background: string, alpha: number): string {
+  const fg = foreground
+    .replace("#", "")
+    .match(/../g)!
+    .map((part) => parseInt(part, 16));
+  const bg = background
+    .replace("#", "")
+    .match(/../g)!
+    .map((part) => parseInt(part, 16));
+  const mixed = fg.map((channel, i) => Math.round(channel * alpha + (bg[i] ?? 0) * (1 - alpha)));
+  return `#${mixed.map((value) => value.toString(16).padStart(2, "0")).join("")}`;
 }
 
 function tokenColor(source: string, name: string): string {
@@ -194,6 +224,26 @@ describe("accessible color source contract", () => {
 
     expect(home).toMatch(/\.structure-step\s*\{[^}]*opacity:\s*0\.85/);
     expect(home).toMatch(/\.tree-note\s*\{[^}]*opacity:\s*1/);
+  });
+
+  it("keeps even the dimmed kinetic resting state at WCAG AA once opacity composites", () => {
+    const tokens = readFileSync("src/styles/tokens.css", "utf8");
+
+    // Worst-case structure surface: both ember overlays composited at full
+    // strength over the base surface, then the inactive step copy composited
+    // at its resting 0.85 opacity on top of it.
+    const ember = tokenColor(tokens, "ember");
+    const surface = compositeHex(ember, compositeHex(ember, tokenColor(tokens, "bg"), 0.055), 0.018);
+    for (const textToken of ["faint", "muted", "fg-dim"]) {
+      const dimmed = compositeHex(tokenColor(tokens, textToken), surface, 0.85);
+      expect(contrastRatio(dimmed, surface)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it("restores full step opacity and emphasis in the static baseline when pinning never activates", () => {
+    const home = readFileSync("src/styles/home.css", "utf8");
+
+    expect(home).toMatch(/\.structure:not\(\.structure-pin-active\) \.structure-step\s*\{[^}]*opacity:\s*1/);
   });
 });
 
